@@ -60,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects|caches|links|link|frise|video)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects|caches|links|link|frise|video|slide|tag|part|chart|transition|gallery)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -1172,7 +1172,75 @@ def popular(path):
     return '\n'.join([str(C), *out, '']).encode()
 
 
+def photos(browser):
+    folder = '2019-qualif-photos'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '1\u202f000 photos' in page.inner_text('#panels') and page.locator('.slide').count() == 24,
+          'instance seule : description et premieres photos')
+    page.locator('.slide .chip').first.click()
+    check('photo(s) la portent' in page.inner_text('#panels'), 'clic sur une etiquette : ses photos')
+    shot(page, 'photos-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('1 / 3')")
+    check(valid(stats()), 'demonstration valide')
+    page.keyboard.press('End')
+    check('3 / 3' in stats() and '\n2\n' in stats(), 'demonstration : 2 points, 3 diapositives')
+    text = page.inner_text('#scene')
+    check('Seulement avant (1)' in text and 'En commun (1)' in text and 'Seulement apr\u00e8s (2)' in text, 'trois parts de la derniere transition')
+    shot(page, 'photos-demo')
+    page.locator('.panels section:nth-child(2) tbody tr').nth(1).click()
+    check(page.input_value('#slider') == '1', 'clic sur une diapositive : on y va')
+    page.click('.langs button[lang=en]')
+    check('Only before (2)' in page.inner_text('#scene') and 'horizontal' in page.inner_text('#panels'), 'passage en anglais')
+    page.click('.langs button[lang=fr]')
+    page.keyboard.press('Home')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 6, 'solution invalide : 6 erreurs')
+    page.locator('#issues button', has_text='La photo 1 est verticale').click()
+    check('1 / 2' in stats(), 'clic sur une erreur : diapositive precedente')
+
+    for name, count in (('b_lovely_landscapes', '80\u202f000'), ('d_pet_pictures', '90\u202f000'), ('e_shiny_selfies', '80\u202f000')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{count} photos')", timeout=60000)
+        opened = time.time() - start
+        elapsed = upload(page, 'ordre.out', in_order(ROOT / folder / f'donnees/{name}.txt'))
+        check(valid(stats()) and opened < 8 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.click('#play')
+        frames = page.evaluate("""new Promise(done => { let n = 0; const start = performance.now();
+            (function f() { n++; if (performance.now() - start > 2000) done(n / 2); else requestAnimationFrame(f); })(); })""")
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0 and frames > 4, f'lecture animee : {frames:.0f} images par seconde')
+        overview = page.locator('.carte canvas').nth(1)
+        overview.scroll_into_view_if_needed()
+        box = overview.bounding_box()
+        page.mouse.click(box['x'] + box['width'] * 0.5, box['y'] + box['height'] * 0.5)
+        page.mouse.move(box['x'] + box['width'] * 0.5 + 1, box['y'] + box['height'] * 0.5)
+        page.wait_for_timeout(200)
+        half = int(page.input_value('#slider')) / int(page.get_attribute('#slider', 'max'))
+        check(0.4 < half < 0.6 and 'moyenne' in page.locator('.carte').nth(1).inner_text(), 'clic sur la courbe : milieu du diaporama')
+        page.locator('.tag-part .chip').first.click()
+        check('photo(s) la portent' in page.inner_text('#panels'), 'clic sur une etiquette')
+        shot(page, f'photos-{name[0]}')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def in_order(path):
+    """Charge d'essai, sans recherche : les horizontales dans l'ordre, puis les verticales deux par deux."""
+    h, v = [], []
+    for i, line in enumerate(path.read_text().split('\n')[1:]):
+        if line:
+            (h if line[0] == 'H' else v).append(str(i))
+    out = h + [f'{v[i]} {v[i + 1]}' for i in range(0, len(v) - 1, 2)]
+    return '\n'.join([str(len(out)), *out, '']).encode()
+
+
 TRIALS = {
+    '2019-qualif-photos': photos,
     '2017-qualif-videos': videos,
     '2022-qualif-mentorat': mentorship,
     '2020-qualif-livres': books,

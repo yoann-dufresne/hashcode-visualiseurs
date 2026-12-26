@@ -87,3 +87,20 @@ tr.failed td { color: var(--error); }
 .card.ready { border-color: var(--link); }
 .open { align-self: start; margin: .3rem 0; padding: .3rem .8rem; border-radius: 6px; background: var(--link); color: #fff; text-decoration: none; }
 @media (max-width: 40rem) { .year { grid-template-columns: 1fr; gap: 0; } }
+
+/* Diaporama (Photo slideshow) */
+.slides-pair, .tag-parts, .slides-first { display: grid; gap: .75rem; margin-bottom: .75rem; }
+.slides-pair { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.tag-parts { grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.slides-first { grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); max-height: 34rem; overflow: auto; }
+.slide, .tag-part { display: flex; flex-direction: column; gap: .4rem; min-width: 0; padding: .6rem .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.tag-part > div { max-height: 12rem; overflow: auto; }
+.tag-part.low { border: 2px solid var(--fg); }
+.photo-frame { display: inline-flex; align-items: center; justify-content: center; width: 8rem; height: 5.5rem; margin-right: .5rem; border: 4px solid #fff; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); font-weight: 600; font-variant-numeric: tabular-nums; }
+.photo-frame.upright { width: 5rem; height: 7rem; }
+.chip { margin: 0 .25rem .25rem 0; padding: 0 .45rem; font-size: .85rem; border-radius: 999px; }
+.chip.before { border-color: var(--mark-2); background: #fdeadf; }
+.chip.common { border-color: var(--mark-3); background: #ddf5ee; }
+.chip.after { border-color: var(--mark-1); background: #e2eefc; }
+.chip.chosen { background: var(--fg); color: #fff; }
+.transition-verdict { font-weight: 600; }

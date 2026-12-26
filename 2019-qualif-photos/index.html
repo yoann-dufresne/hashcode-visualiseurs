@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo slideshow - Hash Code 2019</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Une collection de photos, chacune d&#233;crite par des &#233;tiquettes. Il faut les ordonner en un diaporama dont les vues qui se suivent ont des points communs, sans se ressembler trop.</p>
+  <ul>
+    <li>Une <b>diapositive</b> montre une photo horizontale, ou deux photos verticales c&#244;te &#224; c&#244;te ; ses &#233;tiquettes sont alors celles de l'une ou de l'autre.</li>
+    <li>Chaque photo sert au plus une fois ; toutes n'ont pas &#224; servir.</li>
+    <li>L'<b>int&#233;r&#234;t</b> d'une transition entre deux diapositives voisines est le plus petit de trois nombres : les &#233;tiquettes communes, celles de la premi&#232;re seulement, celles de la seconde seulement.</li>
+    <li>Le score est la somme des int&#233;r&#234;ts de toutes les transitions.</li>
+  </ul>
+  <p>Les cinq instances officielles : <code>a_example</code> (l'exemple : 4 photos), <code>b_lovely_landscapes</code> (80 000 photos, toutes horizontales), <code>c_memorable_moments</code> (1 000 photos), <code>d_pet_pictures</code> (90 000 photos) et <code>e_shiny_selfies</code> (80 000 photos, toutes verticales). Les fichiers ne contiennent pas d'images : seulement les &#233;tiquettes.</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. Sa premi&#232;re ligne donne le nombre de diapositives. Puis, une ligne par diapositive : le num&#233;ro d'une photo horizontale, ou les num&#233;ros de deux photos verticales, comme <code>1 2</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le diaporama se d&#233;roule, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>&#192; chaque instant, la page montre la diapositive pr&#233;c&#233;dente, la suivante et leurs &#233;tiquettes en trois parts ; la plus petite, encadr&#233;e, fait l'int&#233;r&#234;t. Les courbes montrent les transitions voisines et tout le diaporama : cliquer pour s'y rendre. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 2 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>L'instant <code>t</code> montre le diaporama arriv&#233; &#224; la diapositive <code>t</code>, num&#233;rot&#233;e &#224; partir de 0 : <code>t</code> transitions ont rapport&#233; leurs points.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : num&#233;ro inconnu, photo utilis&#233;e deux fois, photo verticale seule, photo horizontale accompagn&#233;e, nombre de diapositives faux. Pour que la suite reste visible, la diapositive fautive est retir&#233;e et ses voisines se suivent ; le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A collection of photos, each described by tags. They must be ordered into a slideshow where consecutive slides have something in common without being too alike.</p>
+  <ul>
+    <li>A <b>slide</b> shows one horizontal photo, or two vertical photos side by side; its tags are then those of either of them.</li>
+    <li>Each photo is used at most once; not all of them have to be used.</li>
+    <li>The <b>interest factor</b> of the transition between two neighbouring slides is the smallest of three numbers: common tags, tags of the first only, tags of the second only.</li>
+    <li>The score is the sum of the interest factors of all transitions.</li>
+  </ul>
+  <p>The five official data sets: <code>a_example</code> (the example: 4 photos), <code>b_lovely_landscapes</code> (80,000 photos, all horizontal), <code>c_memorable_moments</code> (1,000 photos), <code>d_pet_pictures</code> (90,000 photos) and <code>e_shiny_selfies</code> (80,000 photos, all vertical). The files hold no images, only tags.</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. Its first line gives the number of slides. Then, one line per slide: the id of a horizontal photo, or the ids of two vertical photos, such as <code>1 2</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the slideshow plays, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>At each moment, the page shows the previous slide, the next one and their tags in three parts; the smallest one, framed, makes the interest factor. The charts show the neighbouring transitions and the whole slideshow: click to go there. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 2 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>Time <code>t</code> shows the slideshow up to slide <code>t</code>, numbered from 0: <code>t</code> transitions have earned their points.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown id, photo used twice, vertical photo alone, horizontal photo with another, wrong number of slides. To keep the rest visible, the faulty slide is removed and its neighbours follow each other; the score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
