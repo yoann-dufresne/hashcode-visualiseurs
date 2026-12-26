@@ -17,6 +17,7 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 | Self-driving rides (qualification round) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (final round) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
 | Compiling Google (final round) | 2019 | [2019-finale-compilation](2019-finale-compilation) |
+| Book scanning (qualification round) | 2020 | [2020-qualif-livres](2020-qualif-livres) |
 | Assembling smartphones (final round) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
 | Traffic signaling (qualification round) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
 | Santa Tracker (final round) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |

@@ -17,6 +17,7 @@ Un visualiseur de solutions par sujet du concours Google Hash Code (2014 à 2022
 | Self-driving rides (qualification) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (finale) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
 | Compiling Google (finale) | 2019 | [2019-finale-compilation](2019-finale-compilation) |
+| Book scanning (qualification) | 2020 | [2020-qualif-livres](2020-qualif-livres) |
 | Assembling smartphones (finale) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
 | Traffic signaling (qualification) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
 | Santa Tracker (finale) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |

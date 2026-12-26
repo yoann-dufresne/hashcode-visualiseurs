@@ -60,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -916,7 +916,80 @@ def round_robin(path):
     return '\n'.join([str(len(out)), *out, '']).encode()
 
 
+def books(browser):
+    folder = '2020-qualif-livres'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '100\u202f000 livres' in page.inner_text('#panels'), 'instance seule : description')
+    check(page.locator('.frise').is_hidden(), 'pas de frise sans solution')
+    page.locator('.panels section:nth-child(2) tbody tr').first.click()
+    check('La solution' not in page.inner_text('#panels') and 'Biblioth\u00e8que 0' in page.inner_text('#panels'), 'clic sur une bibliotheque : detail')
+    page.wait_for_timeout(100)
+    shot(page, 'livres-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('/ 2')")
+    page.keyboard.press('End')
+    check(valid(stats()) and '2 / 2' in stats() and '\n16\n' in stats(), 'demonstration : 16 points, 2 bibliotheques')
+    page.locator('.panels section:nth-child(2) tbody tr:visible').nth(1).click()
+    check('4 envoy\u00e9s \u00e0 temps, 3 points' in page.inner_text('#panels'), 'clic sur une inscription : ses envois')
+    page.locator('.panels section:nth-child(1) tbody tr').nth(2).click()
+    check('Envoy\u00e9 2 fois' in page.inner_text('#panels'), 'clic sur un livre envoye deux fois')
+    page.wait_for_timeout(100)
+    shot(page, 'livres-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 6, 'solution invalide : 6 erreurs')
+    page.locator('#issues button', has_text='n\'a pas le livre').click()
+    check('Biblioth\u00e8que 1' in page.inner_text('#panels'), 'clic sur une erreur : bibliotheque choisie')
+
+    for name, count in (('c_incunabula', '10\u202f000'), ('d_tough_choices', '30\u202f000'), ('e_so_many_books', '1\u202f000'),
+                        ('f_libraries_of_the_world', '1\u202f000')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{count} biblioth\u00e8ques')")
+        opened = time.time() - start
+        elapsed = upload(page, 'courtes.out', quickest(ROOT / folder / f'donnees/{name}.txt'))
+        check(valid(stats()) and opened < 8 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.click('#play')
+        frames = page.evaluate("""new Promise(done => { let n = 0; const start = performance.now();
+            (function f() { n++; if (performance.now() - start > 2000) done(n / 2); else requestAnimationFrame(f); })(); })""")
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0 and frames > 4, f'lecture animee : {frames:.0f} images par seconde')
+        page.click('#last')
+        shot(page, f'livres-{name[0]}')
+        page.locator('.panels section:nth-child(2) tbody tr:visible').first.click()
+        check('Inscription n' in page.inner_text('#panels'), 'clic sur une inscription : detail')
+        for _ in range(6):
+            page.click('.carte:not(.frise) .carte-zoom button >> nth=0')
+        page.locator('.carte:not(.frise) canvas').scroll_into_view_if_needed()
+        box = page.locator('.carte:not(.frise) canvas').bounding_box()
+        page.mouse.click(box['x'] + box['width'] * 0.5, box['y'] + box['height'] * 0.5)
+        page.mouse.move(box['x'] + box['width'] * 0.5 + 1, box['y'] + box['height'] * 0.5)
+        page.wait_for_timeout(200)
+        check('Livre ' in page.inner_text('#panels') and 'Livre ' in page.inner_text('.carte:not(.frise) .bulle'), 'clic sur un livre')
+        shot(page, f'livres-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def quickest(path):
+    """Charge d'essai, sans recherche : les inscriptions les plus courtes d'abord, tous leurs livres."""
+    lines = path.read_text().split('\n')
+    B, L, D = map(int, lines[0].split())
+    order = sorted(range(L), key=lambda i: int(lines[2 + 2 * i].split()[1]))
+    out, clock = [], 0
+    for i in order:
+        clock += int(lines[2 + 2 * i].split()[1])
+        if clock >= D:
+            break
+        ids = lines[3 + 2 * i].split()
+        out += [f'{i} {len(ids)}', ' '.join(ids)]
+    return '\n'.join([str(len(out) // 2), *out, '']).encode()
+
+
 TRIALS = {
+    '2020-qualif-livres': books,
     '2019-finale-compilation': compilation,
     '2014-finale-street-view': street_view, '2015-qualif-data-center': data_center, '2016-finale-satellites': satellites,
     '2016-qualif-delivery': delivery, '2017-finale-routeurs': routers, '2018-finale-city-plan': city_plan,

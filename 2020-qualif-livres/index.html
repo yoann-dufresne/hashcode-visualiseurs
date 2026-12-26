@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book scanning - Hash Code 2020</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des biblioth&#232;ques poss&#232;dent des livres. Chaque livre a un score. Il faut choisir dans quel ordre inscrire les biblioth&#232;ques et quels livres leur faire envoyer pour &#234;tre scann&#233;s, afin de r&#233;unir le meilleur score dans un nombre de jours limit&#233;.</p>
+  <ul>
+    <li>Les biblioth&#232;ques s'inscrivent <b>une &#224; la fois</b> ; l'inscription dure un nombre de jours propre &#224; chacune.</li>
+    <li>Une fois inscrite, une biblioth&#232;que envoie chaque jour un nombre fixe de ses livres, en parall&#232;le des autres et pendant que la suivante s'inscrit.</li>
+    <li>Un livre envoy&#233; est scann&#233; le jour m&#234;me. Son score n'est compt&#233; <b>qu'une fois</b>, m&#234;me si plusieurs biblioth&#232;ques l'envoient.</li>
+  </ul>
+  <p>Les six instances officielles : <code>a_example</code> (l'exemple : 6 livres, 2 biblioth&#232;ques, 7 jours), <code>b_read_on</code> (100 000 livres, 100 biblioth&#232;ques), <code>c_incunabula</code> (10 000 biblioth&#232;ques), <code>d_tough_choices</code> (30 000 biblioth&#232;ques), <code>e_so_many_books</code> (1 000 biblioth&#232;ques, 200 jours) et <code>f_libraries_of_the_world</code> (1 000 biblioth&#232;ques, 700 jours).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. Sa premi&#232;re ligne donne le nombre de biblioth&#232;ques &#224; inscrire. Puis, pour chacune, dans l'ordre d'inscription : une ligne avec son num&#233;ro et le nombre de livres, et une ligne avec les num&#233;ros des livres dans l'ordre d'envoi.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les inscriptions et les envois s'affichent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Dans la frise, chaque ligne est une biblioth&#232;que inscrite : sa p&#233;riode d'inscription, puis ses envois. La grille montre tous les livres ; cliquer sur un livre affiche les biblioth&#232;ques qui l'ont et les jours o&#249; il part. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 16 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Une inscription de <code>T</code> jours commenc&#233;e au jour <code>s</code> occupe les jours <code>s</code> &#224; <code>s + T - 1</code> ; la biblioth&#232;que envoie d&#232;s le jour <code>s + T</code>, jour o&#249; la suivante commence &#224; s'inscrire. Les jours vont de 0 &#224; <code>D - 1</code>.</li>
+    <li>L'affichage de l'instant <code>t</code> montre ce qui est fait apr&#232;s <code>t</code> jours. Un livre envoy&#233; par plusieurs biblioth&#232;ques est attribu&#233; &#224; la premi&#232;re qui l'envoie (&#224; date &#233;gale, la premi&#232;re inscrite).</li>
+    <li>Comme le pr&#233;voit l'&#233;nonc&#233;, une inscription qui finit trop tard et les livres envoy&#233;s apr&#232;s le dernier jour sont ignor&#233;s sans erreur.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : biblioth&#232;que inconnue ou cit&#233;e deux fois, livre inconnu, absent de la biblioth&#232;que ou cit&#233; deux fois, nombres faux. L'&#233;l&#233;ment fautif est ignor&#233; pour que la suite reste visible ; les scores sont alors indicatifs.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : inscription qui finit trop tard, espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Libraries hold books. Each book has a score. The libraries to sign up, their order, and the books each one sends to be scanned must be chosen to gather the best score in a limited number of days.</p>
+  <ul>
+    <li>Libraries are signed up <b>one at a time</b>; signup takes a number of days that depends on the library.</li>
+    <li>Once signed up, a library sends a fixed number of its books every day, in parallel with the others and while the next one signs up.</li>
+    <li>A book is scanned the day it is sent. Its score only counts <b>once</b>, even if several libraries send it.</li>
+  </ul>
+  <p>The six official data sets: <code>a_example</code> (the example: 6 books, 2 libraries, 7 days), <code>b_read_on</code> (100,000 books, 100 libraries), <code>c_incunabula</code> (10,000 libraries), <code>d_tough_choices</code> (30,000 libraries), <code>e_so_many_books</code> (1,000 libraries, 200 days) and <code>f_libraries_of_the_world</code> (1,000 libraries, 700 days).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. Its first line gives the number of libraries to sign up. Then, for each one, in signup order: a line with its ID and the number of books, and a line with the book IDs in shipping order.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: signups and shipments appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>In the timeline, each row is a signed up library: its signup period, then its shipments. The grid shows all the books; click a book to see the libraries that hold it and the days it leaves. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 16 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>A signup of <code>T</code> days starting on day <code>s</code> takes days <code>s</code> to <code>s + T - 1</code>; the library sends books from day <code>s + T</code>, the day the next one starts signing up. Days go from 0 to <code>D - 1</code>.</li>
+    <li>The display at time <code>t</code> shows what is done after <code>t</code> days. A book sent by several libraries is credited to the first one to send it (on the same day, the first one signed up).</li>
+    <li>As the problem statement says, a signup ending too late and books sent after the last day are ignored without error.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown library or library listed twice, unknown book, book missing from the library or listed twice, wrong numbers. The faulty item is ignored so that the rest stays visible; scores are then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: signup ending too late, extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/frise.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
