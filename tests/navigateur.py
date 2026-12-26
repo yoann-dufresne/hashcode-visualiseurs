@@ -1449,7 +1449,7 @@ def even_pizza(browser):
         page.wait_for_function("document.querySelector('#stats').innerText.includes('10\\u202f000')"
                                " || document.querySelector('#stats').innerText.includes('100\\u202f000')", timeout=60000)
         opened = time.time() - start
-        buffer = in_order(ROOT / folder / f'donnees/{name}.in')
+        buffer = pizzas_in_order(ROOT / folder / f'donnees/{name}.in')
         elapsed = upload(page, 'ordre.out', buffer)
         page.keyboard.press('End')
         check(valid(stats()) and opened < 10 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution en {elapsed:.1f} s')
@@ -1463,7 +1463,7 @@ def even_pizza(browser):
     page.close()
 
 
-def in_order(path):
+def pizzas_in_order(path):
     """Charge d'essai, sans recherche : les pizzas dans l'ordre, les equipes de 4 d'abord."""
     M, *teams = map(int, path.read_text().split('\n')[0].split())
     out, used = [], 0

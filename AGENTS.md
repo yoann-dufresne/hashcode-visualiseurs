@@ -9,7 +9,7 @@ Les règles communes à tous les projets sont dans `/etc/agents/REGLES.md` ; cha
 - Seulement des visualiseurs : pas de solveur (décision de Yoann, tâche 28).
 - Tout texte affiché existe en français et en anglais. `README.md` et `README.en.md` disent la même chose.
 - Les pages marchent ouvertes en `file://` : scripts classiques, sans modules ni `fetch`.
-- Fichiers de Google dans `donnees/` : jamais modifiés, toujours avec leur `LICENSE` (Apache 2.0). Les exercices pizza ne sont pas dans l'archive de Google : ne pas republier leurs fichiers sans licence vérifiée.
+- Fichiers de Google dans `donnees/` : jamais modifiés, toujours avec leur `LICENSE` (Apache 2.0). Les exercices pizza ne sont pas dans l'archive de Google : Yoann a décidé (tâche 40) de republier leurs instances, prises dans `pierreavn/google-hashcode-archive` qui n'indique aucune licence, avec `donnees/SOURCE.md` qui le dit ; leurs énoncés restent de simples liens.
 - Code en ASCII : écrire les accents normalement, puis `node outils/ascii.mjs <fichiers>`.
 - `commun/` sert à tous les sujets : après un changement, relancer tous les tests.
 

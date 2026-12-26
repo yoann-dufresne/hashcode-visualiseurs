@@ -13,20 +13,22 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 | Loon (final round) | 2015 | [separate repository](https://github.com/yoann-dufresne/hashcode-loon) (in French) |
 | Delivery (qualification round) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
 | Satellites (final round) | 2016 | [2016-finale-satellites](2016-finale-satellites) |
+| Pizza (practice round) | 2017 | [2017-entrainement-pizza](2017-entrainement-pizza) |
 | Streaming videos (qualification round) | 2017 | [2017-qualif-videos](2017-qualif-videos) |
 | Router placement (final round) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
 | Self-driving rides (qualification round) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (final round) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
 | Photo slideshow (qualification round) | 2019 | [2019-qualif-photos](2019-qualif-photos) |
 | Compiling Google (final round) | 2019 | [2019-finale-compilation](2019-finale-compilation) |
+| More pizza (practice round) | 2020 | [2020-entrainement-pizza](2020-entrainement-pizza) |
 | Book scanning (qualification round) | 2020 | [2020-qualif-livres](2020-qualif-livres) |
 | Assembling smartphones (final round) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
+| Even more pizza (practice round) | 2021 | [2021-entrainement-pizza](2021-entrainement-pizza) |
 | Traffic signaling (qualification round) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
 | Software engineering at scale (final round) | 2021 | [2021-finale-ingenierie](2021-finale-ingenierie) |
+| One pizza (practice round) | 2022 | [2022-entrainement-pizza](2022-entrainement-pizza) |
 | Mentorship and Teamwork (qualification round) | 2022 | [2022-qualif-mentorat](2022-qualif-mentorat) |
 | Santa Tracker (final round) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |
-
-The other problems are listed on the summary page and are still to be done.
 
 ## Usage
 
@@ -52,11 +54,12 @@ commun/                 code shared by all visualizers
   ui.js                 tables and legend
   carte.js              map with zoom and pan
   frise.js              timeline: one row per server or person, time along the axis
+  barres.js             bar chart
 <year>-<round>-<problem>/
   index.html            page and guide, in both languages
   sim.js                parsing and simulation (no DOM)
   vue.js, textes.js     display and texts of the problem
-  donnees/              Google's statement and data, unmodified, with their license
+  donnees/              Google's data, unmodified, with their license or source (and the statement, except practice)
   exemples/, tests/
 outils/, tests/         shared tools and tests
 ```
@@ -79,6 +82,8 @@ python3 tests/navigateur.py    # needs Playwright for Python
 ## Sources and license
 
 Problem statements and data come from the official archive [google/coding-competitions-archive](https://github.com/google/coding-competitions-archive/tree/main/hashcode), under the Apache 2.0 license, copied into each `donnees/` folder. They are not modified; the `.js` copies have the same content. The license grants no rights to Google's trademarks, and this site is not a Google product.
+
+The four practice problems (pizza) are not part of that archive. Their data sets come, unmodified, from [pierreavn/google-hashcode-archive](https://github.com/pierreavn/google-hashcode-archive), which **states no license** (see `donnees/SOURCE.md` in each folder). Their statements are not reproduced: the pages link to that archive.
 
 ## Publishing
 

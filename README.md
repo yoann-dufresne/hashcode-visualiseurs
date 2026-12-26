@@ -13,20 +13,22 @@ Un visualiseur de solutions par sujet du concours Google Hash Code (2014 à 2022
 | Loon (finale) | 2015 | [dépôt séparé](https://github.com/yoann-dufresne/hashcode-loon) |
 | Delivery (qualification) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
 | Satellites (finale) | 2016 | [2016-finale-satellites](2016-finale-satellites) |
+| Pizza (entraînement) | 2017 | [2017-entrainement-pizza](2017-entrainement-pizza) |
 | Streaming videos (qualification) | 2017 | [2017-qualif-videos](2017-qualif-videos) |
 | Router placement (finale) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
 | Self-driving rides (qualification) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (finale) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
 | Photo slideshow (qualification) | 2019 | [2019-qualif-photos](2019-qualif-photos) |
 | Compiling Google (finale) | 2019 | [2019-finale-compilation](2019-finale-compilation) |
+| More pizza (entraînement) | 2020 | [2020-entrainement-pizza](2020-entrainement-pizza) |
 | Book scanning (qualification) | 2020 | [2020-qualif-livres](2020-qualif-livres) |
 | Assembling smartphones (finale) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
+| Even more pizza (entraînement) | 2021 | [2021-entrainement-pizza](2021-entrainement-pizza) |
 | Traffic signaling (qualification) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
 | Software engineering at scale (finale) | 2021 | [2021-finale-ingenierie](2021-finale-ingenierie) |
+| One pizza (entraînement) | 2022 | [2022-entrainement-pizza](2022-entrainement-pizza) |
 | Mentorship and Teamwork (qualification) | 2022 | [2022-qualif-mentorat](2022-qualif-mentorat) |
 | Santa Tracker (finale) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |
-
-Les autres sujets sont listés sur la page de résumé et restent à faire.
 
 ## Usage
 
@@ -52,11 +54,12 @@ commun/                 code partagé par tous les visualiseurs
   ui.js                 tableaux et légende
   carte.js              carte avec zoom et déplacement
   frise.js              frise : une ligne par serveur ou personne, le temps en abscisse
+  barres.js             graphique en barres
 <année>-<manche>-<sujet>/
   index.html            page et guide, dans les deux langues
   sim.js                lecture et simulation (sans DOM)
   vue.js, textes.js     affichage et textes du sujet
-  donnees/              énoncé et données de Google, sans modification, avec leur licence
+  donnees/              données de Google, sans modification, avec leur licence ou leur provenance (et l'énoncé, hors entraînement)
   exemples/, tests/
 outils/, tests/         outils et tests communs
 ```
@@ -79,6 +82,8 @@ python3 tests/navigateur.py    # demande Playwright pour Python
 ## Sources et licence
 
 Les énoncés et les données viennent de l'archive officielle [google/coding-competitions-archive](https://github.com/google/coding-competitions-archive/tree/main/hashcode), sous licence Apache 2.0, copiée dans chaque dossier `donnees/`. Ils ne sont pas modifiés ; les copies `.js` ont le même contenu. La licence ne donne aucun droit sur les marques de Google, et ce site n'est pas un produit de Google.
+
+Les quatre exercices d'entraînement (pizza) ne sont pas dans cette archive. Leurs instances viennent, sans modification, de [pierreavn/google-hashcode-archive](https://github.com/pierreavn/google-hashcode-archive), qui **n'indique aucune licence** (voir `donnees/SOURCE.md` dans chaque dossier). Leurs énoncés ne sont pas reproduits : les pages ont un lien vers cette archive.
 
 ## Publication
 
