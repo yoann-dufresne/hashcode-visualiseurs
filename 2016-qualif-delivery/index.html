@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery - Hash Code 2016</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des drones livrent des achats en ligne. Ils partent tous du m&#234;me entrep&#244;t, chargent des produits, volent en ligne droite et les d&#233;posent chez les clients. Il faut livrer le plus de commandes possible, le plus t&#244;t possible.</p>
+  <ul>
+    <li>La ville est une grille. Un vol dure autant de tours que la distance en ligne droite, arrondie au-dessus. Charger, livrer ou d&#233;poser prend un tour de plus.</li>
+    <li>Un drone ne d&#233;passe jamais sa charge maximale ; chaque type de produit a un poids. Un entrep&#244;t ne donne que ce qu'il a en stock, mais les drones peuvent d&#233;placer des produits d'un entrep&#244;t &#224; l'autre.</li>
+    <li>Une commande compte quand tous ses produits sont livr&#233;s, par un ou plusieurs drones. Elle rapporte de 1 &#224; 100 points : <code>(T - t) / T x 100</code>, arrondi au-dessus, si elle est compl&#232;te au tour <code>t</code> d'une simulation de <code>T</code> tours.</li>
+  </ul>
+  <p>Les trois instances officielles : <code>busy_day</code> (1250 commandes, 10 entrep&#244;ts), <code>mother_of_all_warehouses</code> (800 commandes, un seul entrep&#244;t) et <code>redundancy</code> (1000 commandes, 16 entrep&#244;ts).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. La premi&#232;re ligne donne le nombre d'ordres, puis chaque ligne est un ordre pour un drone :</p>
+  <ul>
+    <li><code>0 L 1 2 3</code> : le drone 0 charge, &#224; l'entrep&#244;t 1, 3 produits de type 2 ;</li>
+    <li><code>0 D 1 2 3</code> : le drone 0 livre, pour la commande 1, 3 produits de type 2 ;</li>
+    <li><code>0 U 1 2 3</code> : le drone 0 d&#233;pose, &#224; l'entrep&#244;t 1, 3 produits de type 2 ;</li>
+    <li><code>0 W 3</code> : le drone 0 attend 3 tours.</li>
+  </ul>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les drones apparaissent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un drone, un entrep&#244;t ou une commande pour voir son contenu ; recliquer au m&#234;me endroit passe &#224; l'objet suivant. Dans le tableau d'un drone, cliquer sur un ordre va au moment o&#249; il se termine. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 194 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>L'&#233;nonc&#233; num&#233;rote les tours &#224; partir de 0. Le curseur compte les tours &#233;coul&#233;s : une livraison faite au tour 18 se voit &#224; partir de 19 tours &#233;coul&#233;s.</li>
+    <li>Dans un m&#234;me tour, les d&#233;p&#244;ts passent avant les chargements, comme le demande l'&#233;nonc&#233;. Entre deux actions de m&#234;me rang, l'ordre du fichier d&#233;cide.</li>
+    <li>Une <b>erreur</b> fait refuser la solution. Pour que la suite reste visible, une action impossible est sans effet, mais le drone fait quand m&#234;me le trajet ; un ordre qui d&#233;passe la fin est ignor&#233; avec la suite du drone. Les scores sont alors indicatifs.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict. L'&#233;nonc&#233; ne dit pas comment le correcteur de Google traitait les espaces en trop ou les lignes vides : cette page les tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Drones deliver online purchases. They all start from the same warehouse, load products, fly in a straight line and drop them at the customers' doors. The goal is to complete as many orders as possible, as early as possible.</p>
+  <ul>
+    <li>The city is a grid. A flight takes as many turns as the straight-line distance, rounded up. Loading, delivering or unloading takes one more turn.</li>
+    <li>A drone never exceeds its maximum load; each product type has a weight. A warehouse can only give what it has in stock, but drones may move products between warehouses.</li>
+    <li>An order counts once all its items are delivered, by one or several drones. It earns 1 to 100 points: <code>(T - t) / T x 100</code>, rounded up, if it is completed in turn <code>t</code> of a simulation of <code>T</code> turns.</li>
+  </ul>
+  <p>The three official data sets: <code>busy_day</code> (1250 orders, 10 warehouses), <code>mother_of_all_warehouses</code> (800 orders, a single warehouse) and <code>redundancy</code> (1000 orders, 16 warehouses).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. The first line gives the number of commands, then each line is a command for one drone:</p>
+  <ul>
+    <li><code>0 L 1 2 3</code>: drone 0 loads, at warehouse 1, 3 items of product type 2;</li>
+    <li><code>0 D 1 2 3</code>: drone 0 delivers, for order 1, 3 items of product type 2;</li>
+    <li><code>0 U 1 2 3</code>: drone 0 unloads, at warehouse 1, 3 items of product type 2;</li>
+    <li><code>0 W 3</code>: drone 0 waits for 3 turns.</li>
+  </ul>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the drones appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a drone, a warehouse or an order to see its contents; clicking again in the same place moves on to the next object. In a drone's table, clicking a command jumps to the moment it ends. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 194 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>The problem statement numbers turns from 0. The slider counts elapsed turns: a delivery made in turn 18 shows once 19 turns have elapsed.</li>
+    <li>Within a turn, unloading comes before loading, as the statement requires. Between two actions of the same rank, the order of the file decides.</li>
+    <li>An <b>error</b> gets the solution rejected. To keep the rest visible, an impossible action has no effect, but the drone still makes the trip; a command that runs past the end is ignored, along with the rest of that drone's commands. Scores are then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict. The statement does not say how Google's judge handled extra spaces or blank lines: this page accepts them.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

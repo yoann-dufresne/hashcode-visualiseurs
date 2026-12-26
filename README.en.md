@@ -1,0 +1,68 @@
+# Hash Code visualizers
+
+*[Version française](README.md)*
+
+**Website: <https://yoann-dufresne.github.io/hashcode-visualiseurs/>**
+
+One solution visualizer per problem of the Google Hash Code contest (2014 to 2022), and a summary page that brings them together. A visualizer shows the official data, replays a solution, computes its score and points out its mistakes. It does not solve the problem.
+
+| Problem | Year | Folder |
+|---|---|---|
+| Delivery (qualification round) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
+| Loon (final round) | 2015 | [separate repository](https://github.com/yoann-dufresne/hashcode-loon) (in French) |
+
+The other problems are listed on the summary page and are still to be done.
+
+## Usage
+
+Open `index.html` in a recent browser: no server, no installation, no build step. The site is in French and English; the button at the top right switches language, and `?lang=en` in the address forces it. The files you drop stay on your computer.
+
+Each problem page explains the problem, the file formats and the rules applied.
+
+Score from the command line (Node 18 or later):
+
+```
+node outils/score.mjs 2016-qualif-delivery input.in solution.out
+```
+
+## Layout
+
+```
+index.html, resume.js   summary page
+catalogue.js            list of all problems: titles, descriptions, links
+commun/                 code shared by all visualizers
+  base.js               strict file reading, list of issues (no DOM)
+  i18n.js, textes.js    language choice, shared texts
+  page.js               visualizer frame: loading, playback, figures, issues
+  carte.js              map with zoom and pan
+<year>-<round>-<problem>/
+  index.html            page and guide, in both languages
+  sim.js                parsing and simulation (no DOM)
+  vue.js, textes.js     display and texts of the problem
+  donnees/              Google's statement and data, unmodified, with their license
+  exemples/, tests/
+outils/, tests/         shared tools and tests
+```
+
+## Adding a problem
+
+1. Create the folder, named after the `id` in `catalogue.js`, following `2016-qualif-delivery`.
+2. Add the official files and their license, then run `node outils/copier-donnees.mjs`. This tool creates the `.js` copies, without which the data cannot load when the page is opened without a server.
+3. Write `sim.js` (`parse` and `simulate`) and its tests, including the example from the problem statement and its score.
+4. Write `vue.js`. What the page expects from a problem is described at the top of `commun/page.js`. A problem that does not unfold over time returns a duration of 0: the playback controls disappear.
+5. Give the problem its `page` in `catalogue.js`.
+
+## Tests
+
+```
+node --test
+python3 tests/navigateur.py    # needs Playwright for Python
+```
+
+## Sources and license
+
+Problem statements and data come from the official archive [google/coding-competitions-archive](https://github.com/google/coding-competitions-archive/tree/main/hashcode), under the Apache 2.0 license, copied into each `donnees/` folder. They are not modified; the `.js` copies have the same content. The license grants no rights to Google's trademarks, and this site is not a Google product.
+
+## Publishing
+
+GitHub Pages, `main` branch, `/ (root)` folder. Nothing to build.
