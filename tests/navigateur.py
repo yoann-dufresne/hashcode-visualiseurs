@@ -60,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects|caches|links|link|frise|video|slide|tag|part|chart|transition|gallery)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects|caches|links|link|frise|video|slide|tag|part|chart|transition|gallery|binaries|binary|feature|engineer|service|task|days|state)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -1239,7 +1239,104 @@ def in_order(path):
     return '\n'.join([str(len(out)), *out, '']).encode()
 
 
+def engineering(browser):
+    folder = '2021-finale-ingenierie'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '504 services dans 100 binaires' in page.inner_text('#panels'), 'instance seule : description')
+    check(page.locator('.frise').is_hidden(), 'pas de frise sans solution')
+    page.locator('.panels section:nth-child(2) tbody tr').first.click()
+    check('Difficult\u00e9' in page.inner_text('.panels section:nth-child(1)'), 'clic sur une fonction : ses services')
+    shot(page, 'ingenierie-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('/ 2')")
+    page.keyboard.press('End')
+    check(valid(stats()) and '2 / 2' in stats() and '220' in stats(), 'demonstration : 220 points, 2 fonctions')
+    page.locator('.panels section:nth-child(2) tbody tr', has_text='bar').click()
+    check('jour 9 : 20 points' in page.inner_text('#panels'), 'clic sur une fonction : son lancement')
+    page.locator('.panels section:nth-child(1) tbody tr', has_text='sa').first.click()
+    check('Service sa' in page.inner_text('.panels section:nth-child(1)'), 'clic sur un service')
+    page.locator('.panels section:nth-child(3) tbody tr').nth(2).click()
+    check('Binaire 2' in page.inner_text('.panels section:nth-child(1)') and '3 service(s)' in page.inner_text('.panels section:nth-child(1)'),
+          'clic sur un binaire : ses services')
+    page.locator('.frise canvas').scroll_into_view_if_needed()
+    box = page.locator('.frise canvas').bounding_box()
+    page.mouse.click(box['x'] + box['width'] * 0.7, box['y'] + 22 + 33)
+    page.wait_for_timeout(100)
+    check('difficult\u00e9 1 + 3 service(s) du binaire + 1 ing\u00e9nieur(s) d\u00e9j\u00e0 l\u00e0 = 5 jour(s)' in page.inner_text('#panels'),
+          'clic sur une barre : calcul de la duree')
+    shot(page, 'ingenierie-demo')
+    page.keyboard.press('Home')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 6, 'solution invalide : 6 erreurs')
+    page.locator('#issues button', has_text='impossible de coder bar').click()
+    check('Ing\u00e9nieur 1' in page.inner_text('.panels section:nth-child(1)'), 'clic sur une erreur : ingenieur choisi')
+
+    for name, count in (('c_constrained_optimisation', '1\u202f000 fonctions'), ('d_distinction', '10\u202f000 fonctions'),
+                        ('e_expectation_maximisation', '100 fonctions'), ('f_five_thousand', '5\u202f000 fonctions'),
+                        ('b_breadth_of_choice', '1\u202f000 fonctions')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}.in.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{count}.')")
+        opened = time.time() - start
+        elapsed = upload(page, 'chargee.out', busy(ROOT / folder / f'donnees/{name}.in.txt'))
+        check(valid(stats()) and opened < 8 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.click('#play')
+        frames = page.evaluate("""new Promise(done => { let n = 0; const start = performance.now();
+            (function f() { n++; if (performance.now() - start > 2000) done(n / 2); else requestAnimationFrame(f); })(); })""")
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0 and frames > 4, f'lecture animee : {frames:.0f} images par seconde')
+        page.click('#last')
+        page.locator('.panels section:nth-child(2) tbody tr').first.click()
+        check('Lanc\u00e9e au jour' in page.inner_text('#panels'), 'clic sur une fonction lancee')
+        page.wait_for_timeout(200)
+        shot(page, f'ingenierie-{name[0]}')
+        for _ in range(8):
+            page.click('.carte:not(.frise) .carte-zoom button >> nth=0')
+        page.locator('.carte:not(.frise) canvas').scroll_into_view_if_needed()
+        box = page.locator('.carte:not(.frise) canvas').bounding_box()
+        page.mouse.click(box['x'] + box['width'] * 0.5, box['y'] + box['height'] * 0.5)
+        page.mouse.move(box['x'] + box['width'] * 0.5 + 1, box['y'] + box['height'] * 0.5)
+        page.wait_for_timeout(200)
+        check('service(s)' in page.inner_text('.carte:not(.frise) .bulle'), 'infobulle sur un binaire')
+        shot(page, f'ingenierie-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def busy(path, most=600):
+    """Charge d'essai, sans recherche : l'ingenieur 0 cree un binaire et y deplace le premier service ; les autres
+    prennent les fonctions a tour de role, celles qui touchent le moins de binaires d'abord."""
+    lines = iter(path.read_text().split('\n'))
+    L, G, S, B, F, N = map(int, next(lines).split())
+    services, home = [], {}
+    for _ in range(S):
+        name, b = next(lines).split()
+        services.append(name)
+        home[name] = int(b)
+    features = []
+    for _ in range(F):
+        name, _, _, users = next(lines).split()
+        features.append((name, int(users), next(lines).split()))
+    order = sorted(features, key=lambda f: (len({home[s] for s in f[2]}), -f[1]))
+    wait = min(L, N + max(1, sum(b == home[services[0]] for b in home.values())))
+    home[services[0]] = B
+    plans = [['new', f'move {services[0]} {B}']] + [[f'wait {wait}'] for _ in range(min(G, 200) - 1)]
+    for i, (name, _, needed) in enumerate(order[:most]):
+        plan = plans[i % len(plans)]
+        for b in sorted({home[s] for s in needed}):
+            if len(plan) < L:
+                plan.append(f'impl {name} {b}')
+    out = [str(len(plans))]
+    for plan in plans:
+        out += [str(len(plan)), *plan]
+    return '\n'.join(out + ['']).encode()
+
+
 TRIALS = {
+    '2021-finale-ingenierie': engineering,
     '2019-qualif-photos': photos,
     '2017-qualif-videos': videos,
     '2022-qualif-mentorat': mentorship,
