@@ -21,7 +21,8 @@
   return [
     topic(2014, 'finale', 'street-view', 'Street View Routing',
       "R\u00e9partir des voitures dans les rues d'une ville pour en photographier le plus possible dans le temps imparti.",
-      'Send a fleet of cars through the streets of a city to photograph as much of it as possible in a limited time.'),
+      'Send a fleet of cars through the streets of a city to photograph as much of it as possible in a limited time.',
+      { page: '2014-finale-street-view/index.html', langues: ['fr', 'en'] }),
     topic(2015, 'qualif', 'data-center', 'Optimize a Data Center',
       "Placer des serveurs dans les rang\u00e9es d'un centre de donn\u00e9es pour que chaque groupe r\u00e9siste \u00e0 la panne d'une rang\u00e9e.",
       'Place servers in the rows of a data center so that every pool survives the failure of any row.',

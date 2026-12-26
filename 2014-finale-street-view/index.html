@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Street View Routing - Hash Code 2014</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des voitures Street View photographient les rues d'une ville. Toutes partent du m&#234;me carrefour et roulent pendant un temps limit&#233;. Il faut photographier la plus grande longueur de rues possible.</p>
+  <ul>
+    <li>La ville est un r&#233;seau de carrefours et de rues. Chaque rue a une longueur en m&#232;tres, un temps de parcours en secondes, et se prend dans un sens ou dans les deux.</li>
+    <li>Le score est la longueur totale des rues parcourues <b>au moins une fois</b> : repasser dans une rue, m&#234;me dans l'autre sens, ne rapporte rien.</li>
+    <li>Aucune voiture ne doit &#234;tre encore en route &#224; la fin du temps.</li>
+  </ul>
+  <p>L'instance officielle, <code>paris_54000</code>, est le r&#233;seau de Paris : 11 348 carrefours, 17 958 rues (1 967 km), 8 voitures et 54 000 secondes, soit 15 heures.</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. La premi&#232;re ligne donne le nombre de voitures. Puis, pour chaque voiture : une ligne avec le nombre de carrefours de son parcours, et ces carrefours dans l'ordre, un par ligne, en commen&#231;ant par le carrefour de d&#233;part.</p>
+  <ol>
+    <li>T&#233;l&#233;charger le fichier de l'instance. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>D&#233;poser la solution sur cette page : les voitures apparaissent, les rues prennent leur couleur, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur une voiture, une rue ou un carrefour pour voir son d&#233;tail ; recliquer au m&#234;me endroit passe &#224; l'objet suivant. Dans le tableau d'une voiture, cliquer sur un trajet va &#224; son arriv&#233;e. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 450 m.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Une rue est photographi&#233;e quand la voiture arrive &#224; son bout. La couleur est celle de la premi&#232;re voiture arriv&#233;e ; &#224; &#233;galit&#233;, celle du plus petit num&#233;ro.</li>
+    <li>Une <b>erreur</b> fait refuser la solution. Pour que la suite reste visible : sans rue entre deux carrefours, la voiture saute au suivant sans que cela compte ; &#224; contresens, elle fait le trajet mais il ne compte pas ; un trajet qui finit apr&#232;s la fin est ignor&#233; avec la suite ; si le carrefour de d&#233;part manque, la voiture en part quand m&#234;me. Les scores sont alors indicatifs.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+    <li>L'&#233;nonc&#233; ne donne pas le score de son exemple : les 450 m sont la somme de ses deux rues (250 et 200 m). Il n'y a pas de fond de carte : seules les rues de l'instance sont dessin&#233;es.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Street View cars photograph the streets of a city. They all start from the same junction and drive for a limited time. The goal is to photograph as great a length of streets as possible.</p>
+  <ul>
+    <li>The city is a network of junctions and streets. Each street has a length in metres, a travel time in seconds, and can be driven one way or both ways.</li>
+    <li>The score is the total length of the streets driven <b>at least once</b>: going through a street again, even the other way, earns nothing.</li>
+    <li>No car may still be on the road when time is up.</li>
+  </ul>
+  <p>The official data set, <code>paris_54000</code>, is the street network of Paris: 11,348 junctions, 17,958 streets (1,967 km), 8 cars and 54,000 seconds, that is 15 hours.</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. The first line gives the number of cars. Then, for each car: one line with the number of junctions of its route, and these junctions in order, one per line, starting with the start junction.</p>
+  <ol>
+    <li>Download the data set file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Drop the solution on this page: the cars appear, the streets take their colours, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a car, a street or a junction to see its details; clicking again in the same place moves on to the next object. In a car's table, clicking a move jumps to its arrival. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 450 m.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>A street is photographed when the car reaches its far end. Its colour is that of the first car to arrive; on a tie, the lowest car number.</li>
+    <li>An <b>error</b> gets the solution rejected. To keep the rest visible: with no street between two junctions, the car jumps to the next one and nothing counts; driving the wrong way, it makes the move but it does not count; a move ending after the end is ignored, along with the rest; if the start junction is missing, the car starts from it anyway. Scores are then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+    <li>The problem statement does not give the score of its example: the 450 m are the sum of its two streets (250 and 200 m). There is no base map: only the streets of the data set are drawn.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ Ouvre la page de resume et chaque visualiseur en file://, dans les deux langues,
 aucune erreur, aucun texte non traduit, aucun debordement. Puis essaie chaque sujet a la main.
 """
 import pathlib
+import random
 import re
 import sys
 import time
@@ -369,6 +370,84 @@ def rides(browser):
     page.close()
 
 
+def street_view(browser):
+    folder = '2014-finale-street-view'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '17\u202f958' in page.inner_text('#panels'), 'instance seule : description du plan')
+    shot(page, 'rues-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('450')")
+    page.keyboard.press('End')
+    check('valide' in stats() and '2 / 2' in stats(), 'demonstration : 450 m, valide')
+    page.locator('#panels tbody tr').nth(1).click()
+    check('dont 450 m nouveaux' in page.inner_text('#panels'), 'clic sur une voiture : son parcours')
+    shot(page, 'rues-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button', has_text='aucune rue').click()
+    check('Voiture 1' in page.inner_text('#panels'), 'clic sur une erreur : voiture choisie')
+
+    # Instance officielle : des voitures qui tournent au hasard pendant toute la duree.
+    page.select_option('#instance', 'donnees/paris_54000.txt')
+    page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes('17\\u202f958')")
+    elapsed = upload(page, 'hasard.out', walks(ROOT / folder / 'donnees/paris_54000.txt'))
+    check('valide' in stats() and elapsed < 5, f'Paris, parcours au hasard charges en {elapsed:.1f} s')
+    page.click('#play')
+    page.wait_for_timeout(2000)
+    page.click('#play')
+    check(int(page.input_value('#slider')) > 0, 'lecture animee')
+    page.click('#last')
+    shot(page, 'rues-paris')
+    page.locator('#panels tbody tr').nth(0).click()
+    check('parcourus' in page.inner_text('#panels'), 'clic sur une voiture : detail')
+    for _ in range(6):
+        page.click('.carte-zoom button >> nth=0')
+    x, y = map_point(page)
+    page.mouse.click(x, y)
+    found = False
+    for dy in range(-150, 150, 5):
+        page.mouse.move(x, y + dy)
+        page.wait_for_timeout(30)
+        if not page.locator('.bulle').is_hidden() and 'Rue ' in page.inner_text('.bulle'):
+            page.mouse.click(x, y + dy)
+            found = True
+            break
+    check(found, 'infobulle sur une rue')
+    page.wait_for_timeout(200)
+    check('Rue ' in page.inner_text('#panels'), 'clic sur une rue : detail')
+    shot(page, 'rues-paris-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def walks(path):
+    """Charge d'essai, sans recherche : chaque voiture avance au hasard tant qu'il reste du temps."""
+    lines = path.read_text().split('\n')
+    N, M, T, C, S = map(int, lines[0].split())
+    links = [[] for _ in range(N)]
+    for line in lines[1 + N:1 + N + M]:
+        a, b, d, cost, _ = map(int, line.split())
+        links[a].append((b, cost))
+        if d == 2:
+            links[b].append((a, cost))
+    rng = random.Random(1)
+    out = [str(C)]
+    for _ in range(C):
+        route, now = [S], 0
+        while True:
+            exits = [x for x in links[route[-1]] if now + x[1] <= T]
+            if not exits:
+                break
+            to, cost = rng.choice(exits)
+            route.append(to)
+            now += cost
+        out.append(str(len(route)))
+        out.extend(map(str, route))
+    return ('\n'.join(out) + '\n').encode()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -380,6 +459,7 @@ with sync_playwright() as p:
     routers(browser)
     city_plan(browser)
     rides(browser)
+    street_view(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')
