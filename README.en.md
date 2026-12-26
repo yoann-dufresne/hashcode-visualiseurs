@@ -20,6 +20,7 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 | Book scanning (qualification round) | 2020 | [2020-qualif-livres](2020-qualif-livres) |
 | Assembling smartphones (final round) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
 | Traffic signaling (qualification round) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
+| Mentorship and Teamwork (qualification round) | 2022 | [2022-qualif-mentorat](2022-qualif-mentorat) |
 | Santa Tracker (final round) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |
 
 The other problems are listed on the summary page and are still to be done.

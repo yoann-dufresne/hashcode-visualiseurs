@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentorship and Teamwork - Hash Code 2022</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des personnes ont des comp&#233;tences &#224; diff&#233;rents niveaux ; des projets demandent des &#233;quipes. Il faut choisir quels projets r&#233;aliser, avec qui et dans quel ordre, pour r&#233;unir le plus de points.</p>
+  <ul>
+    <li>Un projet dure un nombre de jours fixe et demande une personne par <b>r&#244;le</b>, avec une comp&#233;tence &#224; un niveau donn&#233;. Une personne tient au plus un r&#244;le par projet, et travaille sur un seul projet &#224; la fois.</li>
+    <li>Une personne peut tenir un r&#244;le si elle a le niveau demand&#233;, ou <b>un niveau de moins</b> quand un membre de l'&#233;quipe a ce niveau et peut l'aider. Une comp&#233;tence inconnue vaut le niveau 0.</li>
+    <li>Quand un projet se termine, ceux dont le r&#244;le demandait un niveau &#233;gal ou sup&#233;rieur au leur <b>gagnent un niveau</b> dans cette comp&#233;tence.</li>
+    <li>Un projet rapporte son score s'il est fini avant son &#233;ch&#233;ance, puis un point de moins par jour de retard, jamais moins de z&#233;ro.</li>
+  </ul>
+  <p>Les six instances officielles : <code>a_an_example</code> (l'exemple : 3 personnes, 3 projets), <code>b_better_start_small</code> (50 personnes, 100 projets), <code>c_collaboration</code> (1 500 personnes, 1 000 projets), <code>d_dense_schedule</code> (500 personnes), <code>e_exceptional_skills</code> (800 personnes, 10 000 projets) et <code>f_find_great_mentors</code> (1 000 personnes, 19 413 projets).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. Sa premi&#232;re ligne donne le nombre de projets r&#233;alis&#233;s. Puis, pour chacun : une ligne avec son nom, et une ligne avec les noms des personnes dans l'ordre des r&#244;les, comme <code>Bob Anna</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le planning de chacun s'affiche et les niveaux montent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Dans la frise, chaque ligne est une personne. Cliquer sur une barre choisit un projet : il est encadr&#233; chez chacun de ses membres, avec son &#233;ch&#233;ance. La grille montre qui sait faire quoi &#224; l'instant affich&#233; ; les niveaux gagn&#233;s y deviennent verts. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 33 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Les projets d'une personne se suivent dans l'ordre du fichier. Chacun commence d&#232;s que tous ses membres sont libres ; les niveaux sont ceux du d&#233;but du projet.</li>
+    <li>Un projet de <code>D</code> jours commenc&#233; au jour <code>s</code> occupe les jours <code>s</code> &#224; <code>s + D - 1</code>. L'affichage de l'instant <code>t</code> montre ce qui est fait apr&#232;s <code>t</code> jours.</li>
+    <li>Une <b>erreur</b> fait refuser la solution, comme le dit l'&#233;nonc&#233; : projet inconnu ou cit&#233; deux fois, personne inconnue ou &#224; deux r&#244;les, nombre de noms faux, niveau insuffisant. Pour que la suite reste visible, le projet fautif n'est pas r&#233;alis&#233; ; les scores sont alors indicatifs.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Contributors have skills at various levels; projects need teams. The projects to carry out, their teams and their order must be chosen to gather the most points.</p>
+  <ul>
+    <li>A project lasts a fixed number of days and needs one person per <b>role</b>, with a skill at a given level. A person fills at most one role per project, and works on one project at a time.</li>
+    <li>A person can fill a role if they have the required level, or <b>one level less</b> when a team member has that level and can mentor them. An unknown skill counts as level 0.</li>
+    <li>When a project ends, those whose role required a level equal to or above theirs <b>gain one level</b> in that skill.</li>
+    <li>A project earns its score if it is finished before its best before day, then one point less per day late, never below zero.</li>
+  </ul>
+  <p>The six official data sets: <code>a_an_example</code> (the example: 3 contributors, 3 projects), <code>b_better_start_small</code> (50 contributors, 100 projects), <code>c_collaboration</code> (1,500 contributors, 1,000 projects), <code>d_dense_schedule</code> (500 contributors), <code>e_exceptional_skills</code> (800 contributors, 10,000 projects) and <code>f_find_great_mentors</code> (1,000 contributors, 19,413 projects).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. Its first line gives the number of projects carried out. Then, for each one: a line with its name, and a line with the names of the contributors in role order, such as <code>Bob Anna</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: everyone's schedule appears and levels go up, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>In the timeline, each row is a contributor. Click a bar to select a project: it is framed for each of its members, with its best before day. The grid shows who can do what at the displayed time; gained levels turn green. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 33 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>The projects of a contributor follow each other in file order. Each one starts as soon as all its members are free; levels are those at the start of the project.</li>
+    <li>A project of <code>D</code> days starting on day <code>s</code> takes days <code>s</code> to <code>s + D - 1</code>. The display at time <code>t</code> shows what is done after <code>t</code> days.</li>
+    <li>An <b>error</b> gets the solution rejected, as the problem statement says: unknown project or project listed twice, unknown contributor or contributor in two roles, wrong number of names, insufficient level. To keep the rest visible, the faulty project is not carried out; scores are then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/frise.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

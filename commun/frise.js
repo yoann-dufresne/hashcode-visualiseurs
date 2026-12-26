@@ -298,14 +298,13 @@
         time = t;
         redraw();
       },
-      /* Rend visible la ligne `row` entre `start` et `stop` ; agrandit si la barre est trop fine. */
+      /* Rend visible la ligne `row` entre `start` et `stop` ; agrandit seulement si la barre est trop fine. */
       show: function (row, start, stop) {
         if (!width) return;
         if (start !== undefined) {
           var wide = (stop - start) * sx;
           if (wide < 8) zoom *= 40 / Math.max(wide, 40 / maxZoom());
         }
-        if (sy < 6) zoom = Math.max(zoom, 10 / fitY());
         clamp();
         if (row < r0 || row + 1 > r0 + plotHeight() / sy) r0 = row + 0.5 - plotHeight() / sy / 2;
         if (start !== undefined && (start < t0 || stop > t0 + plotWidth() / sx)) {

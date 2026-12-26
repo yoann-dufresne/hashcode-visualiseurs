@@ -60,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -988,7 +988,106 @@ def quickest(path):
     return '\n'.join([str(len(out) // 2), *out, '']).encode()
 
 
+def mentorship(browser):
+    folder = '2022-qualif-mentorat'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '50 personnes' in page.inner_text('#panels'), 'instance seule : description')
+    check(page.locator('.frise').is_hidden(), 'pas de frise sans solution')
+    page.locator('.panels section:nth-child(3) tbody tr:visible').first.click()
+    check('Comp\u00e9tence' in page.inner_text('.panels section:nth-child(1)'), 'clic sur une personne : ses competences')
+    page.wait_for_timeout(100)
+    shot(page, 'mentorat-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('/ 3')")
+    page.keyboard.press('End')
+    check(valid(stats()) and '3 / 3' in stats() and '\n33\n' in stats(), 'demonstration : 33 points, 3 projets')
+    page.locator('.panels section:nth-child(2) tbody tr:visible', has_text='Logging').click()
+    check('7 jour(s) de retard, 3 points' in page.inner_text('#panels'), 'clic sur un projet : son retard')
+    page.locator('.panels section:nth-child(1) tbody tr').first.click()
+    check('Au d\u00e9part' in page.inner_text('.panels section:nth-child(1)'), 'clic sur un role : la personne')
+    page.locator('.panels section:nth-child(2) tbody tr:visible', has_text='WebServer').click()
+    page.wait_for_timeout(100)
+    shot(page, 'mentorat-demo')
+    page.keyboard.press('Home')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 6, 'solution invalide : 6 erreurs')
+    page.locator('#issues button', has_text='Logging : Anna').click()
+    check('Projet Logging' in page.inner_text('#panels'), 'clic sur une erreur : projet choisi')
+
+    for name, people in (('c_collaboration', '1\u202f500'), ('d_dense_schedule', '500'), ('e_exceptional_skills', '800'),
+                         ('f_find_great_mentors', '1\u202f000')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}.in.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{people} personnes')")
+        opened = time.time() - start
+        elapsed = upload(page, 'simple.out', easiest(ROOT / folder / f'donnees/{name}.in.txt'))
+        check(valid(stats()) and opened < 8 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.click('#play')
+        frames = page.evaluate("""new Promise(done => { let n = 0; const start = performance.now();
+            (function f() { n++; if (performance.now() - start > 2000) done(n / 2); else requestAnimationFrame(f); })(); })""")
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0 and frames > 4, f'lecture animee : {frames:.0f} images par seconde')
+        page.click('#last')
+        page.locator('.panels section:nth-child(2) tbody tr:visible').first.click()
+        check('jour(s) de travail' in page.inner_text('#panels'), 'clic sur un projet : detail')
+        page.wait_for_timeout(200)
+        shot(page, f'mentorat-{name[0]}')
+        page.click('#first')
+        for _ in range(6):
+            page.click('.carte:not(.frise) .carte-zoom button >> nth=0')
+        page.locator('.carte:not(.frise) canvas').scroll_into_view_if_needed()
+        box = page.locator('.carte:not(.frise) canvas').bounding_box()
+        page.mouse.click(box['x'] + box['width'] * 0.5, box['y'] + box['height'] * 0.5)
+        page.mouse.move(box['x'] + box['width'] * 0.5 + 1, box['y'] + box['height'] * 0.5)
+        page.wait_for_timeout(200)
+        check('niveau' in page.inner_text('.carte:not(.frise) .bulle'), 'infobulle sur une case')
+        shot(page, f'mentorat-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def easiest(path, most=300):
+    """Charge d'essai, sans recherche : les projets par echeance, sans mentorat, chaque role au plus tot libre."""
+    lines = path.read_text().split('\n')
+    C, P = map(int, lines[0].split())
+    i, names, levels = 1, [], []
+    for _ in range(C):
+        name, count = lines[i].split()
+        names.append(name)
+        levels.append({s: int(v) for s, v in (line.split() for line in lines[i + 1:i + 1 + int(count)])})
+        i += 1 + int(count)
+    projects = []
+    for _ in range(P):
+        name, days, _, before, count = lines[i].split()
+        roles = [(s, int(v)) for s, v in (line.split() for line in lines[i + 1:i + 1 + int(count)])]
+        projects.append((int(before), name, int(days), roles))
+        i += 1 + int(count)
+    free, out = [0] * C, []
+    for _, name, days, roles in sorted(projects):
+        team = []
+        for skill, level in roles:
+            able = [c for c in range(C) if levels[c].get(skill, 0) >= level and c not in team]
+            if not able:
+                break
+            team.append(min(able, key=free.__getitem__))
+        if len(team) < len(roles):
+            continue
+        end = max(free[c] for c in team) + days
+        for c, (skill, level) in zip(team, roles):
+            free[c] = end
+            if levels[c].get(skill, 0) == level:
+                levels[c][skill] = level + 1
+        out += [name, ' '.join(names[c] for c in team)]
+        if len(out) >= 2 * most:
+            break
+    return '\n'.join([str(len(out) // 2), *out, '']).encode()
+
+
 TRIALS = {
+    '2022-qualif-mentorat': mentorship,
     '2020-qualif-livres': books,
     '2019-finale-compilation': compilation,
     '2014-finale-street-view': street_view, '2015-qualif-data-center': data_center, '2016-finale-satellites': satellites,
