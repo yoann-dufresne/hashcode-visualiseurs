@@ -6,6 +6,7 @@ aucune erreur, aucun texte non traduit, aucun debordement. Puis essaie chaque su
 import pathlib
 import re
 import sys
+import time
 
 from playwright.sync_api import sync_playwright
 
@@ -172,6 +173,73 @@ def first_fit(path):
     return ('\n'.join(out) + '\n').encode()
 
 
+def routers(browser):
+    folder = '2017-finale-routeurs'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '21\u202f942' in page.inner_text('#panels'), 'instance seule : description du plan')
+    shot(page, 'routeurs-instance')
+    page.click('#demo')
+    page.wait_for_function("document.querySelector('#stats').innerText.includes('35\u202f017')")
+    check('valide' in stats() and '35 / ' in stats(), 'demonstration : 35017 points, valide')
+    page.locator('#panels tbody tr').first.click()
+    check('seul couvre' in page.inner_text('#panels'), 'clic sur un routeur : detail')
+    shot(page, 'routeurs-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 7, 'solution invalide : 7 erreurs')
+    page.locator('#issues button', has_text='[1, 6]').first.click()
+    check('Case [1, 6] : mur' in page.inner_text('#panels'), 'clic sur une erreur : case choisie')
+
+    # Plus grosse instance, avec une charge d'essai : cable en peigne et routeurs reguliers.
+    page.select_option('#instance', 'donnees/lets_go_higher.in')
+    page.wait_for_function("document.querySelector('#panels').innerText.includes('288\u202f108')")
+    start = time.time()
+    page.set_input_files('#file-solution', files=[{'name': 'peigne.out', 'mimeType': 'text/plain',
+                                                   'buffer': comb(ROOT / folder / 'donnees/lets_go_higher.in')}])
+    page.wait_for_selector('#remove:not([hidden])')
+    elapsed = time.time() - start
+    check('valide' in stats() and elapsed < 5, f'plus grosse instance, solution chargee en {elapsed:.1f} s')
+    page.locator('.carte canvas').scroll_into_view_if_needed()
+    box = page.locator('.carte canvas').bounding_box()
+    page.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
+    page.wait_for_timeout(100)
+    check('case [' in page.inner_text('.bulle'), 'infobulle au survol')
+    shot(page, 'routeurs-grande')
+    page.locator('#panels tbody tr').nth(3).click()
+    for _ in range(6):
+        page.click('.carte-zoom button >> nth=0')
+    page.locator('#panels tbody tr').nth(3).click()
+    page.wait_for_timeout(200)
+    shot(page, 'routeurs-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def comb(path):
+    """Charge d'essai, sans recherche : cable en peigne, routeurs a pas fixe, dans la limite du budget."""
+    lines = path.read_text().split('\n')
+    H, W, R = map(int, lines[0].split())
+    Pb, Pr, B = map(int, lines[1].split())
+    br, bc = map(int, lines[2].split())
+    cells, routers, cost = [], [], 0
+    for c in list(range(bc - 1, -1, -1)) + list(range(bc + 1, W)):
+        cells.append(f'{br} {c}')
+        cost += Pb
+    for c in range(R, W, 2 * R + 1):
+        for rows in (range(br - 1, -1, -1), range(br + 1, H)):
+            for r in rows:
+                if cost + Pb + Pr > B:
+                    break
+                if c != bc:
+                    cells.append(f'{r} {c}')
+                    cost += Pb
+                if (r - br) % (2 * R + 1) == 0 and lines[3 + r][c] != '#':
+                    routers.append(f'{r} {c}')
+                    cost += Pr
+    return '\n'.join([str(len(cells)), *cells, str(len(routers)), *routers, '']).encode()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -180,6 +248,7 @@ with sync_playwright() as p:
                 visit(browser, path, lang, width)
     delivery(browser)
     data_center(browser)
+    routers(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')

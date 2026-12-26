@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Router placement - Hash Code 2017</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Il faut couvrir un b&#226;timent en Wi-Fi. On choisit o&#249; poser des routeurs, et on les relie par un c&#226;ble &#224; la fibre, qui n'arrive qu'en un point. Tout se paie sur un budget.</p>
+  <ul>
+    <li>Le b&#226;timent est une grille de cases : &#224; couvrir, vides (inutile de les couvrir) ou murs.</li>
+    <li>Un routeur couvre un carr&#233; de rayon <code>R</code> autour de lui, sauf l&#224; o&#249; un mur se trouve dans le rectangle qui va du routeur &#224; la case.</li>
+    <li>Le c&#226;ble part de la case initiale et s'&#233;tend de case en case, diagonales comprises, y compris &#224; travers les murs. Un routeur se pose sur une case c&#226;bl&#233;e qui n'est pas un mur.</li>
+    <li>Score : 1000 points par case &#224; couvrir couverte, plus 1 point par unit&#233; de budget non d&#233;pens&#233;e.</li>
+  </ul>
+  <p>Les quatre instances officielles : <code>charleston_road</code> (240 x 180 cases), <code>rue_de_londres</code> (559 x 404), <code>opera</code> (667 x 540) et <code>lets_go_higher</code> (872 x 975, 288 108 cases &#224; couvrir).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte en deux listes, chacune pr&#233;c&#233;d&#233;e de sa longueur :</p>
+  <ul>
+    <li>les cases &#224; c&#226;bler, une par ligne (<code>rang&#233;e colonne</code>), dans l'ordre : chacune doit toucher une case d&#233;j&#224; c&#226;bl&#233;e ;</li>
+    <li>les cases o&#249; poser un routeur, une par ligne.</li>
+  </ul>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le c&#226;ble, les routeurs et la couverture apparaissent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un routeur pour voir la zone qu'il couvre, sur une case pour voir quels routeurs la couvrent. Le tableau commence par les routeurs les moins utiles : ceux qui sont seuls &#224; couvrir le moins de cases. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 35 017 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Une <b>erreur</b> fait refuser la solution. Pour que la suite reste visible, un routeur fautif (dans un mur, hors du c&#226;ble, en double) n'est pas pos&#233;. Une case c&#226;bl&#233;e qui ne touche aucune case c&#226;bl&#233;e est signal&#233;e et dessin&#233;e en rouge, mais gard&#233;e : seule la coupure est signal&#233;e, pas tout ce qui suit. Le score est alors indicatif.</li>
+    <li>La d&#233;pense compte les cases c&#226;bl&#233;es et les routeurs retenus, chacun une fois ; la case initiale est gratuite.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict. L'&#233;nonc&#233; ne dit pas comment le correcteur de Google traitait les espaces en trop ou les lignes vides : cette page les tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A building needs Wi-Fi coverage. You choose where to put wireless routers and connect them with a cable to the fiber backbone, which only reaches one point. Everything is paid from a budget.</p>
+  <ul>
+    <li>The building is a grid of cells: targets (to be covered), void cells (no need to cover them) or walls.</li>
+    <li>A router covers a square of radius <code>R</code> around it, except where a wall lies in the rectangle spanning the router and the cell.</li>
+    <li>The backbone starts at the initial cell and grows cell by cell, diagonals included, through walls too. A router goes on a connected cell that is not a wall.</li>
+    <li>Score: 1000 points per target cell covered, plus 1 point per unit of budget left.</li>
+  </ul>
+  <p>The four official data sets: <code>charleston_road</code> (240 x 180 cells), <code>rue_de_londres</code> (559 x 404), <code>opera</code> (667 x 540) and <code>lets_go_higher</code> (872 x 975, 288,108 target cells).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file holding two lists, each preceded by its length:</p>
+  <ul>
+    <li>the cells to connect to the backbone, one per line (<code>row column</code>), in order: each must touch a cell already connected;</li>
+    <li>the cells where routers are placed, one per line.</li>
+  </ul>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the backbone, the routers and the coverage appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a router to see the area it covers, a cell to see which routers cover it. The table starts with the least useful routers: those that are alone in covering the fewest cells. <b>Demo</b> loads the example from the problem statement, worth 35,017 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>An <b>error</b> gets the solution rejected. To keep the rest visible, a faulty router (in a wall, off the backbone, placed twice) is not installed. A backbone cell touching no connected cell is reported and drawn in red, but kept: only the break is reported, not everything after it. The score is then only indicative.</li>
+    <li>The cost counts the accepted backbone cells and routers, each once; the initial cell is free.</li>
+    <li>A <b>warning</b> does not change the verdict. The statement does not say how Google's judge handled extra spaces or blank lines: this page accepts them.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
