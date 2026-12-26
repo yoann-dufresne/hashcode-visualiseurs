@@ -57,6 +57,7 @@ test('actions fautives sans effet', () => {
   const late = Sim.simulate(example, read('exemples/invalide.out'));
   assert.deepStrictEqual([late.end, at(late, 15)], [15, [120, 0, 8, 0, 2, 2]]); // Float 9 arrete a la seconde 15
   assert.deepStrictEqual(codes(run(['Float 15', 'Float 1'])), ['sim.time']);
+  assert.deepStrictEqual([codes(run(['Float 99'])), run(['Float 99']).end], [['sim.time'], 15]);
   assert.deepStrictEqual(codes(run(['Float 15', 'LoadCarrots 1'])), []); // charger a la derniere seconde reste permis
   assert.deepStrictEqual(codes(run(['LoadGift Olivia', 'LoadGift Olivia', 'LoadGift Zoe', 'DeliverGift Olivia'])),
     ['sim.loaded', 'sim.unknown', 'sim.far']);

@@ -133,7 +133,8 @@
       if (!byGift) {
         value = /^\d+$/.test(arg) ? Number(arg) : NaN;
         var min = name === 'Float' || name === 'LoadCarrots' ? 1 : 0;
-        var max = name === 'Float' ? T : name === 'LoadCarrots' ? 1e6 : 1e9;
+        // Un Float plus long que la duree est joue jusqu'a la fin, puis signale.
+        var max = name === 'LoadCarrots' ? 1e6 : 1e9;
         if (!(value >= min && value <= max)) return refuse('out.value', { min: min, max: max });
       }
 
