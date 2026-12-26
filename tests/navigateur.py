@@ -60,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph|lib|book|books|signup|signups|scan|points|days|status|skill|skills|cell|how|person|people|projects|caches|links|link|frise|video)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -1086,7 +1086,94 @@ def easiest(path, most=300):
     return '\n'.join([str(len(out) // 2), *out, '']).encode()
 
 
+def videos(browser):
+    folder = '2017-qualif-videos'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '100 vid\u00e9os, 10 points d' in page.inner_text('#panels'), 'instance seule : description')
+    check(page.locator('.frise').is_hidden() and page.locator('#controls').is_hidden(), 'sans solution : ni caches ni temps')
+    shot(page, 'videos-instance')
+    page.click('#demo')
+    page.wait_for_function("document.querySelector('#stats').innerText.includes('462\u202f500')")
+    check(valid(stats()) and '3 / 3' in stats() and '62,5 %' in stats(), 'demonstration : 462500 points, valide')
+    check(page.locator('#controls').is_hidden(), 'sujet sans temps : pas de commandes de lecture')
+    page.locator('.panels section:nth-child(2) tbody tr').nth(1).click()
+    check('Cache 1' in page.inner_text('.panels section:nth-child(1)'), 'clic sur un cache : detail')
+    page.locator('.panels section:nth-child(1) tbody tr').first.click()
+    check('Vid\u00e9o 3' in page.inner_text('.panels section:nth-child(1)'), 'clic sur une video du cache : detail')
+    page.wait_for_timeout(100)
+    shot(page, 'videos-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 7, 'solution invalide : 7 erreurs')
+    page.locator('#issues button', has_text='capacit\u00e9').click()
+    check('Cache 1' in page.inner_text('.panels section:nth-child(1)'), 'clic sur une erreur : cache choisi')
+
+    for name, count in (('videos_worth_spreading.in', '100 caches'), ('trending_today.in', '100 caches'), ('kittens.in.txt', '500 caches')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{count} de ')")
+        opened = time.time() - start
+        elapsed = upload(page, 'populaires.out', popular(ROOT / folder / f'donnees/{name}'))
+        check(valid(stats()) and opened < 8 and elapsed < 10, f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.wait_for_timeout(200)
+        shot(page, f'videos-{name[0]}')
+        page.locator('.panels section:nth-child(4) tbody tr').first.click()
+        check('copie(s)' in page.inner_text('.panels section:nth-child(1)'), 'clic sur une video : detail')
+        page.locator('.panels section:nth-child(3) tbody tr').first.click()
+        check('vers le centre de donn\u00e9es' in page.inner_text('.panels section:nth-child(1)'), 'clic sur un point d acces : detail')
+        for _ in range(8):
+            page.click('.carte:not(.frise) .carte-zoom button >> nth=0')
+        page.locator('.carte:not(.frise) canvas').scroll_into_view_if_needed()
+        box = page.locator('.carte:not(.frise) canvas').bounding_box()
+        page.mouse.click(box['x'] + box['width'] * 0.5, box['y'] + box['height'] * 0.5)
+        page.mouse.move(box['x'] + box['width'] * 0.5 + 1, box['y'] + box['height'] * 0.5)
+        page.wait_for_timeout(200)
+        check('point d' in page.inner_text('.carte:not(.frise) .bulle'), 'infobulle sur une case')
+        shot(page, f'videos-{name[0]}-zoom')
+        page.locator('.frise canvas').scroll_into_view_if_needed()
+        box = page.locator('.frise canvas').bounding_box()
+        page.mouse.move(box['x'] + box['width'] * 0.3, box['y'] + 30)
+        page.wait_for_timeout(100)
+        check('Cache ' in page.inner_text('.frise .bulle'), 'infobulle sur un cache')
+        shot(page, f'videos-{name[0]}-caches')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def popular(path):
+    """Charge d'essai, sans recherche : chaque cache prend les videos les plus demandees par ses voisins."""
+    numbers = iter(map(int, path.read_text().split()))
+    V, E, R, C, X = (next(numbers) for _ in range(5))
+    size = [next(numbers) for _ in range(V)]
+    links = []
+    for _ in range(E):
+        next(numbers)
+        links.append([(next(numbers), next(numbers))[0] for _ in range(next(numbers))])
+    asked = [{} for _ in range(E)]
+    for _ in range(R):
+        v, e, count = next(numbers), next(numbers), next(numbers)
+        asked[e][v] = asked[e].get(v, 0) + count
+    wanted = [{} for _ in range(C)]
+    for e in range(E):
+        top = sorted(asked[e].items(), key=lambda x: -x[1])[:100]
+        for c in links[e]:
+            for v, count in top:
+                wanted[c][v] = wanted[c].get(v, 0) + count
+    out = []
+    for c in range(C):
+        used, kept = 0, [c]
+        for v, _ in sorted(wanted[c].items(), key=lambda x: -x[1]):
+            if used + size[v] <= X:
+                used += size[v]
+                kept.append(v)
+        out.append(' '.join(map(str, kept)))
+    return '\n'.join([str(C), *out, '']).encode()
+
+
 TRIALS = {
+    '2017-qualif-videos': videos,
     '2022-qualif-mentorat': mentorship,
     '2020-qualif-livres': books,
     '2019-finale-compilation': compilation,

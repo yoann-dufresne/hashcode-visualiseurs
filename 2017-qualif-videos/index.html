@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streaming videos - Hash Code 2017</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des vid&#233;os sont stock&#233;es dans un centre de donn&#233;es lointain. Des serveurs de cache, plus proches des internautes, peuvent en garder des copies. Il faut choisir quelles vid&#233;os copier dans chaque cache pour r&#233;duire l'attente.</p>
+  <ul>
+    <li>Chaque vid&#233;o a une taille en Mo ; tous les caches ont la m&#234;me <b>capacit&#233;</b>.</li>
+    <li>Un <b>point d'acc&#232;s</b> est un groupe d'internautes. Il est reli&#233; au centre de donn&#233;es, et &#224; certains caches avec une latence plus faible.</li>
+    <li>Une <b>demande</b> dit combien de fois une vid&#233;o est demand&#233;e depuis un point d'acc&#232;s. Elle est servie par la source la plus proche qui a la vid&#233;o : un cache reli&#233;, sinon le centre de donn&#233;es.</li>
+    <li>Le score est le <b>temps gagn&#233; en moyenne par demande</b>, en microsecondes, arrondi vers le bas.</li>
+  </ul>
+  <p>Les quatre instances officielles : <code>me_at_the_zoo</code> (100 vid&#233;os, 10 points d'acc&#232;s, 10 caches), <code>videos_worth_spreading</code> et <code>trending_today</code> (10 000 vid&#233;os, 100 points d'acc&#232;s, 100 caches) et <code>kittens</code> (10 000 vid&#233;os, 1 000 points d'acc&#232;s, 500 caches).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. Sa premi&#232;re ligne donne le nombre de caches d&#233;crits. Puis, une ligne par cache : son num&#233;ro, suivi des num&#233;ros des vid&#233;os qu'il garde, comme <code>1 3 1</code> (le cache 1 contient les vid&#233;os 3 et 1).</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le contenu des caches et les liaisons utiles s'affichent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Dans le remplissage, chaque ligne est un cache ; une copie orange n'est jamais la plus proche d'aucune demande : sa place est perdue. La grille montre les liaisons entre caches (lignes) et points d'acc&#232;s (colonnes). Cliquer sur une vid&#233;o, une case ou une ligne de tableau donne le d&#233;tail. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 462 500 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>&#192; latence &#233;gale, une demande est compt&#233;e pour le cache de plus petit num&#233;ro.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : num&#233;ro de cache ou de vid&#233;o inconnu, cache d&#233;crit deux fois, vid&#233;o cit&#233;e deux fois sur une ligne, capacit&#233; d&#233;pass&#233;e, nombre de lignes faux. Pour que la suite reste visible, la vid&#233;o ou la ligne fautive est ignor&#233;e ; les vid&#233;os d'une ligne sont rang&#233;es dans l'ordre tant qu'elles tiennent. Le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Videos are stored in a remote data center. Cache servers, closer to the viewers, can keep copies of some of them. The videos to copy into each cache must be chosen to cut waiting time.</p>
+  <ul>
+    <li>Each video has a size in MB; all caches have the same <b>capacity</b>.</li>
+    <li>An <b>endpoint</b> is a group of viewers. It is connected to the data center, and to some caches with a lower latency.</li>
+    <li>A <b>request description</b> says how many times a video is requested from an endpoint. It is served by the closest source that has the video: a connected cache, otherwise the data center.</li>
+    <li>The score is the <b>time saved per request on average</b>, in microseconds, rounded down.</li>
+  </ul>
+  <p>The four official data sets: <code>me_at_the_zoo</code> (100 videos, 10 endpoints, 10 caches), <code>videos_worth_spreading</code> and <code>trending_today</code> (10,000 videos, 100 endpoints, 100 caches) and <code>kittens</code> (10,000 videos, 1,000 endpoints, 500 caches).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. Its first line gives the number of caches described. Then, one line per cache: its id, followed by the ids of the videos it keeps, such as <code>1 3 1</code> (cache 1 holds videos 3 and 1).</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the contents of the caches and the useful connections appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>In the contents view, each row is a cache; an orange copy is never the closest one for any request: its space is wasted. The grid shows the connections between caches (rows) and endpoints (columns). Click a video, a cell or a table row for details. <b>Demo</b> loads the example from the problem statement, worth 462,500 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>With equal latencies, a request is counted for the cache with the smallest id.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown cache or video id, cache described twice, video listed twice on a line, capacity exceeded, wrong number of lines. To keep the rest visible, the faulty video or line is ignored; the videos of a line are stored in order as long as they fit. The score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/frise.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
