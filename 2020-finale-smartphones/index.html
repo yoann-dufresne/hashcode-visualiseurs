@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assembling smartphones - Hash Code 2020</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des bras robotis&#233;s assemblent des t&#233;l&#233;phones sur un plan de travail quadrill&#233;. Il faut choisir o&#249; les fixer, quelles t&#226;ches donner &#224; chacun, et le mouvement de chaque bras, pas apr&#232;s pas.</p>
+  <ul>
+    <li>Un bras est fix&#233; sur un <b>point de fixation</b>. Il occupe toutes les cases de cette fixation jusqu'&#224; sa <b>pince</b>.</li>
+    <li>A chaque pas, un bras s'&#233;tend d'une case (en haut, en bas, &#224; droite, &#224; gauche), se r&#233;tracte d'une case, ou attend. Aller dans la case d'o&#249; vient la pince, c'est se r&#233;tracter.</li>
+    <li>Un bras ne peut pas entrer dans une case occup&#233;e par un bras (lui compris), ni dans un point de fixation. Il peut entrer dans la case qu'une autre pince quitte au m&#234;me pas.</li>
+    <li>Une <b>t&#226;che</b> est une suite de points d'assemblage, que la pince d'un m&#234;me bras visite dans l'ordre. Elle rapporte son score une fois termin&#233;e. Un bras fait ses t&#226;ches l'une apr&#232;s l'autre.</li>
+  </ul>
+  <p>Les six instances officielles vont de <code>a_example</code> (5 x 4, 2 bras, 3 t&#226;ches) &#224; <code>f_decentralized</code> (300 x 300, 50 bras, 1000 t&#226;ches) ; <code>c_few_arms</code> a le plus grand plan (500 x 500), <code>d_tight_schedule</code> seulement 200 pas pour 100 bras.</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte : le nombre de bras, puis trois lignes par bras. <code>x y Z K</code> (la fixation, le nombre de t&#226;ches, le nombre d'instructions), les num&#233;ros des <code>Z</code> t&#226;ches, puis les <code>K</code> instructions <code>R L U D W</code> s&#233;par&#233;es par des espaces. <code>U</code> fait monter : y augmente vers le haut, comme dans les figures de l'&#233;nonc&#233;.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les bras apparaissent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un bras ou un point d'assemblage pour voir son d&#233;tail ; recliquer au m&#234;me endroit passe &#224; l'objet suivant. Une erreur cliqu&#233;e va juste avant le pas fautif et marque d'une croix la case vis&#233;e. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 11 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>A chaque pas, les r&#233;tractions sont faites d'abord, puis les extensions, dans l'ordre des bras : si deux bras visent la m&#234;me case libre, le premier y entre et le second est fautif.</li>
+    <li>Une <b>erreur</b> fait refuser la solution. Un mouvement interdit arr&#234;te le bras o&#249; il est : ses instructions suivantes sont ignor&#233;es, mais il occupe toujours ses cases. Un bras mal fix&#233; est ignor&#233; ; une t&#226;che inconnue ou donn&#233;e deux fois est retir&#233;e ; une t&#226;che attribu&#233;e et non termin&#233;e est une erreur. Les scores sont alors indicatifs.</li>
+    <li>Une t&#226;che termin&#233;e en un point rapporte d&#232;s ce pas. Si la suivante commence au m&#234;me point, ce point compte pour les deux au m&#234;me pas.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Robotic arms assemble phones on a gridded workspace. The goal is to choose where to mount them, which tasks each one gets, and how each arm moves, step by step.</p>
+  <ul>
+    <li>An arm is installed on a <b>mount point</b>. It occupies all the cells from that mount point to its <b>gripper</b>.</li>
+    <li>At each step an arm expands by one cell (up, down, right, left), retracts by one cell, or waits. Moving into the cell the gripper came from is retracting.</li>
+    <li>An arm cannot enter a cell occupied by an arm (itself included), nor a mount point. It can enter the cell that another gripper leaves in the same step.</li>
+    <li>A <b>task</b> is a sequence of assembly points that the gripper of one arm visits in order. It earns its score once completed. An arm does its tasks one after the other.</li>
+  </ul>
+  <p>The six official data sets range from <code>a_example</code> (5 x 4, 2 arms, 3 tasks) to <code>f_decentralized</code> (300 x 300, 50 arms, 1000 tasks); <code>c_few_arms</code> has the largest workspace (500 x 500), <code>d_tight_schedule</code> only 200 steps for 100 arms.</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file: the number of arms, then three lines per arm. <code>x y Z K</code> (the mount point, the number of tasks, the number of instructions), the numbers of the <code>Z</code> tasks, then the <code>K</code> instructions <code>R L U D W</code> separated by spaces. <code>U</code> goes up: y increases upwards, as in the figures of the statement.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the arms appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click an arm or an assembly point to see its details; clicking again in the same place moves on to the next object. Clicking an error goes right before the faulty step and marks the targeted cell with a cross. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 11 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>At each step retractions happen first, then expansions, in arm order: if two arms target the same free cell, the first one gets it and the second is at fault.</li>
+    <li>An <b>error</b> gets the solution rejected. A forbidden move stops the arm where it is: its later instructions are ignored, but it still occupies its cells. A badly mounted arm is ignored; an unknown or twice-assigned task is removed; an assigned task left unfinished is an error. Scores are then only indicative.</li>
+    <li>A task completed on a point scores at that very step. If the next one starts on the same point, that point counts for both in the same step.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

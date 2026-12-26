@@ -16,6 +16,7 @@ Un visualiseur de solutions par sujet du concours Google Hash Code (2014 à 2022
 | Router placement (finale) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
 | Self-driving rides (qualification) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (finale) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
+| Assembling smartphones (finale) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
 
 Les autres sujets sont listés sur la page de résumé et restent à faire.
 

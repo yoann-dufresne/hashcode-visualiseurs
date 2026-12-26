@@ -3,6 +3,7 @@
 Ouvre la page de resume et chaque visualiseur en file://, dans les deux langues, en large et en etroit :
 aucune erreur, aucun texte non traduit, aucun debordement. Puis essaie chaque sujet a la main.
 """
+import bisect
 import pathlib
 import random
 import re
@@ -21,6 +22,11 @@ def check(ok, what):
     print('ok   ' if ok else 'ECHEC', what)
     if not ok:
         failures.append(what)
+
+
+def valid(text):
+    """Verdict "valide" : en mot entier, "invalide" le contient."""
+    return re.search(r'\bvalide\b', text) is not None
 
 
 def url(path, lang):
@@ -51,7 +57,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -73,7 +79,7 @@ def delivery(browser):
     check('sans solution' in stats() and page.locator('#controls').is_hidden(), 'instance seule : pas de solution')
     page.click('#demo')
     page.wait_for_function("document.querySelector('#stats').innerText.includes('194')")
-    check('valide' in stats(), 'demonstration : 194 points, valide')
+    check(valid(stats()), 'demonstration : 194 points, valide')
     page.keyboard.press('End')
     check('3 / 3' in stats(), 'touche Fin : 3 commandes livrees')
     page.click('#remove')
@@ -125,7 +131,7 @@ def data_center(browser):
     check('sans solution' in stats() and '625' in page.inner_text('#panels'), 'instance seule : inventaire des serveurs')
     page.click('#demo')
     page.wait_for_function("!document.querySelector('#remove').hidden")
-    check('valide' in stats() and '4 / 5' in stats() and '\n5\n' in stats(), 'demonstration : 5 points, valide')
+    check(valid(stats()) and '4 / 5' in stats() and '\n5\n' in stats(), 'demonstration : 5 points, valide')
     page.locator('#panels tbody tr[data-id="1"]').first.click()
     check('capacit\u00e9 garantie 5' in page.inner_text('#panels'), 'clic sur un groupe : detail')
     shot(page, 'data-center-demo')
@@ -142,7 +148,7 @@ def data_center(browser):
     page.set_input_files('#file-solution', files=[{'name': 'plein.out', 'mimeType': 'text/plain',
                                                    'buffer': first_fit(ROOT / folder / 'donnees/hashcode_2015_qualification_round.txt')}])
     page.wait_for_selector('#remove:not([hidden])')
-    check('valide' in stats(), 'instance officielle : solution de remplissage valide')
+    check(valid(stats()), 'instance officielle : solution de remplissage valide')
     page.locator('.carte canvas').scroll_into_view_if_needed()
     box = page.locator('.carte canvas').bounding_box()
     page.mouse.click(box['x'] + box['width'] * 0.505, box['y'] + box['height'] / 2)
@@ -181,7 +187,7 @@ def routers(browser):
     shot(page, 'routeurs-instance')
     page.click('#demo')
     page.wait_for_function("document.querySelector('#stats').innerText.includes('35\u202f017')")
-    check('valide' in stats() and '35 / ' in stats(), 'demonstration : 35017 points, valide')
+    check(valid(stats()) and '35 / ' in stats(), 'demonstration : 35017 points, valide')
     page.locator('#panels tbody tr').first.click()
     check('seul couvre' in page.inner_text('#panels'), 'clic sur un routeur : detail')
     shot(page, 'routeurs-demo')
@@ -200,7 +206,7 @@ def routers(browser):
                                                    'buffer': comb(ROOT / folder / 'donnees/lets_go_higher.in')}])
     page.wait_for_selector('#remove:not([hidden])')
     elapsed = time.time() - start
-    check('valide' in stats() and elapsed < 5, f'plus grosse instance, solution chargee en {elapsed:.1f} s')
+    check(valid(stats()) and elapsed < 5, f'plus grosse instance, solution chargee en {elapsed:.1f} s')
     page.locator('.carte canvas').scroll_into_view_if_needed()
     box = page.locator('.carte canvas').bounding_box()
     page.mouse.move(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
@@ -248,7 +254,7 @@ def city_plan(browser):
           'instance seule : les projets, pas de ville')
     page.click('#demo')
     page.wait_for_function("document.querySelector('#stats').innerText.includes('75')")
-    check('valide' in stats() and page.locator('.carte').is_visible(), 'demonstration : 75 points, valide')
+    check(valid(stats()) and page.locator('.carte').is_visible(), 'demonstration : 75 points, valide')
     page.locator('.carte canvas').scroll_into_view_if_needed()
     box = page.locator('.carte canvas').bounding_box()
     cell = min(box['width'] / 7, box['height'] / 4)
@@ -272,7 +278,7 @@ def city_plan(browser):
         page.set_input_files('#file-solution', files=[{'name': 'etageres.out', 'mimeType': 'text/plain', 'buffer': buffer}])
         page.wait_for_selector('#remove:not([hidden])', timeout=60000)
         elapsed = time.time() - start
-        check('valide' in stats() and elapsed < 8, f'{name}, {buffer.count(10) - 1} batiments charges en {elapsed:.1f} s')
+        check(valid(stats()) and elapsed < 8, f'{name}, {buffer.count(10) - 1} batiments charges en {elapsed:.1f} s')
         shot(page, f'city-{name[0]}')
         page.locator('.carte canvas').scroll_into_view_if_needed()
         box = page.locator('.carte canvas').bounding_box()
@@ -335,7 +341,7 @@ def rides(browser):
     page.click('#demo')
     page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('10')")
     page.keyboard.press('End')
-    check('valide' in stats() and '3 / 3' in stats(), 'demonstration : 10 points, 3 courses')
+    check(valid(stats()) and '3 / 3' in stats(), 'demonstration : 10 points, 3 courses')
     page.locator('#panels tbody tr').nth(1).click()
     check('2 course(s) attribu' in page.inner_text('#panels'), 'clic sur un vehicule : ses courses')
     shot(page, 'trajets-demo')
@@ -353,7 +359,7 @@ def rides(browser):
         buffer = ''.join(f'{len(range(v, 10000, vehicles))} ' + ' '.join(map(str, range(v, 10000, vehicles))) + '\n'
                          for v in range(vehicles)).encode()
         elapsed = upload(page, 'tour.out', buffer)
-        check('valide' in stats() and elapsed < 5, f'{name}, 10000 courses chargees en {elapsed:.1f} s')
+        check(valid(stats()) and elapsed < 5, f'{name}, 10000 courses chargees en {elapsed:.1f} s')
         page.click('#play')
         page.wait_for_timeout(1500)
         page.click('#play')
@@ -378,7 +384,7 @@ def street_view(browser):
     page.click('#demo')
     page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('450')")
     page.keyboard.press('End')
-    check('valide' in stats() and '2 / 2' in stats(), 'demonstration : 450 m, valide')
+    check(valid(stats()) and '2 / 2' in stats(), 'demonstration : 450 m, valide')
     page.locator('#panels tbody tr').nth(1).click()
     check('dont 450 m nouveaux' in page.inner_text('#panels'), 'clic sur une voiture : son parcours')
     shot(page, 'rues-demo')
@@ -393,7 +399,7 @@ def street_view(browser):
     page.select_option('#instance', 'donnees/paris_54000.txt')
     page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes('17\\u202f958')")
     elapsed = upload(page, 'hasard.out', walks(ROOT / folder / 'donnees/paris_54000.txt'))
-    check('valide' in stats() and elapsed < 5, f'Paris, parcours au hasard charges en {elapsed:.1f} s')
+    check(valid(stats()) and elapsed < 5, f'Paris, parcours au hasard charges en {elapsed:.1f} s')
     page.click('#play')
     page.wait_for_timeout(2000)
     page.click('#play')
@@ -456,7 +462,7 @@ def satellites(browser):
     page.click('#demo')
     page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('200')")
     page.keyboard.press('End')
-    check('valide' in stats() and '2 / 3' in stats(), 'demonstration : 200 points, valide')
+    check(valid(stats()) and '2 / 3' in stats(), 'demonstration : 200 points, valide')
     page.locator('#panels tbody tr').first.click()
     check('2 photo' not in page.inner_text('#panels') and '1 photo(s) prise(s)' in page.inner_text('#panels'), 'clic sur un satellite : ses photos')
     shot(page, 'satellites-demo')
@@ -472,7 +478,7 @@ def satellites(browser):
         page.wait_for_function(f"document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('{places}')")
         buffer = shots_of(ROOT / folder / f'donnees/{name}.in')
         elapsed = upload(page, 'balayage.out', buffer)
-        check('valide' in stats() and elapsed < 8, f'{name}, {buffer.count(10) - 1} photos chargees en {elapsed:.1f} s')
+        check(valid(stats()) and elapsed < 8, f'{name}, {buffer.count(10) - 1} photos chargees en {elapsed:.1f} s')
         page.click('#play')
         page.wait_for_timeout(2000)
         page.click('#play')
@@ -542,6 +548,123 @@ def shots_of(path, limit=250, step=5):
     return ('\n'.join([str(len(out)), *out]) + '\n').encode()
 
 
+def smartphones(browser):
+    folder = '2020-finale-smartphones'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '1\u202f000 t\u00e2ches' in page.inner_text('#panels'), 'instance seule : description')
+    shot(page, 'bras-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('/ 3')")
+    page.keyboard.press('End')
+    check(valid(stats()) and '2 / 3' in stats() and '\n11\n' in stats(), 'demonstration : 11 points, 2 taches')
+    page.locator('#panels tbody tr').first.click()
+    check('Instruction' in page.inner_text('#panels') or 'bouge plus' in page.inner_text('#panels'), 'clic sur un bras : detail')
+    shot(page, 'bras-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button', has_text='occup\u00e9e par le bras').click()
+    check('Bras 1' in page.inner_text('#panels') and page.input_value('#slider') == '1', 'clic sur une erreur : juste avant la faute')
+    shot(page, 'bras-invalide')
+
+    for name, mounts in (('e_dense_workspace', '1\u202f000'), ('c_few_arms', '1\u202f000'), ('b_single_arm', '10')):
+        page.select_option('#instance', f'donnees/{name}.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{mounts} points de fixation')")
+        buffer = wandering(ROOT / folder / f'donnees/{name}.txt')
+        elapsed = upload(page, 'errance.out', buffer)
+        # Aucun choc : au pire des taches que l'errance n'a pas su faire.
+        refused = [i for i in page.locator('#issues button').all_inner_texts() if 'non termin' not in i]
+        check(not refused and elapsed < 8, f'{name}, {len(buffer) // 1000} Ko charges en {elapsed:.1f} s {refused[:2]}')
+        page.click('#play')
+        page.wait_for_timeout(2000)
+        page.click('#play')
+        now = int(page.input_value('#slider'))
+        check(now > 100, f'lecture animee : {now} pas en 2 s')
+        start = time.time()
+        for _ in range(10):
+            page.keyboard.press('ArrowRight')
+        page.click('#last')
+        check(time.time() - start < 5, f'dix pas puis la fin en {time.time() - start:.1f} s')
+        shot(page, f'bras-{name[0]}')
+        page.locator('.panels section:nth-child(2) tbody tr').first.click()
+        check('Fix\u00e9 en' in page.inner_text('#panels'), 'clic sur un bras : detail')
+        shot(page, f'bras-{name[0]}-choisi')
+        page.locator('.panels section:nth-child(3) tbody tr').nth(5).click()
+        check('T\u00e2che 5' in page.inner_text('#panels'), 'clic sur une tache : detail')
+        for _ in range(5):
+            page.click('.carte-zoom button >> nth=0')
+        x, y = map_point(page)
+        page.mouse.click(x, y)
+        page.mouse.move(x + 1, y + 1)
+        page.wait_for_timeout(200)
+        shot(page, f'bras-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def wandering(path, seed=1, per_arm=30):
+    """Charge d'essai, sans recherche : des bras qui errent au hasard sans rien heurter ; chacun
+    recoit ensuite les taches que son errance se trouve avoir faites."""
+    a = list(map(int, path.read_text().split()))
+    W, H, R, M, T, L = a[:6]
+    mounts = [(a[6 + 2 * i], a[7 + 2 * i]) for i in range(M)]
+    i, tasks = 6 + 2 * M, []
+    for _ in range(T):
+        count = a[i + 1]
+        tasks.append([(a[i + 2 + 2 * k], a[i + 3 + 2 * k]) for k in range(count)])
+        i += 2 + 2 * count
+    rng = random.Random(seed)
+    arms = [[m] for m in mounts[:R]]
+    moves = [[] for _ in arms]
+    visits = [{} for _ in arms]  # case -> instants
+    busy = set(mounts)
+    heading = [(1, 0)] * len(arms)
+    letters = {(1, 0): 'R', (-1, 0): 'L', (0, 1): 'U', (0, -1): 'D'}
+    for k in range(L):
+        for n, arm in enumerate(arms):
+            x, y = arm[-1]
+            free = [d for d in letters if 0 <= x + d[0] < W and 0 <= y + d[1] < H and (x + d[0], y + d[1]) not in busy]
+            if free and (len(arm) < 2 or rng.random() > 0.2):
+                d = heading[n] if heading[n] in free and rng.random() < 0.7 else rng.choice(free)
+                heading[n] = d
+                arm.append((x + d[0], y + d[1]))
+                busy.add(arm[-1])
+                moves[n].append(letters[d])
+            elif len(arm) > 1:
+                busy.discard(arm.pop())
+                moves[n].append(letters[(arm[-1][0] - x, arm[-1][1] - y)])
+            else:
+                moves[n].append('W')
+            visits[n].setdefault(arm[-1], []).append(k + 1)
+    left, out = set(range(T)), []
+    for n in range(len(arms)):
+        now, mine = 0, []
+        while len(mine) < per_arm:
+            best, when = None, L + 1
+            for task in left:
+                at = now
+                for point in tasks[task]:
+                    times = visits[n].get(point, [])
+                    j = bisect.bisect_left(times, at)
+                    at = times[j] if j < len(times) else L + 1
+                    if at >= when:
+                        break
+                if at < when:
+                    best, when = task, at
+            if best is None:
+                break
+            left.remove(best)
+            mine.append(best)
+            now = when
+        if not mine:
+            mine.append(left.pop())  # il en faut une : elle restera inachevee
+        x, y = mounts[n]
+        out += [f'{x} {y} {len(mine)} {L}', ' '.join(map(str, mine)), ' '.join(moves[n])]
+    return '\n'.join([str(len(out) // 3), *out, '']).encode()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -555,6 +678,7 @@ with sync_playwright() as p:
     rides(browser)
     street_view(browser)
     satellites(browser)
+    smartphones(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')
