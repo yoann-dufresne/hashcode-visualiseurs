@@ -113,3 +113,4 @@ tr.failed td { color: var(--error); }
 .pizza-box p { margin: .2rem 0; }
 .pizza-disc { width: 9rem; height: 9rem; flex: none; }
 .slide .chips { display: block; max-height: 12rem; overflow: auto; }
+.toppings { max-height: 8rem; margin-bottom: .75rem; overflow: auto; }

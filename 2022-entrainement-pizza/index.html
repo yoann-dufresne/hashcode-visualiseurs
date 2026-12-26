@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One pizza - Hash Code 2022</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Une toute petite pizzeria ne propose qu'une pizza. Il faut choisir ses ingr&#233;dients pour attirer le plus de clients.</p>
+  <ul>
+    <li>Chaque client aime certains ingr&#233;dients et peut en d&#233;tester d'autres.</li>
+    <li>Un client vient si la pizza a <b>tous</b> les ingr&#233;dients qu'il aime et <b>aucun</b> de ceux qu'il d&#233;teste ; les autres ingr&#233;dients ne le g&#234;nent pas.</li>
+    <li>Le score est le nombre de clients qui viennent.</li>
+  </ul>
+  <p>Les cinq instances : <code>a_an_example</code> (3 clients), <code>b_basic</code> (5), <code>c_coarse</code> (10), <code>d_difficult</code> (9 368) et <code>e_elaborate</code> (4 986).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est une seule ligne : le nombre d'ingr&#233;dients, puis leurs noms, s&#233;par&#233;s par des espaces, comme <code>2 cheese peppers</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : chaque client prend la couleur de sa r&#233;ponse, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur une case pour voir un client, sur un ingr&#233;dient pour rep&#233;rer ceux qui le citent. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 2 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Le sujet n'a pas de temps : la page montre directement le r&#233;sultat.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : ingr&#233;dient qu'aucun client ne cite, ingr&#233;dient r&#233;p&#233;t&#233;, nombre annonc&#233; faux, plus d'une ligne. L'ingr&#233;dient fautif est ignor&#233; ; le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>Exercice et donn&#233;es : Google. L'&#233;nonc&#233; n'est pas reproduit ici : le lien ci-dessus m&#232;ne &#224; l'<a href="https://github.com/pierreavn/google-hashcode-archive">archive tierce de pierreavn</a>. Les instances viennent de cette archive, qui <b>n'indique aucune licence</b> (<a href="donnees/SOURCE.md">provenance</a>). Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A very small pizzeria offers a single pizza. Its ingredients have to be chosen to attract as many clients as possible.</p>
+  <ul>
+    <li>Each client likes some ingredients and may dislike others.</li>
+    <li>A client comes if the pizza has <b>all</b> the ingredients they like and <b>none</b> of those they dislike; other ingredients do not bother them.</li>
+    <li>The score is the number of clients who come.</li>
+  </ul>
+  <p>The five data sets: <code>a_an_example</code> (3 clients), <code>b_basic</code> (5), <code>c_coarse</code> (10), <code>d_difficult</code> (9,368) and <code>e_elaborate</code> (4,986).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a single line: the number of ingredients, then their names, separated by spaces, such as <code>2 cheese peppers</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: each client takes the colour of their answer, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a cell to see a client, an ingredient to spot those who mention it. <b>Demo</b> loads the example from the problem statement, worth 2 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>The problem has no time: the page shows the result directly.</li>
+    <li>An <b>error</b> gets the solution rejected: ingredient no client mentions, repeated ingredient, wrong announced number, more than one line. The faulty ingredient is ignored; the score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Practice problem and data: Google. The problem statement is not reproduced here: the link above leads to <a href="https://github.com/pierreavn/google-hashcode-archive">pierreavn's third-party archive</a>. The data sets come from that archive, which <b>states no license</b> (<a href="donnees/SOURCE.md">source</a>). This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HC.donnees["donnees/c_coarse.in.txt"] = "10\n3 akuof byyii dlust\n1 xdozp\n3 dlust luncl qzfyo\n1 xdozp\n3 akuof luncl vxglq\n1 qzfyo\n3 dlust vxglq luncl\n0\n3 dlust xveqd tfeej\n0\n3 qzfyo vxglq luncl\n1 byyii\n3 luncl xdozp xveqd\n1 sunhp\n3 byyii xdozp tfeej\n1 qzfyo\n3 dlust akuof tfeej\n1 xveqd\n3 vxglq dlust byyii\n1 akuof\n";

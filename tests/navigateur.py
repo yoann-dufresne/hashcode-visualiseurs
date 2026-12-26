@@ -1475,7 +1475,44 @@ def in_order(path):
     return '\n'.join([str(len(out)), *out, '']).encode()
 
 
+def one_pizza(browser):
+    folder = '2022-entrainement-pizza'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '10' in stats(), 'instance seule : les clients')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden")
+    check(valid(stats()) and '2 / 3' in stats(), 'demonstration : 2 points')
+    cell = page.locator('.carte canvas').bounding_box()['width'] / 20
+    x, y = map_point(page, 0, 0)
+    page.mouse.click(x + 1.5 * cell, y + cell / 2 + (page.locator('.carte canvas').bounding_box()['height'] - cell) / 2)
+    check('Client 1' in page.inner_text('#panels') and 'il manque' in page.inner_text('#panels'), 'clic sur un client : detail')
+    page.locator('#panels tbody tr', has_text='basil').first.click()
+    check('aim\u00e9 par 1 client(s), d\u00e9test\u00e9 par 1' in page.inner_text('#panels'), 'clic sur un ingredient : qui le cite')
+    shot(page, 'one-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 4, 'solution invalide : 4 erreurs')
+    page.locator('#issues button', has_text='deux fois').click()
+    check('basil : aim' in page.inner_text('#panels'), 'clic sur une erreur : ingredient montre')
+    page.select_option('#instance', 'donnees/d_difficult.in.txt')
+    page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('9\\u202f368')")
+    lines = (ROOT / folder / 'donnees/d_difficult.in.txt').read_text().strip().split('\n')[1:]
+    liked = dict.fromkeys(w for line in lines[::2] for w in line.split()[1:])
+    hated = {w for line in lines[1::2] for w in line.split()[1:]}
+    chosen = [w for w in liked if w not in hated]
+    elapsed = upload(page, 'sans-haine.out', f'{len(chosen)} {" ".join(chosen)}\n'.encode())
+    check(valid(stats()) and elapsed < 5, f'd_difficult, {len(chosen)} ingredients charges en {elapsed:.1f} s')
+    page.mouse.move(*map_point(page))
+    page.wait_for_timeout(100)
+    check('Client ' in page.inner_text('.bulle'), 'infobulle au survol')
+    shot(page, 'one-grande')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
 TRIALS = {
+    '2022-entrainement-pizza': one_pizza,
     '2021-entrainement-pizza': even_pizza,
     '2020-entrainement-pizza': more_pizza,
     '2017-entrainement-pizza': pizza_cut,

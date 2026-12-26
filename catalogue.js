@@ -101,6 +101,7 @@
       { page: '2021-entrainement-pizza/index.html', langues: ['fr', 'en'] }),
     topic(2022, 'entrainement', 'pizza', 'One pizza',
       "Composer la pizza unique qui plaira au plus grand nombre de clients.",
-      'Choose the ingredients of a single pizza to please as many clients as possible.')
+      'Choose the ingredients of a single pizza to please as many clients as possible.',
+      { page: '2022-entrainement-pizza/index.html', langues: ['fr', 'en'] })
   ];
 })());
