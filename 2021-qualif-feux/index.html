@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Traffic signaling - Hash Code 2021</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des voitures traversent une ville par des trajets fix&#233;s d'avance. &#192; chaque carrefour, il faut r&#233;gler les feux pour qu'elles arrivent le plus t&#244;t possible, avant la fin de la simulation.</p>
+  <ul>
+    <li>Les rues sont &#224; sens unique, avec un feu au bout. Parcourir une rue prend un nombre fixe de secondes, quel que soit le nombre de voitures.</li>
+    <li>Le <b>programme</b> d'un carrefour est une liste de rues avec leur dur&#233;e de feu vert. Il tourne en boucle : une seule rue a le vert &#224; la fois. Un feu absent du programme reste toujours rouge.</li>
+    <li>Les voitures arr&#234;t&#233;es font la file. Un feu vert laisse passer <b>une voiture par seconde</b>, et la travers&#233;e du carrefour est imm&#233;diate.</li>
+    <li>Au d&#233;part, chaque voiture est au bout de la premi&#232;re rue de son trajet ; si elles sont plusieurs, l'ordre du fichier les range. Une voiture arriv&#233;e au bout de sa derni&#232;re rue dispara&#238;t, sans passer de feu.</li>
+    <li>Une voiture arriv&#233;e &#224; l'instant <code>T</code>, au plus tard &#224; la fin <code>D</code>, rapporte le bonus <code>F</code> plus <code>D - T</code> points. Les autres ne rapportent rien.</li>
+  </ul>
+  <p>Les six instances officielles : <code>a_an_example</code> (l'exemple : 4 carrefours, 2 voitures), <code>b_by_the_ocean</code> (7 073 carrefours), <code>c_checkmate</code> (10 000 carrefours en damier), <code>d_daily_commute</code> (8 000 carrefours, 95 928 rues), <code>e_etoile</code> (500 carrefours autour d'un seul) et <code>f_forever_jammed</code> (1 662 carrefours, 10 000 rues). &#192; part l'exemple, toutes ont 1 000 voitures.</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. Sa premi&#232;re ligne donne le nombre de carrefours r&#233;gl&#233;s. Puis, pour chacun : son num&#233;ro, le nombre de rues de son programme, et une ligne par rue avec son nom et sa dur&#233;e de vert, comme <code>rue-d-athenes 2</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les feux et les voitures s'animent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>De loin, un disque orange montre combien de voitures attendent &#224; un carrefour ; en agrandissant, chaque rue appara&#238;t avec son feu et sa file. Cliquer sur un carrefour, une rue ou une voiture pour voir son d&#233;tail ; recliquer au m&#234;me endroit passe &#224; l'objet suivant. Sous le plan, la frise montre quand chaque voiture attend. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 1 002 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li><b>Le plan est invent&#233;.</b> L'&#233;nonc&#233; ne donne aucune coordonn&#233;e : la page place les carrefours d'apr&#232;s les rues qui les relient, et dessine les morceaux de ville s&#233;par&#233;s c&#244;te &#224; c&#244;te. La longueur dessin&#233;e d'une rue n'est pas son temps de trajet. Le score ne d&#233;pend pas du plan.</li>
+    <li>L'affichage de l'instant <code>t</code> montre la ville une fois pass&#233;es les voitures de la seconde <code>t</code> : une voiture qui trouve le feu vert et la voie libre n'est jamais en file.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : carrefour ou rue inconnus, rue qui n'arrive pas &#224; ce carrefour, carrefour ou rue cit&#233;s deux fois, dur&#233;e hors de 1 &#224; <code>D</code>, nombre de lignes faux. Pour que la suite reste visible, la ligne fautive est ignor&#233;e ; les scores sont alors indicatifs.</li>
+    <li>Une voiture bloqu&#233;e &#224; un feu toujours rouge n'est pas une erreur : elle ne rapporte rien.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p>La frise des trajets reprend l'id&#233;e du <a href="https://yoann-dufresne.github.io/Hashcode_2021_visu/">premier visualiseur de Yoann Dufresne</a>, &#233;crit en 2021 pour ce sujet.</p>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Cars cross a city along paths set in advance. The traffic lights of each intersection must be scheduled so that cars arrive as early as possible, before the simulation ends.</p>
+  <ul>
+    <li>Streets are one-way, with a traffic light at the end. Driving through a street takes a fixed number of seconds, however many cars are on it.</li>
+    <li>The <b>schedule</b> of an intersection is a list of streets with their green light durations. It repeats forever: only one street has a green light at a time. A light missing from the schedule always stays red.</li>
+    <li>Stopped cars queue up. A green light lets <b>one car per second</b> through, and crossing the intersection takes no time.</li>
+    <li>At first, each car is at the end of the first street of its path; if there are several, they queue in file order. A car reaching the end of its last street disappears, without going through a light.</li>
+    <li>A car arriving at time <code>T</code>, no later than the end <code>D</code>, earns the bonus <code>F</code> plus <code>D - T</code> points. The others earn nothing.</li>
+  </ul>
+  <p>The six official data sets: <code>a_an_example</code> (the example: 4 intersections, 2 cars), <code>b_by_the_ocean</code> (7,073 intersections), <code>c_checkmate</code> (10,000 intersections in a checkerboard), <code>d_daily_commute</code> (8,000 intersections, 95,928 streets), <code>e_etoile</code> (500 intersections around a single one) and <code>f_forever_jammed</code> (1,662 intersections, 10,000 streets). All but the example have 1,000 cars.</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. Its first line gives the number of scheduled intersections. Then, for each one: its ID, the number of streets in its schedule, and one line per street with its name and green light duration, such as <code>rue-d-athenes 2</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: lights and cars come to life, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>From afar, an orange disc shows how many cars wait at an intersection; zoom in to see each street with its light and its queue. Click an intersection, a street or a car to see its details; clicking again in the same place moves on to the next object. Below the map, the strips show when each car is waiting. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 1,002 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li><b>The map is made up.</b> The problem statement gives no coordinates: this page places the intersections according to the streets between them, and draws separate parts of the city side by side. The drawn length of a street is not its travel time. The score does not depend on the map.</li>
+    <li>The display at time <code>t</code> shows the city once the cars of second <code>t</code> have crossed: a car that finds a green light and no one ahead never queues.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown intersection or street, street that does not lead to this intersection, intersection or street listed twice, duration outside 1 to <code>D</code>, wrong number of lines. To keep the rest visible, the faulty line is ignored; scores are then only indicative.</li>
+    <li>A car stuck at a light that is always red is not an error: it earns nothing.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p>The journey strips take up the idea of <a href="https://yoann-dufresne.github.io/Hashcode_2021_visu/">Yoann Dufresne's first visualizer</a>, written in 2021 for this problem.</p>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="plan.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

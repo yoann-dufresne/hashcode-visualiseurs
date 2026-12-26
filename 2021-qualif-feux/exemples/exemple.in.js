@@ -1,0 +1,1 @@
+HC.donnees["exemples/exemple.in"] = "6 4 5 2 1000\n2 0 rue-de-londres 1\n0 1 rue-d-amsterdam 1\n3 1 rue-d-athenes 1\n2 3 rue-de-rome 2\n1 2 rue-de-moscou 3\n4 rue-de-londres rue-d-amsterdam rue-de-moscou rue-de-rome\n3 rue-d-athenes rue-de-moscou rue-de-londres\n";

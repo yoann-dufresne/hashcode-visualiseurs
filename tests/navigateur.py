@@ -1,4 +1,7 @@
-"""Essai dans un vrai navigateur (voir AGENTS.md). Usage : python3 tests/navigateur.py [dossier des captures]
+"""Essai dans un vrai navigateur (voir AGENTS.md).
+Usage : python3 tests/navigateur.py [dossier des captures [page...]]
+Une page est index.html ou un dossier de sujet ; sans page, tout est essaye. Des pages differentes
+peuvent etre essayees en meme temps, par des commandes separees.
 
 Ouvre la page de resume et chaque visualiseur en file://, dans les deux langues, en large et en etroit :
 aucune erreur, aucun texte non traduit, aucun debordement. Puis essaie chaque sujet a la main.
@@ -57,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -329,8 +332,8 @@ def upload(page, name, buffer):
 
 def map_point(page, fx=0.5, fy=0.5):
     """Point de la carte, en fractions de sa largeur et de sa hauteur."""
-    page.locator('.carte canvas').scroll_into_view_if_needed()
-    box = page.locator('.carte canvas').bounding_box()
+    page.locator('.carte canvas').first.scroll_into_view_if_needed()
+    box = page.locator('.carte canvas').first.bounding_box()
     return box['x'] + box['width'] * fx, box['y'] + box['height'] * fy
 
 
@@ -758,21 +761,102 @@ def errands(path):
     return '\n'.join([str(len(out)), *out, '']).encode()
 
 
+def signals(browser):
+    folder = '2021-qualif-feux'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '10\u202f000 carrefours' in page.inner_text('#panels'), 'instance seule : description')
+    shot(page, 'feux-instance')
+    page.click('#demo')
+    page.wait_for_function("document.querySelector('#stats').innerText.includes('1\u202f002')")
+    check(valid(stats()) and '0 / 2' in stats(), 'demonstration : 1002 points, valide')
+    page.keyboard.press('ArrowRight')
+    check('Voitures qui attendent\n1' in stats(), 'seconde 1 : la premiere voiture attend au feu rouge')
+    page.locator('.panels section:nth-child(2) tbody tr').first.click()
+    check('Carrefour 1' in page.inner_text('#panels') and '2-3 / 3' in page.inner_text('#panels'), 'clic sur un carrefour : ses feux')
+    page.wait_for_timeout(100)
+    shot(page, 'feux-demo')
+    page.keyboard.press('End')
+    check('1 / 2' in stats(), 'touche Fin : une voiture arrivee')
+    page.locator('.carte canvas').nth(1).scroll_into_view_if_needed()
+    box = page.locator('.carte canvas').nth(1).bounding_box()
+    page.mouse.click(box['x'] + box['width'] * 0.25, box['y'] + box['height'] * 0.75)
+    check('Voiture 0' in page.inner_text('#panels') and page.input_value('#slider') == '1', 'clic sur la frise : voiture et seconde')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button', has_text='rue-de-paris').click()
+    check('Carrefour 0' in page.inner_text('#panels'), 'clic sur une erreur : carrefour choisi')
+
+    for name, junctions, points in (('d_daily_commute', '8\u202f000', '1\u202f573\u202f100'), ('b_by_the_ocean', '7\u202f073', '4\u202f566\u202f576'),
+                                    ('c_checkmate', '10\u202f000', '1\u202f299\u202f357'), ('e_etoile', '500', '684\u202f769'),
+                                    ('f_forever_jammed', '1\u202f662', '819\u202f083')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}.in.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{junctions} carrefours')")
+        opened = time.time() - start
+        elapsed = upload(page, 'une-seconde.out', one_second(ROOT / folder / f'donnees/{name}.in.txt'))
+        check(valid(stats()) and points in stats() and opened < 8 and elapsed < 5,
+              f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.click('#play')
+        frames = page.evaluate("""new Promise(done => { let n = 0; const start = performance.now();
+            (function f() { n++; if (performance.now() - start > 2000) done(n / 2); else requestAnimationFrame(f); })(); })""")
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0 and frames > 4, f'lecture animee : {frames:.0f} images par seconde')
+        page.evaluate("s => { const e = document.querySelector('#slider'); e.value = s; e.dispatchEvent(new Event('input')); }", 300)
+        page.wait_for_timeout(200)
+        shot(page, f'feux-{name[0]}')
+        page.locator('.panels section:nth-child(2) tbody tr').first.click()
+        check('dans le programme' in page.inner_text('#panels'), 'clic sur un carrefour : detail')
+        for _ in range(5):
+            page.click('.carte-zoom button >> nth=0')
+        page.locator('.panels section:nth-child(2) tbody tr').first.click()
+        page.mouse.move(*map_point(page))
+        page.wait_for_timeout(300)
+        shot(page, f'feux-{name[0]}-zoom')
+        page.click('.carte-zoom button >> nth=2')
+        page.locator('.panels section:nth-child(3) tbody tr').nth(7).click()
+        check('Voiture 7' in page.inner_text('#panels'), 'clic sur une voiture : detail')
+        page.wait_for_timeout(200)
+        shot(page, f'feux-{name[0]}-voiture')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def one_second(path):
+    """Charge d'essai, sans recherche : une seconde de vert pour chaque rue prise, dans l'ordre du fichier."""
+    lines = path.read_text().split('\n')
+    S, V = map(int, lines[0].split()[2:4])
+    wanted = {name for line in lines[1 + S:1 + S + V] for name in line.split()[1:-1]}
+    lights = {}
+    for line in lines[1:1 + S]:
+        _, end, name, _ = line.split()
+        if name in wanted:
+            lights.setdefault(end, []).append(f'{name} 1')
+    out = [str(len(lights))]
+    for junction, streets in lights.items():
+        out += [junction, str(len(streets)), *streets]
+    return '\n'.join([*out, '']).encode()
+
+
+TRIALS = {
+    '2014-finale-street-view': street_view, '2015-qualif-data-center': data_center, '2016-finale-satellites': satellites,
+    '2016-qualif-delivery': delivery, '2017-finale-routeurs': routers, '2018-finale-city-plan': city_plan,
+    '2018-qualif-trajets': rides, '2020-finale-smartphones': smartphones, '2021-qualif-feux': signals,
+    '2022-finale-pere-noel': santa
+}
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
-    for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
+    check(sorted(TRIALS) == TOPICS, 'chaque sujet a son essai')
+    pages = sys.argv[2:] or ['index.html'] + TOPICS
+    for name in pages:
         for lang in ('fr', 'en'):
             for width in (1200, 390):
-                visit(browser, path, lang, width)
-    delivery(browser)
-    data_center(browser)
-    routers(browser)
-    city_plan(browser)
-    rides(browser)
-    street_view(browser)
-    satellites(browser)
-    smartphones(browser)
-    santa(browser)
+                visit(browser, name if name == 'index.html' else f'{name}/index.html', lang, width)
+        if name in TRIALS:
+            TRIALS[name](browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')
