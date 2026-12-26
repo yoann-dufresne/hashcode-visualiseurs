@@ -60,7 +60,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg|junction|light|strips|second|file|server|target|step|frise|graph)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -840,7 +840,84 @@ def one_second(path):
     return '\n'.join([*out, '']).encode()
 
 
+def compilation(browser):
+    folder = '2019-finale-compilation'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '6\u202f409 fichiers' in page.inner_text('#panels'), 'instance seule : description')
+    check(page.locator('.frise').is_hidden(), 'pas de planning sans solution')
+    shot(page, 'compilation-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('/ 6')")
+    page.keyboard.press('End')
+    check(valid(stats()) and '2 / 3' in stats() and '\n60\n' in stats(), 'demonstration : 60 points, 2 cibles')
+    page.locator('.panels section:nth-child(2) tbody tr', has_text='c4').click()
+    check('Fichier c4' in page.inner_text('#panels') and '5 s apr' in page.inner_text('#panels'), 'clic sur une cible : detail')
+    page.locator('#panels section:nth-child(1) tbody tr').first.click()
+    check('Compilation de c4' in page.inner_text('#panels') and 'ligne 7' in page.inner_text('#panels'), 'clic sur une etape : detail')
+    page.locator('.frise canvas').scroll_into_view_if_needed()
+    box = page.locator('.frise canvas').bounding_box()
+    page.mouse.click(box['x'] + box['width'] / 2, box['y'] + 8)
+    check(0 < int(page.input_value('#slider')) < 53, 'clic sur l\'axe : instant choisi')
+    page.wait_for_timeout(100)
+    shot(page, 'compilation-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 6, 'solution invalide : 5 erreurs, 1 avertissement')
+    page.locator('#issues button', has_text='Serveur "2"').click()
+    check('Fichier c1' in page.inner_text('#panels'), 'clic sur une erreur : fichier choisi')
+    upload(page, 'attente.out', b'2\nc0 0\nc2 1\n')
+    page.locator('.panels section:nth-child(3) tbody tr').nth(1).click()
+    page.locator('.panels section:nth-child(1) tbody tr').first.click()
+    check('copie arriv\u00e9e \u00e0 20' in page.inner_text('#panels'), 'une etape qui attend : la copie attendue')
+    shot(page, 'compilation-attente')
+
+    for name, files in (('b_narrow', '5\u202f150'), ('c_urgent', '9\u202f896'), ('e_intriguing', '591'), ('f_big', '9\u202f992')):
+        start = time.time()
+        page.select_option('#instance', f'donnees/{name}.in')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes("
+                               f"'{files} fichiers')")
+        opened = time.time() - start
+        elapsed = upload(page, 'tour.out', round_robin(ROOT / folder / f'donnees/{name}.in'))
+        check(valid(stats()) and opened < 8 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution chargee en {elapsed:.1f} s')
+        page.click('#play')
+        frames = page.evaluate("""new Promise(done => { let n = 0; const start = performance.now();
+            (function f() { n++; if (performance.now() - start > 2000) done(n / 2); else requestAnimationFrame(f); })(); })""")
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0 and frames > 4, f'lecture animee : {frames:.0f} images par seconde')
+        page.click('#last')
+        shot(page, f'compilation-{name[0]}')
+        page.locator('.panels section:nth-child(2) tbody tr').first.click()
+        check('Fichier ' in page.inner_text('#panels'), 'clic sur une cible : detail')
+        page.locator('.panels section:nth-child(3) tbody tr').first.click()
+        check('Serveur 0' in page.inner_text('#panels'), 'clic sur un serveur : detail')
+        for _ in range(6):
+            page.click('.frise .carte-zoom button >> nth=0')
+        box = page.locator('.frise canvas').bounding_box()
+        page.mouse.move(box['x'] + box['width'] * 0.5, box['y'] + 30)
+        page.wait_for_timeout(200)
+        shot(page, f'compilation-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def round_robin(path):
+    """Charge d'essai, sans recherche : les fichiers utiles aux cibles, dans l'ordre, a tour de role."""
+    lines = path.read_text().split('\n')
+    C, T, S = map(int, lines[0].split())
+    deps = {lines[1 + 2 * i].split()[0]: lines[2 + 2 * i].split()[1:] for i in range(C)}
+    need, stack = set(), [line.split()[0] for line in lines[1 + 2 * C:1 + 2 * C + T]]
+    while stack:
+        name = stack.pop()
+        if name not in need:
+            need.add(name)
+            stack += deps[name]
+    out = [f'{name} {i % S}' for i, name in enumerate(n for n in deps if n in need)]
+    return '\n'.join([str(len(out)), *out, '']).encode()
+
+
 TRIALS = {
+    '2019-finale-compilation': compilation,
     '2014-finale-street-view': street_view, '2015-qualif-data-center': data_center, '2016-finale-satellites': satellites,
     '2016-qualif-delivery': delivery, '2017-finale-routeurs': routers, '2018-finale-city-plan': city_plan,
     '2018-qualif-trajets': rides, '2020-finale-smartphones': smartphones, '2021-qualif-feux': signals,

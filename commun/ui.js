@@ -56,10 +56,11 @@
     },
 
     /*
-     * Legende sous la carte : items = [{ key, color, solution }] ; l'aide de la carte est ajoutee.
+     * Legende sous la carte : items = [{ key, color, solution }] ; l'aide de la carte est ajoutee
+     * (help : autre cle d'aide, ou null).
      * show(hasSolution) cache les entrees qui n'ont de sens qu'avec une solution.
      */
-    legend: function (items) {
+    legend: function (items, help) {
       var el = document.createElement('ul');
       el.className = 'legend';
       var hidden = [];
@@ -71,9 +72,11 @@
         if (item.solution) hidden.push(li);
         el.appendChild(li);
       });
-      var help = HC.ui.add(el, 'li', t('map.help'));
-      help.className = 'help';
-      help.dataset.t = 'map.help';
+      if (help !== null) {
+        var note = HC.ui.add(el, 'li', t(help || 'map.help'));
+        note.className = 'help';
+        note.dataset.t = help || 'map.help';
+      }
       return { el: el, show: function (has) { hidden.forEach(function (li) { li.hidden = !has; }); } };
     }
   };

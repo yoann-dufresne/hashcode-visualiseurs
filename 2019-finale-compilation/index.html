@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compiling Google - Hash Code 2019</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des fichiers compil&#233;s d&#233;pendent les uns des autres. Il faut r&#233;partir leur compilation entre plusieurs serveurs pour produire certains d'entre eux, les cibles, le plus t&#244;t possible avant leur &#233;ch&#233;ance.</p>
+  <ul>
+    <li>Un serveur compile un fichier &#224; la fois, dans l'ordre donn&#233; par la solution.</li>
+    <li>Une compilation ne commence que lorsque toutes les d&#233;pendances du fichier sont disponibles sur le serveur. Un fichier compil&#233; sur le serveur m&#234;me l'est aussit&#244;t ; compil&#233; ailleurs, il faut attendre sa <b>copie</b> (le temps de r&#233;plication du fichier).</li>
+    <li>Un m&#234;me fichier peut &#234;tre compil&#233; sur plusieurs serveurs, quand c'est plus rapide que d'attendre la copie.</li>
+    <li>Une cible compil&#233;e &#224; la seconde <code>x</code>, au plus tard &#224; son &#233;ch&#233;ance <code>d</code>, rapporte ses points <code>g</code> plus <code>d - x</code> points de rapidit&#233;. Compil&#233;e trop tard, ou jamais, elle ne rapporte rien.</li>
+  </ul>
+  <p>Les six instances officielles : <code>a_example</code> (l'exemple : 6 fichiers, 2 serveurs), <code>b_narrow</code> (5 150 fichiers, 100 serveurs), <code>c_urgent</code> (9 896 fichiers, 30 serveurs), <code>d_typical</code> (6 409 fichiers, 10 serveurs), <code>e_intriguing</code> (591 fichiers, 3 serveurs) et <code>f_big</code> (9 992 fichiers, dont 4 336 cibles, et 499 400 d&#233;pendances).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. Sa premi&#232;re ligne donne le nombre d'&#233;tapes de compilation, puis chaque ligne donne le nom d'un fichier et le num&#233;ro du serveur qui le compile, comme <code>c1 1</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le planning des serveurs s'affiche, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Dans la frise, une barre est une compilation ; la partie grise qui la pr&#233;c&#232;de est l'attente d'une d&#233;pendance. Cliquer sur une barre montre ce qu'elle a attendu ; cliquer sur l'axe du temps, ou lancer la lecture, d&#233;place l'instant affich&#233;. Dans le graphe, chaque point est un fichier, plac&#233; sous ceux dont il d&#233;pend. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 60 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Une &#233;tape ne compte que sur les compilations plac&#233;es <b>avant elle dans le fichier</b>, comme le demande l'&#233;nonc&#233;. Une copie est disponible partout d&#232;s que la premi&#232;re est arriv&#233;e.</li>
+    <li>La derni&#232;re compilation peut finir apr&#232;s une &#233;ch&#233;ance : seule la premi&#232;re fin de chaque cible compte.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : fichier ou serveur inconnus, d&#233;pendance que rien ne compile plus haut, nombre d'&#233;tapes faux. L'&#233;tape fautive n'est pas ex&#233;cut&#233;e pour que la suite reste visible ; les scores sont alors indicatifs.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : m&#234;me fichier compil&#233; deux fois sur un serveur, espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+    <li><b>La disposition du graphe est faite par la page</b> : l'&#233;nonc&#233; ne donne aucune coordonn&#233;e. Le plafond affich&#233; dans le d&#233;tail est une borne simple, pas forc&#233;ment atteignable.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Compiled files depend on one another. Their compilation must be spread over several servers to produce some of them, the targets, as early as possible before their deadlines.</p>
+  <ul>
+    <li>A server compiles one file at a time, in the order given by the solution.</li>
+    <li>A compilation only starts once all the dependencies of the file are available on the server. A file compiled on that server is available at once; compiled elsewhere, its <b>copy</b> has to arrive first (the replication time of the file).</li>
+    <li>The same file may be compiled on several servers, when that is faster than waiting for the copy.</li>
+    <li>A target compiled at second <code>x</code>, no later than its deadline <code>d</code>, earns its goal points <code>g</code> plus <code>d - x</code> speed points. Compiled too late, or never, it earns nothing.</li>
+  </ul>
+  <p>The six official data sets: <code>a_example</code> (the example: 6 files, 2 servers), <code>b_narrow</code> (5,150 files, 100 servers), <code>c_urgent</code> (9,896 files, 30 servers), <code>d_typical</code> (6,409 files, 10 servers), <code>e_intriguing</code> (591 files, 3 servers) and <code>f_big</code> (9,992 files, 4,336 of them targets, and 499,400 dependencies).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. Its first line gives the number of compilation steps, then each line gives the name of a file and the number of the server that compiles it, such as <code>c1 1</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the server schedule appears, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>In the timeline, a bar is a compilation; the grey part before it is the wait for a dependency. Click a bar to see what it waited for; click the time axis, or press play, to move the displayed moment. In the graph, each dot is a file, placed below the files it depends on. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 60 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>A step only relies on compilations listed <b>before it in the file</b>, as the problem statement requires. A copy is available everywhere as soon as the first one has arrived.</li>
+    <li>The last compilation may end after a deadline: only the first end of each target counts.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown file or server, dependency that nothing compiles earlier, wrong number of steps. The faulty step is not executed so that the rest stays visible; scores are then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: same file compiled twice on a server, extra spaces or blank lines, which this page accepts.</li>
+    <li><b>The graph layout is made by this page</b>: the problem statement gives no coordinates. The ceiling shown in the details is a simple bound, not necessarily reachable.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/frise.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="plan.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

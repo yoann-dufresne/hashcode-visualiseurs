@@ -28,6 +28,13 @@
 
   var i18n = HC.i18n, t = i18n.t;
   var RATES = [2, 5, 20, 100, 500, 2000, 10000];
+
+  /* Les vitesses proposees : au-dela de RATES, assez pour passer `total` en deux minutes. */
+  function ratesFor(total) {
+    var rates = RATES.slice();
+    while (total / rates[rates.length - 1] > 120) rates.push(rates[rates.length - 1] * 5);
+    return rates;
+  }
   HC.donnees = HC.donnees || {}; // rempli par les fichiers `<fichier>.js`
 
   function sizeText(bytes) {
@@ -156,7 +163,7 @@
 
       var speed = $('speed'), chosen = speed.value;
       speed.textContent = '';
-      RATES.forEach(function (r) { speed.add(new Option(t('time.rate', { n: r }), r)); });
+      ratesFor(state.result ? state.result.duration : 0).forEach(function (r) { speed.add(new Option(t('time.rate', { n: r }), r)); });
       if (chosen) speed.value = chosen;
       $('play').textContent = t(state.playing ? 'time.pause' : 'time.play');
     }
@@ -204,7 +211,7 @@
       solutionPanels.forEach(function (s) { s.hidden = !has; });
       names();
       // Vitesse de depart : la solution entiere en une minute environ.
-      $('speed').value = RATES.reduce(function (best, r) {
+      $('speed').value = ratesFor(total).reduce(function (best, r) {
         return Math.abs(Math.log(r * 60 / (total || 1))) < Math.abs(Math.log(best * 60 / (total || 1))) ? r : best;
       });
       view.load(state.problem, state.result, has);

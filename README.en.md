@@ -16,6 +16,7 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 | Router placement (final round) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
 | Self-driving rides (qualification round) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (final round) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
+| Compiling Google (final round) | 2019 | [2019-finale-compilation](2019-finale-compilation) |
 | Assembling smartphones (final round) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
 | Traffic signaling (qualification round) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
 | Santa Tracker (final round) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |
@@ -45,6 +46,7 @@ commun/                 code shared by all visualizers
   page.js               visualizer frame: loading, playback, figures, issues
   ui.js                 tables and legend
   carte.js              map with zoom and pan
+  frise.js              timeline: one row per server or person, time along the axis
 <year>-<round>-<problem>/
   index.html            page and guide, in both languages
   sim.js                parsing and simulation (no DOM)
@@ -59,7 +61,7 @@ outils/, tests/         shared tools and tests
 1. Create the folder, named after the `id` in `catalogue.js`, following `2016-qualif-delivery`.
 2. Add the official files and their license, then run `node outils/copier-donnees.mjs`. This tool creates the `.js` copies, without which the data cannot load when the page is opened without a server.
 3. Write `sim.js` (`parse` and `simulate`) and its tests, including the example from the problem statement and its score.
-4. Write `vue.js`. What the page expects from a problem is described at the top of `commun/page.js`. A problem that does not unfold over time returns a duration of 0: the playback controls disappear. `commun/ui.js` provides tables and the legend; for a large grid, `HC.carte.image` (described at the top of `commun/carte.js`) avoids drawing cell by cell.
+4. Write `vue.js`. What the page expects from a problem is described at the top of `commun/page.js`. A problem that does not unfold over time returns a duration of 0: the playback controls disappear. `commun/ui.js` provides tables and the legend; for a large grid, `HC.carte.image` (described at the top of `commun/carte.js`) avoids drawing cell by cell. For a schedule, `HC.frise` (described at the top of `commun/frise.js`) draws activities over time.
 5. Give the problem its `page` in `catalogue.js`.
 
 ## Tests

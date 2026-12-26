@@ -44,6 +44,8 @@ button, select { font: inherit; padding: .3rem .7rem; border: 1px solid var(--li
 .carte-zoom { position: absolute; top: .5rem; right: .5rem; display: flex; gap: .25rem; }
 .carte-zoom button { min-width: 2.2rem; }
 .bulle { position: absolute; z-index: 1; max-width: 22rem; padding: .35rem .6rem; border-radius: 6px; background: var(--fg); color: #fff; font-size: .85rem; white-space: pre-line; pointer-events: none; }
+.frise .carte-zoom { position: static; justify-content: flex-end; padding: .35rem; border-bottom: 1px solid var(--line); }
+.frise-zone { position: relative; }
 .legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .5rem 0 1rem; padding: 0; list-style: none; font-size: .85rem; }
 .legend svg { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.12em; }
 .legend .help { color: var(--muted); }

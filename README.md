@@ -16,6 +16,7 @@ Un visualiseur de solutions par sujet du concours Google Hash Code (2014 à 2022
 | Router placement (finale) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
 | Self-driving rides (qualification) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (finale) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
+| Compiling Google (finale) | 2019 | [2019-finale-compilation](2019-finale-compilation) |
 | Assembling smartphones (finale) | 2020 | [2020-finale-smartphones](2020-finale-smartphones) |
 | Traffic signaling (qualification) | 2021 | [2021-qualif-feux](2021-qualif-feux) |
 | Santa Tracker (finale) | 2022 | [2022-finale-pere-noel](2022-finale-pere-noel) |
@@ -45,6 +46,7 @@ commun/                 code partagé par tous les visualiseurs
   page.js               cadre d'un visualiseur : chargement, lecture animée, chiffres, problèmes
   ui.js                 tableaux et légende
   carte.js              carte avec zoom et déplacement
+  frise.js              frise : une ligne par serveur ou personne, le temps en abscisse
 <année>-<manche>-<sujet>/
   index.html            page et guide, dans les deux langues
   sim.js                lecture et simulation (sans DOM)
@@ -59,7 +61,7 @@ outils/, tests/         outils et tests communs
 1. Créer le dossier, au nom donné par `id` dans `catalogue.js`, sur le modèle de `2016-qualif-delivery`.
 2. Y mettre les fichiers officiels et leur licence, puis lancer `node outils/copier-donnees.mjs`. Cet outil crée les copies `.js`, sans lesquelles les données ne se chargent pas quand la page est ouverte sans serveur.
 3. Écrire `sim.js` (`parse` et `simulate`) et ses tests, dont l'exemple de l'énoncé et son score.
-4. Écrire `vue.js`. Ce que la page attend d'un sujet est décrit en tête de `commun/page.js`. Un sujet sans déroulement dans le temps renvoie une durée de 0 : les commandes de lecture disparaissent. `commun/ui.js` fournit les tableaux et la légende ; pour une grande grille, `HC.carte.image` (en tête de `commun/carte.js`) évite de dessiner case par case.
+4. Écrire `vue.js`. Ce que la page attend d'un sujet est décrit en tête de `commun/page.js`. Un sujet sans déroulement dans le temps renvoie une durée de 0 : les commandes de lecture disparaissent. `commun/ui.js` fournit les tableaux et la légende ; pour une grande grille, `HC.carte.image` (en tête de `commun/carte.js`) évite de dessiner case par case. Pour un planning, `HC.frise` (en tête de `commun/frise.js`) dessine les activités dans le temps.
 5. Donner au sujet sa `page` dans `catalogue.js`.
 
 ## Tests
