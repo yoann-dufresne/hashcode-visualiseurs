@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Plan - Hash Code 2018</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Il faut construire une ville sur une grille, en choisissant parmi des projets de b&#226;timents : des habitations et des b&#226;timents de service (&#233;cole, parc...). Chaque projet a un plan fixe, qu'on ne peut ni tourner ni retourner, et peut &#234;tre construit autant de fois qu'on veut.</p>
+  <ul>
+    <li>Deux b&#226;timents ne partagent aucune case occup&#233;e, mais les cases libres d'un plan peuvent en recevoir d'autres : les plans s'embo&#238;tent.</li>
+    <li>La distance entre deux b&#226;timents est la plus courte distance de Manhattan entre leurs cases occup&#233;es.</li>
+    <li>Chaque habitation rapporte sa capacit&#233;, multipli&#233;e par le nombre de services <b>diff&#233;rents</b> &#224; une distance d'au plus <code>D</code>. Deux &#233;coles ne comptent qu'une fois.</li>
+  </ul>
+  <p>Les six instances officielles : <code>a_example</code> (4 x 7, l'exemple de l'&#233;nonc&#233;) puis cinq villes de 1000 x 1000 cases, avec une distance de marche de 1 &#224; 20.</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte : la premi&#232;re ligne donne le nombre de b&#226;timents, puis chaque ligne en place un :</p>
+  <ul>
+    <li><code>2 0 5</code> : un b&#226;timent du projet 2, le coin haut gauche de son plan rang&#233;e 0, colonne 5.</li>
+  </ul>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : la ville appara&#238;t, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un b&#226;timent montre sa zone de marche et les b&#226;timents qui comptent pour lui. Cliquer sur un projet, sous la ville, rep&#232;re toutes ses constructions. Plus une habitation est bleu fonc&#233;, plus elle a de services. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 75 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Une <b>erreur</b> fait refuser la solution. Pour que la suite reste visible, un b&#226;timent qui d&#233;passe de la ville ou chevauche un autre n'est pas construit ; les lignes sont trait&#233;es dans l'ordre. Le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict. L'&#233;nonc&#233; ne dit pas comment le correcteur de Google traitait les espaces en trop ou les lignes vides : cette page les tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A city has to be built on a grid, choosing among building projects: residential buildings and utility buildings (school, park...). Each project has a fixed plan, which cannot be rotated or mirrored, and can be built any number of times.</p>
+  <ul>
+    <li>Two buildings share no occupied cell, but the free cells of a plan may receive others: plans can interlock.</li>
+    <li>The distance between two buildings is the shortest Manhattan distance between their occupied cells.</li>
+    <li>Each residential building earns its capacity times the number of <b>different</b> services within a distance of at most <code>D</code>. Two schools only count once.</li>
+  </ul>
+  <p>The six official data sets: <code>a_example</code> (4 x 7, the statement's example), then five cities of 1000 x 1000 cells, with a walking distance from 1 to 20.</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file: the first line gives the number of buildings, then each line places one:</p>
+  <ul>
+    <li><code>2 0 5</code>: a building of project 2, the top left corner of its plan at row 0, column 5.</li>
+  </ul>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the city appears, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a building to see its walking area and the buildings that matter to it. Click a project, below the city, to find everywhere it was built. The darker blue a residential building is, the more services it has. <b>Demo</b> loads the example from the problem statement, worth 75 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>An <b>error</b> gets the solution rejected. To keep the rest visible, a building that sticks out of the city or overlaps another is not built; lines are handled in order. The score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict. The statement does not say how Google's judge handled extra spaces or blank lines: this page accepts them.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

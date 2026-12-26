@@ -50,7 +50,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -240,6 +240,78 @@ def comb(path):
     return '\n'.join([str(len(cells)), *cells, str(len(routers)), *routers, '']).encode()
 
 
+def city_plan(browser):
+    folder = '2018-finale-city-plan'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and page.locator('.tile').count() == 3 and page.locator('.carte').is_hidden(),
+          'instance seule : les projets, pas de ville')
+    page.click('#demo')
+    page.wait_for_function("document.querySelector('#stats').innerText.includes('75')")
+    check('valide' in stats() and page.locator('.carte').is_visible(), 'demonstration : 75 points, valide')
+    page.locator('.carte canvas').scroll_into_view_if_needed()
+    box = page.locator('.carte canvas').bounding_box()
+    cell = min(box['width'] / 7, box['height'] / 4)
+    page.mouse.click(box['x'] + (box['width'] - 7 * cell) / 2 + 1.5 * cell, box['y'] + (box['height'] - 4 * cell) / 2 + 1.5 * cell)
+    check('soit 50 points' in page.inner_text('#panels') and '1, 5' in page.inner_text('#panels'), 'clic sur une habitation : ses services')
+    shot(page, 'city-demo')
+    page.locator('.tile').nth(1).click()
+    check('Construit 1 fois' in page.inner_text('#panels'), 'clic sur un projet : detail')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button').first.click()
+    check('refus' in page.inner_text('#panels'), 'clic sur une erreur : batiment refuse montre')
+
+    for name in ('c_going_green', 'd_wide_selection'):
+        page.select_option('#instance', f'donnees/{name}.in')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#panels').innerText.includes('1\\u202f000 rang')")
+        buffer = shelves(ROOT / folder / f'donnees/{name}.in')
+        start = time.time()
+        page.set_input_files('#file-solution', files=[{'name': 'etageres.out', 'mimeType': 'text/plain', 'buffer': buffer}])
+        page.wait_for_selector('#remove:not([hidden])', timeout=60000)
+        elapsed = time.time() - start
+        check('valide' in stats() and elapsed < 8, f'{name}, {buffer.count(10) - 1} batiments charges en {elapsed:.1f} s')
+        shot(page, f'city-{name[0]}')
+        page.locator('.carte canvas').scroll_into_view_if_needed()
+        box = page.locator('.carte canvas').bounding_box()
+        x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
+        for _ in range(8):
+            page.click('.carte-zoom button >> nth=0')
+        page.mouse.click(x, y)
+        page.mouse.move(x + 2, y + 2)
+        page.wait_for_timeout(200)
+        shot(page, f'city-{name[0]}-zoom')
+    page.locator('.tile').nth(2).click()
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def shelves(path):
+    """Charge d'essai, sans recherche : les projets poses en etageres, a tour de role."""
+    lines = path.read_text().split('\n')
+    H, W, D, B = map(int, lines[0].split())
+    sizes, i = [], 1
+    for _ in range(B):
+        _, h, w, _ = lines[i].split()
+        sizes.append((int(h), int(w)))
+        i += 1 + int(h)
+    out, r, k = [], 0, 0
+    while True:
+        c, tall = 0, 0
+        while True:
+            # Un saut de 7 melange habitations et services.
+            b = k * 7 % B
+            h, w = sizes[b]
+            if c + w > W or r + h > H:
+                break
+            out.append(f'{b} {r} {c}')
+            c, tall, k = c + w, max(tall, h), k + 1
+        if not tall:
+            return '\n'.join([str(len(out)), *out, '']).encode()
+        r += tall
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -249,6 +321,7 @@ with sync_playwright() as p:
     delivery(browser)
     data_center(browser)
     routers(browser)
+    city_plan(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')

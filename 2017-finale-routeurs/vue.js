@@ -26,6 +26,7 @@
     ]);
     var detail = document.createElement('div');
     var routers = ui.table(['col.router', 'col.cell', 'col.targets', 'col.only']);
+    var cut = ui.add(routers.wrap, 'p');
 
     /* --- Carte --- */
 
@@ -225,9 +226,7 @@
         return x.only - y.only || x.targets - y.targets || a - b;
       });
       order.slice(0, MAX_ROWS).forEach(function (id) { routerRow(routers.body, id); });
-      var old = routers.wrap.querySelector('p');
-      if (old) old.remove();
-      if (order.length > MAX_ROWS) ui.add(routers.wrap, 'p', t('rows.cut', { n: MAX_ROWS }));
+      cut.hidden = order.length <= MAX_ROWS;
     }
 
     return {
@@ -256,6 +255,7 @@
       render: function () {
         map.redraw();
         var id = selected && selected.router !== undefined ? selected.router : -1;
+        cut.textContent = t('rows.cut', { n: MAX_ROWS });
         Array.from(routers.body.rows).forEach(function (tr) { tr.className = Number(tr.dataset.id) === id ? 'selected' : ''; });
         describe();
       },

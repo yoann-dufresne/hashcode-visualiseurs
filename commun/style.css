@@ -48,7 +48,7 @@ button, select { font: inherit; padding: .3rem .7rem; border: 1px solid var(--li
 .legend svg { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.12em; }
 .legend .help { color: var(--muted); }
 .swatch { display: inline-block; width: .85em; height: .85em; margin-right: .35em; vertical-align: -.08em; border: 1px solid var(--line); border-radius: 2px; }
-.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
+.panels { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
 .panels section { min-width: 0; padding: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 #issues, .table { max-height: 20rem; overflow: auto; }
 #issues { margin: 0; padding: 0; list-style: none; }
@@ -62,6 +62,11 @@ tr[tabindex] { cursor: pointer; }
 tr.selected { background: #dbe8fc; }
 tr.done td { color: var(--muted); }
 tr.failed td { color: var(--error); }
+.panels section.wide { grid-column: 1 / -1; }
+.gallery { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 20rem; overflow: auto; }
+.tile { display: flex; flex-direction: column; align-items: center; width: 9.5rem; padding: .4rem; font-size: .8rem; }
+.tile[aria-pressed="true"] { border-color: var(--fg); background: #dbe8fc; }
+.muted { color: var(--muted); }
 
 /* Textes : guide d'un sujet, page de resume */
 #guide { max-width: 50rem; margin-top: 2rem; }

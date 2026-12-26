@@ -12,6 +12,7 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 | Loon (final round) | 2015 | [separate repository](https://github.com/yoann-dufresne/hashcode-loon) (in French) |
 | Delivery (qualification round) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
 | Router placement (final round) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
+| City Plan (final round) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |
 
 The other problems are listed on the summary page and are still to be done.
 
@@ -52,7 +53,7 @@ outils/, tests/         shared tools and tests
 1. Create the folder, named after the `id` in `catalogue.js`, following `2016-qualif-delivery`.
 2. Add the official files and their license, then run `node outils/copier-donnees.mjs`. This tool creates the `.js` copies, without which the data cannot load when the page is opened without a server.
 3. Write `sim.js` (`parse` and `simulate`) and its tests, including the example from the problem statement and its score.
-4. Write `vue.js`. What the page expects from a problem is described at the top of `commun/page.js`. A problem that does not unfold over time returns a duration of 0: the playback controls disappear.
+4. Write `vue.js`. What the page expects from a problem is described at the top of `commun/page.js`. A problem that does not unfold over time returns a duration of 0: the playback controls disappear. `commun/ui.js` provides tables and the legend; for a large grid, `HC.carte.image` (described at the top of `commun/carte.js`) avoids drawing cell by cell.
 5. Give the problem its `page` in `catalogue.js`.
 
 ## Tests
