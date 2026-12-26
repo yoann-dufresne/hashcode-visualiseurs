@@ -1385,7 +1385,46 @@ def strips(path):
     return '\n'.join([str(len(out)), *out, '']).encode()
 
 
+def more_pizza(browser):
+    folder = '2020-entrainement-pizza'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '4\u202f500' in stats(), 'instance seule : les sortes de pizza')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden")
+    page.keyboard.press('End')
+    check(valid(stats()) and '16 / 17' in stats() and '3 / 3' in stats(), 'demonstration : 16 points, 3 pizzas')
+    page.locator('#panels tbody tr').nth(1).click()
+    check('Pizza 2' in page.inner_text('#scene'), 'clic sur une pizza de la commande : detail')
+    shot(page, 'more-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button').last.click()
+    page.wait_for_timeout(100)
+    check('Pizza 1' in page.inner_text('#scene'), 'clic sur une erreur : pizza montree')
+    page.select_option('#instance', 'donnees/e_also_big.in')
+    page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('10\\u202f000')")
+    lines = (ROOT / folder / 'donnees/e_also_big.in').read_text().split('\n')
+    most, sizes = int(lines[0].split()[0]), list(map(int, lines[1].split()))
+    picks, total = [], 0
+    for i in range(len(sizes) - 1, -1, -1):
+        if total + sizes[i] <= most:
+            picks.append(i)
+            total += sizes[i]
+    elapsed = upload(page, 'glouton.out', f'{len(picks)}\n{" ".join(map(str, picks))}\n'.encode())
+    page.keyboard.press('End')
+    check(valid(stats()) and elapsed < 5, f'e_also_big, {len(picks)} pizzas chargees en {elapsed:.1f} s')
+    page.mouse.move(*map_point(page))
+    page.wait_for_timeout(100)
+    check('Pizzas ' in page.inner_text('.bulle'), 'infobulle au survol')
+    shot(page, 'more-grande')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
 TRIALS = {
+    '2020-entrainement-pizza': more_pizza,
     '2017-entrainement-pizza': pizza_cut,
     '2021-finale-ingenierie': engineering,
     '2019-qualif-photos': photos,

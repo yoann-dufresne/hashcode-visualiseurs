@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More pizza - Hash Code 2020</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Il faut commander des pizzas pour des participants. La pizzeria propose plusieurs sortes, chacune avec son nombre de parts.</p>
+  <ul>
+    <li>On commande <b>au plus une pizza de chaque sorte</b>.</li>
+    <li>Le total des parts ne d&#233;passe pas le maximum <code>M</code>.</li>
+    <li>Le score est le nombre de parts command&#233;es.</li>
+  </ul>
+  <p>Les cinq instances : <code>a_example</code> (4 sortes), <code>b_small</code> (10), <code>c_medium</code> (50), <code>d_quite_big</code> (2 000) et <code>e_also_big</code> (10 000).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte de deux lignes : le nombre de pizzas command&#233;es, puis leurs num&#233;ros, compt&#233;s &#224; partir de 0 dans l'ordre du fichier d'entr&#233;e.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : la commande se remplit pizza par pizza, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 16 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>L'instant <code>t</code> montre la commande apr&#232;s les <code>t</code> premi&#232;res pizzas retenues, dans l'ordre de la solution.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : num&#233;ro inconnu, pizza command&#233;e deux fois, maximum d&#233;pass&#233;, nombre annonc&#233; faux. La pizza fautive n'est pas command&#233;e ; le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>Exercice et donn&#233;es : Google. L'&#233;nonc&#233; n'est pas reproduit ici : le lien ci-dessus m&#232;ne &#224; l'<a href="https://github.com/pierreavn/google-hashcode-archive">archive tierce de pierreavn</a>. Les instances viennent de cette archive, qui <b>n'indique aucune licence</b> (<a href="donnees/SOURCE.md">provenance</a>). Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Pizzas have to be ordered for participants. The pizzeria offers several types, each with its number of slices.</p>
+  <ul>
+    <li><b>At most one pizza of each type</b> is ordered.</li>
+    <li>The total number of slices does not exceed the maximum <code>M</code>.</li>
+    <li>The score is the number of slices ordered.</li>
+  </ul>
+  <p>The five data sets: <code>a_example</code> (4 types), <code>b_small</code> (10), <code>c_medium</code> (50), <code>d_quite_big</code> (2,000) and <code>e_also_big</code> (10,000).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file of two lines: the number of pizzas ordered, then their ids, counted from 0 in the order of the input file.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the order fills up pizza by pizza, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 16 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>Time <code>t</code> shows the order after the first <code>t</code> accepted pizzas, in solution order.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown id, pizza ordered twice, maximum exceeded, wrong announced number. The faulty pizza is not ordered; the score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Practice problem and data: Google. The problem statement is not reproduced here: the link above leads to <a href="https://github.com/pierreavn/google-hashcode-archive">pierreavn's third-party archive</a>. The data sets come from that archive, which <b>states no license</b> (<a href="donnees/SOURCE.md">source</a>). This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/barres.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

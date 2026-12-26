@@ -104,3 +104,11 @@ tr.failed td { color: var(--error); }
 .chip.after { border-color: var(--mark-1); background: #e2eefc; }
 .chip.chosen { background: var(--fg); color: #fff; }
 .transition-verdict { font-weight: 600; }
+
+/* Pizzas (exercices d'entrainement) */
+.gauge { height: 1.4rem; margin-bottom: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.gauge div { height: 100%; background: var(--mark-1); }
+.pizza-box { margin-bottom: 1rem; }
+.pizza-box > div { display: flex; align-items: center; gap: 1rem; }
+.pizza-box p { margin: .2rem 0; }
+.pizza-disc { width: 9rem; height: 9rem; flex: none; }
