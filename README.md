@@ -12,6 +12,7 @@ Un visualiseur de solutions par sujet du concours Google Hash Code (2014 à 2022
 | Optimize a Data Center (qualification) | 2015 | [2015-qualif-data-center](2015-qualif-data-center) |
 | Loon (finale) | 2015 | [dépôt séparé](https://github.com/yoann-dufresne/hashcode-loon) |
 | Delivery (qualification) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
+| Satellites (finale) | 2016 | [2016-finale-satellites](2016-finale-satellites) |
 | Router placement (finale) | 2017 | [2017-finale-routeurs](2017-finale-routeurs) |
 | Self-driving rides (qualification) | 2018 | [2018-qualif-trajets](2018-qualif-trajets) |
 | City Plan (finale) | 2018 | [2018-finale-city-plan](2018-finale-city-plan) |

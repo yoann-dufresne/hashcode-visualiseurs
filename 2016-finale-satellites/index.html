@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satellites - Hash Code 2016</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Des satellites survolent la Terre et la photographient. Des clients commandent des <b>collections</b> d'images : une liste de lieux, des tours pendant lesquels les photographier, et un prix. Il faut d&#233;cider qui photographie quoi, et quand.</p>
+  <ul>
+    <li>Les latitudes et longitudes sont en secondes d'arc (1&#176; = 3600"), le temps en tours d'une seconde.</li>
+    <li>Chaque satellite passe par les deux p&#244;les. Sa latitude avance de sa vitesse &#224; chaque tour, et la Terre tourne dessous : sa longitude recule de 15" par tour, et saute de 180&#176; au passage d'un p&#244;le.</li>
+    <li>Sa cam&#233;ra peut viser &#224; c&#244;t&#233; de la verticale, jusqu'&#224; <code>d</code> dans chaque direction, et ne tourne que de <code>w</code> par tour. Une photo au plus par satellite et par tour.</li>
+    <li>Une collection rapporte ses points quand <b>tous</b> ses lieux ont &#233;t&#233; photographi&#233;s pendant ses tours permis. Une photo peut servir &#224; plusieurs collections.</li>
+  </ul>
+  <p>Les quatre instances officielles : <code>weekend</code> (1400 collections, 40 satellites), <code>constellation</code> (1024 collections, 25 satellites), <code>overlap</code> (2048 collections aux lieux partag&#233;s, 32 satellites) et <code>forever_alone</code> (1024 collections d'un seul lieu, un seul satellite).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte. La premi&#232;re ligne donne le nombre de photos, puis chaque ligne est une photo : <code>latitude longitude tour satellite</code>. <code>175958 8387 12 1</code> : le satellite 1 photographie le lieu [175958, 8387] au tour 12. L'ordre des lignes est libre.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les lieux changent de couleur au fil des photos, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un satellite ou un lieu de la carte, ou sur une ligne des tableaux, pour voir son d&#233;tail. Dans le tableau des photos d'un satellite, cliquer sur une ligne va &#224; ce tour. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 200 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>La position d'un satellite suit le tableau de l'&#233;nonc&#233;. L'exemple &#171; au tour 3600 &#187; de l'&#233;nonc&#233; annonce la longitude -586800 : les r&#232;gles donnent 601200, et c'est ce que la page applique. La solution d'exemple, qui vaut 200 points, est d'accord avec les r&#232;gles.</li>
+    <li>La cam&#233;ra part &#224; la verticale au tour 0. Entre deux photos d'un satellite, elle doit avoir le temps de tourner de l'une &#224; l'autre.</li>
+    <li>Une <b>erreur</b> fait refuser la solution. Pour que la suite reste visible, la photo fautive n'est pas prise (la cam&#233;ra ne bouge pas) ; les scores sont alors indicatifs.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : photo d'un lieu qu'aucune collection ne demande, espaces en trop ou lignes vides.</li>
+    <li>La carte n'a pas de fond : ce sont les lieux des collections qui la dessinent. Une longitude proche de 180&#176; est au bord.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Satellites fly over the Earth and photograph it. Customers order image <b>collections</b>: a list of locations, turns during which to photograph them, and a price. The goal is to decide who photographs what, and when.</p>
+  <ul>
+    <li>Latitudes and longitudes are in arcseconds (1&#176; = 3600"), time in turns of one second.</li>
+    <li>Each satellite passes through both poles. Its latitude advances by its velocity each turn, and the Earth rotates beneath it: its longitude goes back by 15" per turn, and jumps by 180&#176; when it crosses a pole.</li>
+    <li>Its camera can point away from the vertical, up to <code>d</code> in each direction, and rotates by at most <code>w</code> per turn. At most one photo per satellite per turn.</li>
+    <li>A collection earns its points when <b>all</b> its locations have been photographed during its allowed turns. One photo can serve several collections.</li>
+  </ul>
+  <p>The four official data sets: <code>weekend</code> (1400 collections, 40 satellites), <code>constellation</code> (1024 collections, 25 satellites), <code>overlap</code> (2048 collections sharing locations, 32 satellites) and <code>forever_alone</code> (1024 single-location collections, a single satellite).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file. The first line gives the number of photos, then each line is a photo: <code>latitude longitude turn satellite</code>. <code>175958 8387 12 1</code>: satellite 1 photographs location [175958, 8387] at turn 12. Lines may come in any order.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: locations change colour as photos are taken, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a satellite or a location on the map, or a table row, to see its details. In a satellite's table of photos, clicking a row jumps to that turn. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 200 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>A satellite's position follows the table of the problem statement. The statement's "at turn 3600" example gives longitude -586800: the rules give 601200, and that is what this page applies. The example submission, worth 200 points, agrees with the rules.</li>
+    <li>The camera starts vertical at turn 0. Between two photos of a satellite, it must have time to rotate from one to the other.</li>
+    <li>An <b>error</b> gets the solution rejected. To keep the rest visible, the faulty photo is not taken (the camera does not move); scores are then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: a photo of a location no collection asks for, extra spaces or blank lines.</li>
+    <li>The map has no background: the collections' locations draw it. A longitude close to 180&#176; is at the edge.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

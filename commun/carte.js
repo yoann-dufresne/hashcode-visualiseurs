@@ -1,6 +1,7 @@
 /*
  * Carte sur canevas, avec zoom et deplacement. Unite du monde : la case ; [0, 0] en haut a gauche.
- * HC.carte({ draw(ctx, view), pick(x, y, view), hover(x, y, view) -> lignes de texte ou null })
+ * HC.carte({ draw(ctx, view), pick(x, y, view), hover(x, y, view) -> lignes de texte ou null, max })
+ * max : facultatif, plus grand nombre de pixels par case au zoom (60).
  * view : { s (pixels par case), x(colonne), y(rangee), width, height, visible() }.
  *
  * Grandes grilles : HC.carte.image(rangees, colonnes) cree une image d'un pixel par case
@@ -14,6 +15,7 @@
   var MAX_CELL = 60;
 
   HC.carte = function (options) {
+    var maxCell = options.max || MAX_CELL;
     var el = document.createElement('div');
     el.className = 'carte';
     el.innerHTML = '<canvas data-t-label="map.label" role="img"></canvas>' +
@@ -45,7 +47,7 @@
     function fitScale() { return Math.min(view.width / world.w, view.height / world.h); }
 
     function clamp() {
-      view.s = Math.max(fitScale(), Math.min(view.s, Math.max(MAX_CELL, fitScale())));
+      view.s = Math.max(fitScale(), Math.min(view.s, Math.max(maxCell, fitScale())));
       var w = world.w * view.s, h = world.h * view.s;
       // Au doigt : la page defile tant que la carte entiere est visible.
       canvas.style.touchAction = w > view.width + 1 || h > view.height + 1 ? 'none' : 'pan-y';

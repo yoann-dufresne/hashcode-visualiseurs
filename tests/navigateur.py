@@ -448,6 +448,100 @@ def walks(path):
     return ('\n'.join(out) + '\n').encode()
 
 
+def satellites(browser):
+    folder = '2016-finale-satellites'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '22\u202f875' in page.inner_text('#panels'), 'instance seule : description')
+    shot(page, 'satellites-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('200')")
+    page.keyboard.press('End')
+    check('valide' in stats() and '2 / 3' in stats(), 'demonstration : 200 points, valide')
+    page.locator('#panels tbody tr').first.click()
+    check('2 photo' not in page.inner_text('#panels') and '1 photo(s) prise(s)' in page.inner_text('#panels'), 'clic sur un satellite : ses photos')
+    shot(page, 'satellites-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 4, 'solution invalide : 3 erreurs, 1 avertissement')
+    page.locator('#issues button', has_text='hors de port').click()
+    check('Satellite 1' in page.inner_text('#panels'), 'clic sur une erreur : satellite choisi')
+
+    for name, places in (('weekend', '22\u202f875'), ('overlap', '16\u202f580')):
+        page.select_option('#instance', f'donnees/{name}.in')
+        page.wait_for_function(f"document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('{places}')")
+        buffer = shots_of(ROOT / folder / f'donnees/{name}.in')
+        elapsed = upload(page, 'balayage.out', buffer)
+        check('valide' in stats() and elapsed < 8, f'{name}, {buffer.count(10) - 1} photos chargees en {elapsed:.1f} s')
+        page.click('#play')
+        page.wait_for_timeout(2000)
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0, 'lecture animee')
+        shot(page, f'satellites-{name}-milieu')
+        page.click('#last')
+        shot(page, f'satellites-{name}')
+        page.locator('.panels section:nth-child(2) tbody tr').nth(3).click()
+        check('Satellite 3' in page.inner_text('#panels'), 'clic sur un satellite : detail')
+        for _ in range(5):
+            page.click('.carte-zoom button >> nth=0')
+        page.wait_for_timeout(200)
+        shot(page, f'satellites-{name}-zoom')
+        page.locator('.panels section:nth-child(3) tbody tr').first.click()
+        check('Collection ' in page.inner_text('#panels') and 'Tours permis' in page.inner_text('#panels'), 'clic sur une collection : detail')
+        page.click('.carte-zoom button >> nth=2')
+        start = time.time()
+        page.mouse.move(*map_point(page))
+        page.wait_for_timeout(100)
+        check('[' in page.inner_text('.bulle'), 'infobulle au survol')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def shots_of(path, limit=250, step=5):
+    """Charge d'essai, sans recherche : chaque satellite prend le premier lieu libre qu'il peut viser en passant."""
+    lines = iter(path.read_text().split('\n'))
+    T = int(next(lines))
+    satellites = [tuple(map(int, next(lines).split())) for _ in range(int(next(lines)))]
+    cells, size = {}, 10000
+    for _ in range(int(next(lines))):
+        _, L, R = map(int, next(lines).split())
+        for _ in range(L):
+            lat, lon = map(int, next(lines).split())
+            cells.setdefault((lat // size, lon // size), set()).add((lat, lon))
+        for _ in range(R):
+            next(lines)
+    out, done = [], set()
+    for number, (lat0, lon0, v, w, d) in enumerate(satellites):
+        last, taken = (0, 0, 0), 0
+        for t in range(step, T, step):
+            u = (lat0 + 324000 if v > 0 else 324000 - lat0) + abs(v) * t
+            passed = 0 if u <= 648000 else (u - 1) // 648000
+            rest, odd = u - passed * 648000, passed % 2 == 1
+            lat = rest - 324000 if (v > 0) != odd else 324000 - rest
+            lon = (lon0 - 15 * t + (648000 if odd else 0) + 648000) % 1296000 - 648000
+            found = None
+            for i in range((lat - d) // size, (lat + d) // size + 1):
+                for j in range((lon - d) // size, (lon + d) // size + 1):
+                    for place in cells.get((i, j), ()):
+                        a, b = place[0] - lat, place[1] - lon
+                        allowed = w * (t - last[0])
+                        if (abs(a) <= d and abs(b) <= d and abs(a - last[1]) <= allowed and abs(b - last[2]) <= allowed
+                                and place not in done):
+                            found = (place, a, b)
+                            break
+                    if found:
+                        break
+                if found:
+                    break
+            if found:
+                done.add(found[0])
+                out.append(f'{found[0][0]} {found[0][1]} {t} {number}')
+                last, taken = (t, found[1], found[2]), taken + 1
+                if taken == limit:
+                    break
+    return ('\n'.join([str(len(out)), *out]) + '\n').encode()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -460,6 +554,7 @@ with sync_playwright() as p:
     city_plan(browser)
     rides(browser)
     street_view(browser)
+    satellites(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')
