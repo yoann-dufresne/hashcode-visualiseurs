@@ -1335,7 +1335,58 @@ def busy(path, most=600):
     return '\n'.join(out + ['']).encode()
 
 
+def pizza_cut(browser):
+    folder = '2017-entrainement-pizza'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '200 x 250' in stats(), 'instance seule : la pizza')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden")
+    page.keyboard.press('End')
+    check(valid(stats()) and '15' in stats() and '3 / 3' in stats(), 'demonstration : 15 points, 3 parts')
+    page.locator('#panels tbody tr').nth(1).click()
+    check('Part 1 : de [0, 2]' in page.inner_text('#panels'), 'clic sur une part : detail')
+    shot(page, 'pizza-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button').first.click()
+    page.wait_for_timeout(100)
+    shot(page, 'pizza-erreur')
+
+    page.select_option('#instance', 'donnees/big.in')
+    page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('1000 x 1000')"
+                           " || document.querySelector('#stats').innerText.includes('1\u202f000 x 1\u202f000')")
+    buffer = strips(ROOT / folder / 'donnees/big.in')
+    elapsed = upload(page, 'bandes.out', buffer)
+    check(valid(stats()) and elapsed < 8, f'big, {buffer.count(10) - 1} parts chargees en {elapsed:.1f} s')
+    page.click('#play')
+    page.wait_for_timeout(1500)
+    page.click('#play')
+    check(int(page.input_value('#slider')) > 0, 'lecture animee')
+    page.keyboard.press('End')
+    shot(page, 'pizza-grande')
+    for _ in range(9):
+        page.click('.carte-zoom button >> nth=0')
+    page.mouse.move(*map_point(page))
+    page.wait_for_timeout(200)
+    check('case [' in page.inner_text('.bulle'), 'infobulle au survol')
+    shot(page, 'pizza-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def strips(path):
+    """Charge d'essai, sans recherche : des bandes horizontales de H cases, gardees si elles sont valides."""
+    lines = path.read_text().split('\n')
+    R, C, L, H = map(int, lines[0].split())
+    out = [f'{r} {c} {r} {c + H - 1}' for r in range(R) for c in range(0, C - H + 1, H)
+           if L <= lines[r + 1][c:c + H].count('M') <= H - L]
+    return '\n'.join([str(len(out)), *out, '']).encode()
+
+
 TRIALS = {
+    '2017-entrainement-pizza': pizza_cut,
     '2021-finale-ingenierie': engineering,
     '2019-qualif-photos': photos,
     '2017-qualif-videos': videos,

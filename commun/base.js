@@ -87,6 +87,25 @@
     return j;
   }
 
+  /*
+   * Lignes non vides d'une solution : { line (numero), v (mots) }. Signale par un avertissement
+   * les lignes vides au milieu et les espaces en trop.
+   */
+  function solutionLines(text, log) {
+    var out = [], spacing = false, blank = 0;
+    splitLines(text).forEach(function (line, i) {
+      var v = tokens(line);
+      if (!v.length) { blank = blank || i + 1; return; }
+      if (blank) { log.report('warning', 'out.blank', {}, { line: blank }); blank = 0; }
+      if (!spacing && line !== v.join(' ')) {
+        spacing = true;
+        log.report('warning', 'out.spacing', {}, { line: i + 1 });
+      }
+      out.push({ line: i + 1, v: v });
+    });
+    return out;
+  }
+
   /* Nombre d'elements <= x dans un tableau trie. */
   function countUpTo(sorted, x) {
     var lo = 0, hi = sorted.length;
@@ -99,6 +118,7 @@
 
   return {
     splitLines: splitLines, tokens: tokens, InputError: InputError,
-    reader: reader, journal: journal, countUpTo: countUpTo
+    reader: reader, journal: journal, countUpTo: countUpTo,
+    solutionLines: solutionLines
   };
 });

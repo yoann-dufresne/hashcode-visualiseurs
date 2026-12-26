@@ -4,7 +4,7 @@
  *
  * HC.page({
  *   id,                    identifiant du sujet dans catalogue.js
- *   statement: { file, size },
+ *   statement: { file, size },   ou { url } quand l'enonce n'est pas republie (lien externe)
  *   instances: [{ file, size }],   la premiere est affichee d'emblee
  *   demo: { input, output },       fichiers de la demonstration
  *   parse(text) -> problem         leve HC.base.InputError si le fichier est refuse
@@ -158,7 +158,9 @@
         link(files, i.file, baseName(i.file), true);
         files.lastChild.textContent = ' (' + sizeText(i.size) + '), ';
       });
-      link(files, config.statement.file, t('app.statement', { size: sizeText(config.statement.size) }));
+      var statement = config.statement;
+      link(files, statement.url || statement.file,
+        statement.url ? t('app.statement.url') : t('app.statement', { size: sizeText(statement.size) }));
       files.lastChild.textContent = '.';
 
       var speed = $('speed'), chosen = speed.value;

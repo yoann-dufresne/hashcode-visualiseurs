@@ -59,8 +59,15 @@ test('chaque sujet a sa page dans les deux langues, sa licence et son enonce', (
   for (const f of folders) {
     const html = read(f, 'index.html');
     assert.strictEqual((html.match(/data-lang="fr"/g) || []).length, (html.match(/data-lang="en"/g) || []).length);
-    assert.match(read(f, 'donnees', 'LICENSE'), /Apache License/);
-    assert.ok(fs.readdirSync(path.join(root, f, 'donnees')).some((n) => n.endsWith('.pdf')), f);
+    const data = fs.readdirSync(path.join(root, f, 'donnees'));
+    if (catalogue.find((t) => t.id === f).manche === 'entrainement') {
+      // Exercices d'entrainement : aucune licence indiquee a la source, l'enonce n'est pas republie.
+      assert.match(read(f, 'donnees', 'SOURCE.md'), /pierreavn\/google-hashcode-archive/);
+      assert.ok(!data.some((n) => n.endsWith('.pdf') || n === 'LICENSE'), f);
+    } else {
+      assert.match(read(f, 'donnees', 'LICENSE'), /Apache License/);
+      assert.ok(data.some((n) => n.endsWith('.pdf')), f);
+    }
     // Les tailles affichees sont celles des fichiers.
     for (const m of read(f, 'vue.js').matchAll(/file: '([^']+)', size: (\d+)/g)) {
       assert.strictEqual(fs.statSync(path.join(root, f, m[1])).size, Number(m[2]), m[1]);

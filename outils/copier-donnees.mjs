@@ -15,7 +15,7 @@ for (const topic of fs.readdirSync(root).filter((d) => /^\d{4}-/.test(d))) {
   for (const folder of ['donnees', 'exemples']) {
     const dir = path.join(root, topic, folder);
     if (!fs.existsSync(dir)) continue;
-    for (const name of fs.readdirSync(dir).filter((n) => /\.(in|out|txt)$/.test(n))) {
+    for (const name of fs.readdirSync(dir).filter((n) => /\.(in|out|txt)$|^[a-z]_example$/.test(n))) {
       const text = fs.readFileSync(path.join(dir, name), 'utf8');
       const copy = `HC.donnees[${JSON.stringify(`${folder}/${name}`)}] = ${JSON.stringify(text)};\n`;
       const target = path.join(dir, `${name}.js`);

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pizza - Hash Code 2017</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Une pizza rectangulaire est une grille de cases, chacune garnie de tomate (<code>T</code>) ou de champignon (<code>M</code>). Il faut y d&#233;couper des parts rectangulaires.</p>
+  <ul>
+    <li>Chaque part compte au moins <code>L</code> cases de tomate et <code>L</code> cases de champignon, et au plus <code>H</code> cases.</li>
+    <li>Les parts ne se recouvrent pas ; elles n'ont pas &#224; couvrir toute la pizza.</li>
+    <li>Le score est le nombre total de cases dans les parts.</li>
+  </ul>
+  <p>Les quatre instances : <code>example</code> (3 x 5), <code>small</code> (6 x 7), <code>medium</code> (200 x 250) et <code>big</code> (1 000 x 1 000).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte : le nombre de parts, puis une ligne <code>r1 c1 r2 c2</code> par part, les rang&#233;es et colonnes de deux coins oppos&#233;s, compt&#233;es &#224; partir de 0 et comprises dans la part.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les parts se d&#233;coupent une &#224; une, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur une part pour la voir en d&#233;tail. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 15 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>L'instant <code>t</code> montre la pizza apr&#232;s les <code>t</code> premi&#232;res parts valides, dans l'ordre du fichier.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : part hors de la pizza, trop grande, sans assez d'un ingr&#233;dient, recouvrant une part pr&#233;c&#233;dente, nombre de parts faux. La part fautive n'est pas d&#233;coup&#233;e ; le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>Exercice et donn&#233;es : Google. L'&#233;nonc&#233; n'est pas reproduit ici : le lien ci-dessus m&#232;ne &#224; l'<a href="https://github.com/pierreavn/google-hashcode-archive">archive tierce de pierreavn</a>. Les instances viennent de cette archive, qui <b>n'indique aucune licence</b> (<a href="donnees/SOURCE.md">provenance</a>). Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A rectangular pizza is a grid of cells, each topped with tomato (<code>T</code>) or mushroom (<code>M</code>). Rectangular slices have to be cut out of it.</p>
+  <ul>
+    <li>Each slice holds at least <code>L</code> tomato cells and <code>L</code> mushroom cells, and at most <code>H</code> cells.</li>
+    <li>Slices do not overlap; they do not have to cover the whole pizza.</li>
+    <li>The score is the total number of cells in the slices.</li>
+  </ul>
+  <p>The four data sets: <code>example</code> (3 x 5), <code>small</code> (6 x 7), <code>medium</code> (200 x 250) and <code>big</code> (1,000 x 1,000).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file: the number of slices, then one line <code>r1 c1 r2 c2</code> per slice, the rows and columns of two opposite corners, counted from 0 and included in the slice.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the slices are cut one by one, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a slice to see its details. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 15 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>Time <code>t</code> shows the pizza after the first <code>t</code> valid slices, in file order.</li>
+    <li>An <b>error</b> gets the solution rejected: slice outside the pizza, too large, short of an ingredient, overlapping an earlier slice, wrong number of slices. The faulty slice is not cut; the score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Practice problem and data: Google. The problem statement is not reproduced here: the link above leads to <a href="https://github.com/pierreavn/google-hashcode-archive">pierreavn's third-party archive</a>. The data sets come from that archive, which <b>states no license</b> (<a href="donnees/SOURCE.md">source</a>). This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
