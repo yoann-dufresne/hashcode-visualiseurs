@@ -1,0 +1,9 @@
+8
+AccUp 1
+LoadCarrots 3
+AccRight 8
+AccRight 1
+Float 9
+LoadGift Olivia
+DeliverGift Emma
+Float 9

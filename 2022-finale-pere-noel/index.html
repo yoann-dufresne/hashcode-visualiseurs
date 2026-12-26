@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Santa Tracker - Hash Code 2022</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Le P&#232;re No&#235;l livre des cadeaux sur un plan sans frottement, avec un tra&#238;neau qui acc&#233;l&#232;re aux carottes. Il faut &#233;crire la suite de ses actions pour livrer les cadeaux les mieux not&#233;s avant la fin du temps.</p>
+  <ul>
+    <li>Le tra&#238;neau part &#224; l'arr&#234;t de la Laponie <code>(0, 0)</code>, o&#249; sont tous les cadeaux et les carottes. Il faut &#234;tre &#224; la <b>port&#233;e</b> <code>D</code> (distance euclidienne) de la Laponie pour charger, et d'un enfant pour le livrer.</li>
+    <li>Une acc&#233;l&#233;ration, vers le haut, le bas, la gauche ou la droite, change la vitesse et co&#251;te une carotte d'1 kg. Sa valeur est limit&#233;e par le poids du tra&#238;neau (cadeaux et carottes), par tranches ; au-del&#224; de la derni&#232;re tranche, on ne peut plus acc&#233;l&#233;rer.</li>
+    <li>Seule l'action <code>Float t</code> fait passer le temps : le tra&#238;neau avance de <code>t</code> fois sa vitesse. Il n'y a qu'une acc&#233;l&#233;ration par seconde.</li>
+    <li>Les cadeaux ne se livrent qu'au d&#233;but d'une seconde, pas en cours de route.</li>
+  </ul>
+  <p>Les six instances officielles : <code>a_an_example</code> (4 cadeaux), <code>b_better_hurry</code> (1 000 cadeaux tr&#232;s dispers&#233;s, 450 s), <code>c_carousel</code>, <code>e_excellent_weather</code> et <code>f_festive_flyover</code> (10 000 cadeaux) et <code>d_decorated_houses</code> (5 000 cadeaux, port&#233;e 0).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte : le nombre d'actions, puis une action par ligne. <code>LoadCarrots 10</code>, <code>LoadGift Olivia</code>, <code>AccRight 4</code>, <code>Float 1</code>, <code>DeliverGift Olivia</code>, ainsi que <code>AccUp</code>, <code>AccDown</code> et <code>AccLeft</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le tra&#238;neau et sa trajectoire apparaissent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur le tra&#238;neau ou un enfant pour voir son d&#233;tail ; recliquer au m&#234;me endroit passe &#224; l'objet suivant. Cliquer sur une action du tableau va &#224; sa seconde. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 16 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Le poids qui limite une acc&#233;l&#233;ration comprend la carotte sur le point d'&#234;tre mang&#233;e. Toute acc&#233;l&#233;ration, m&#234;me de 0, co&#251;te une carotte et compte comme celle de la seconde.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : action mal &#233;crite, chargement ou livraison hors de port&#233;e, cadeau charg&#233; deux fois, non charg&#233; ou d&#233;j&#224; livr&#233;, acc&#233;l&#233;ration trop forte, sans carotte ou r&#233;p&#233;t&#233;e, temps d&#233;pass&#233;, nombre d'actions faux. L'action fautive est sans effet (un <code>Float</code> trop long est arr&#234;t&#233; &#224; la fin du temps) ; les scores sont alors indicatifs.</li>
+    <li>Les chargements et livraisons restent possibles &#224; la derni&#232;re seconde.</li>
+    <li>Apr&#232;s la derni&#232;re action, le temps ne fait plus rien au score : la page laisse le tra&#238;neau l&#224; o&#249; il est.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>Santa delivers gifts on a frictionless plane, with a sleigh that accelerates on carrots. The goal is to write the sequence of its actions so as to deliver the most valuable gifts before time runs out.</p>
+  <ul>
+    <li>The sleigh starts at rest in Lapland <code>(0, 0)</code>, where all gifts and carrots are. It must be within <b>range</b> <code>D</code> (Euclidean distance) of Lapland to load, and of a child to deliver.</li>
+    <li>An acceleration, up, down, left or right, changes the velocity and costs one 1 kg carrot. Its value is limited by the weight of the sleigh (gifts and carrots), in ranges; above the last range, the sleigh cannot accelerate.</li>
+    <li>Only the <code>Float t</code> action makes time pass: the sleigh moves by <code>t</code> times its velocity. There is at most one acceleration per second.</li>
+    <li>Gifts can only be delivered at the beginning of a second, not while floating.</li>
+  </ul>
+  <p>The six official data sets: <code>a_an_example</code> (4 gifts), <code>b_better_hurry</code> (1,000 widely scattered gifts, 450 s), <code>c_carousel</code>, <code>e_excellent_weather</code> and <code>f_festive_flyover</code> (10,000 gifts) and <code>d_decorated_houses</code> (5,000 gifts, range 0).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file: the number of actions, then one action per line. <code>LoadCarrots 10</code>, <code>LoadGift Olivia</code>, <code>AccRight 4</code>, <code>Float 1</code>, <code>DeliverGift Olivia</code>, as well as <code>AccUp</code>, <code>AccDown</code> and <code>AccLeft</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the sleigh and its path appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click the sleigh or a child to see its details; clicking again in the same place moves on to the next object. Clicking an action in the table jumps to its second. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 16 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>The weight limiting an acceleration includes the carrot about to be eaten. Any acceleration, even by 0, costs a carrot and counts as the one of that second.</li>
+    <li>An <b>error</b> gets the solution rejected: malformed action, loading or delivery out of range, gift loaded twice, not loaded or already delivered, acceleration too strong, without carrot or repeated, time limit exceeded, wrong action count. The faulty action has no effect (a <code>Float</code> that is too long stops when time runs out); scores are then only indicative.</li>
+    <li>Loading and delivering are still possible at the last second.</li>
+    <li>After the last action, time no longer changes the score: the page leaves the sleigh where it is.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

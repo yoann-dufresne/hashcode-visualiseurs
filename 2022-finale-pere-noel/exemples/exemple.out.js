@@ -1,0 +1,1 @@
+HC.donnees["exemples/exemple.out"] = "23\nLoadCarrots 10\nLoadGift Olivia\nLoadGift Liam\nAccRight 4\nFloat 1\nDeliverGift Olivia\nAccUp 2\nFloat 1\nDeliverGift Liam\nAccLeft 8\nFloat 1\nAccDown 4\nFloat 1\nLoadGift Bob\nAccRight 4\nFloat 1\nAccDown 6\nFloat 1\nAccDown 6\nFloat 1\nAccDown 6\nFloat 4\nDeliverGift Bob\n";

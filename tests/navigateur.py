@@ -57,7 +57,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place|arm|task|move|one|gift|sleigh|base|detail|weight|kg)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -665,6 +665,99 @@ def wandering(path, seed=1, per_arm=30):
     return '\n'.join([str(len(out) // 3), *out, '']).encode()
 
 
+def santa(browser):
+    folder = '2022-finale-pere-noel'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '1\u202f000 cadeaux' in page.inner_text('#panels'), 'instance seule : description')
+    shot(page, 'noel-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('/ 4')")
+    page.keyboard.press('End')
+    check(valid(stats()) and '3 / 4' in stats() and '\n16\n' in stats(), 'demonstration : 16 points, 3 cadeaux')
+    page.keyboard.press('Home')
+    check('LoadGift Olivia' in page.inner_text('#panels') and 'Liam' in page.inner_text('.panels section:nth-child(3)'),
+          'depart : actions et cadeaux a bord')
+    page.locator('.panels section:nth-child(2) tbody tr', has_text='DeliverGift Liam').click()
+    check('Cadeau de Liam' in page.inner_text('#panels') and page.input_value('#slider') == '2', 'clic sur une action : sa seconde')
+    shot(page, 'noel-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button', has_text='DeliverGift Emma').click()
+    check('Cadeau de Emma' in page.inner_text('#panels'), 'clic sur une erreur : cadeau choisi')
+
+    for name, gifts in (('c_carousel', '10\u202f000'), ('d_decorated_houses', '5\u202f000'), ('e_excellent_weather', '10\u202f000')):
+        page.select_option('#instance', f'donnees/{name}.in.txt')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes("
+                               f"'{gifts}')")
+        buffer = errands(ROOT / folder / f'donnees/{name}.in.txt')
+        elapsed = upload(page, 'courses.out', buffer)
+        check(valid(stats()) and elapsed < 5, f'{name}, {buffer.count(10) - 1} actions chargees en {elapsed:.1f} s')
+        page.click('#play')
+        page.wait_for_timeout(2000)
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0, 'lecture animee')
+        shot(page, f'noel-{name[0]}-milieu')
+        start = time.time()
+        for _ in range(10):
+            page.keyboard.press('ArrowRight')
+        page.click('#last')
+        check(time.time() - start < 5, f'dix secondes puis la fin en {time.time() - start:.1f} s')
+        delivered = re.search(r'(\d+) / ' + gifts, stats())
+        check(delivered and int(delivered.group(1)) > 0, f'des cadeaux livres : {delivered and delivered.group(1)}')
+        shot(page, f'noel-{name[0]}')
+        page.click('#first')
+        page.locator('.panels section:nth-child(3) tbody tr').first.click()
+        check('Cadeau de ' in page.inner_text('#panels'), 'clic sur un cadeau a bord : detail')
+        for _ in range(6):
+            page.click('.carte-zoom button >> nth=0')
+        page.mouse.move(*map_point(page))
+        page.wait_for_timeout(200)
+        check('(' in page.inner_text('.bulle'), 'infobulle au survol')
+        shot(page, f'noel-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def errands(path):
+    """Charge d'essai, sans recherche : un aller-retour par cadeau, dans l'ordre du fichier."""
+    lines = path.read_text().split('\n')
+    T, D, W, G = map(int, lines[0].split())
+    speed = min(int(lines[1].split()[1]), 100 if D == 0 else max(1, D))
+    out, clock, carrots = [], 0, 0
+
+    def leg(d, plus, minus):
+        """Actions et duree pour avancer de d sur un axe, et s'arreter."""
+        actions, spent = [], 0
+        q, r = divmod(abs(d), speed)
+        if d < 0:
+            plus, minus = minus, plus
+        for v, n in ((speed, q), (r, 1 if r else 0)):
+            if v and n:
+                actions += [f'Acc{plus} {v}', f'Float {n}', f'Acc{minus} {v}', 'Float 1']
+                spent += n + 1
+        return actions, spent
+
+    for line in lines[1 + W:1 + W + G]:
+        name, _, _, x, y = line.split()
+        x, y = int(x), int(y)
+        go, there = leg(x, 'Right', 'Left'), leg(y, 'Up', 'Down')
+        back, home = leg(-x, 'Right', 'Left'), leg(-y, 'Up', 'Down')
+        spent = go[1] + there[1] + back[1] + home[1]
+        if clock + spent > T:
+            continue
+        clock += spent
+        actions = go[0] + there[0] + [f'DeliverGift {name}'] + back[0] + home[0]
+        need = sum(a.startswith('Acc') for a in actions)
+        out += [f'LoadCarrots {need - carrots}'] if need > carrots else []
+        carrots = max(carrots, need) - need
+        out += [f'LoadGift {name}'] + actions
+        if len(out) > 3000:
+            break
+    return '\n'.join([str(len(out)), *out, '']).encode()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -679,6 +772,7 @@ with sync_playwright() as p:
     street_view(browser)
     satellites(browser)
     smartphones(browser)
+    santa(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')
