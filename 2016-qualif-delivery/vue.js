@@ -8,33 +8,7 @@
   var FLIGHTS = 6; // vols montres avant et apres l'instant courant, pour le drone choisi
   var SVG = '<svg viewBox="0 0 16 16" aria-hidden="true">';
 
-  function table(columns) {
-    var wrap = document.createElement('div');
-    wrap.className = 'table';
-    var el = document.createElement('table');
-    var head = el.createTHead().insertRow();
-    columns.forEach(function (key) {
-      var th = document.createElement('th');
-      th.dataset.t = key;
-      th.textContent = t(key);
-      head.appendChild(th);
-    });
-    wrap.appendChild(el);
-    return { wrap: wrap, body: el.createTBody() };
-  }
-
-  function row(body, cells) {
-    var tr = body.insertRow();
-    cells.forEach(function (c) { tr.insertCell().textContent = c; });
-    return tr;
-  }
-
-  /* Ligne de tableau qui se clique, a la souris ou au clavier. */
-  function clickable(tr, action) {
-    tr.tabIndex = 0;
-    tr.addEventListener('click', action);
-    tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') action(); });
-  }
+  var table = HC.ui.table, row = HC.ui.row, clickable = HC.ui.clickable;
 
   function view(api) {
     var problem, result, active = false;

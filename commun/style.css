@@ -47,6 +47,7 @@ button, select { font: inherit; padding: .3rem .7rem; border: 1px solid var(--li
 .legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .5rem 0 1rem; padding: 0; list-style: none; font-size: .85rem; }
 .legend svg { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.12em; }
 .legend .help { color: var(--muted); }
+.swatch { display: inline-block; width: .85em; height: .85em; margin-right: .35em; vertical-align: -.08em; border: 1px solid var(--line); border-radius: 2px; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 1rem; }
 .panels section { min-width: 0; padding: .8rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 #issues, .table { max-height: 20rem; overflow: auto; }

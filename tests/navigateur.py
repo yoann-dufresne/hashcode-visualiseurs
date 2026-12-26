@@ -1,7 +1,7 @@
 """Essai dans un vrai navigateur (voir AGENTS.md). Usage : python3 tests/navigateur.py [dossier des captures]
 
 Ouvre la page de resume et chaque visualiseur en file://, dans les deux langues, en large et en etroit :
-aucune erreur, aucun texte non traduit, aucun debordement. Puis essaie Delivery a la main.
+aucune erreur, aucun texte non traduit, aucun debordement. Puis essaie chaque sujet a la main.
 """
 import pathlib
 import re
@@ -49,7 +49,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -107,6 +107,71 @@ def delivery(browser):
     page.close()
 
 
+def topic(browser, folder):
+    """Ouvre un visualiseur en francais ; rend la page, la liste des erreurs JavaScript et la lecture des chiffres."""
+    page = browser.new_page(viewport={'width': 1200, 'height': 900})
+    errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.goto(url(f'{folder}/index.html', 'fr'))
+    ready(page)
+    return page, errors, lambda: page.inner_text('#stats')
+
+
+def data_center(browser):
+    folder = '2015-qualif-data-center'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '625' in page.inner_text('#panels'), 'instance seule : inventaire des serveurs')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden")
+    check('valide' in stats() and '4 / 5' in stats() and '\n5\n' in stats(), 'demonstration : 5 points, valide')
+    page.locator('#panels tbody tr[data-id="1"]').first.click()
+    check('capacit\u00e9 garantie 5' in page.inner_text('#panels'), 'clic sur un groupe : detail')
+    shot(page, 'data-center-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
+    page.locator('#issues button').nth(1).click()
+    check('Serveur 2' in page.inner_text('#panels') and 'Non plac' in page.inner_text('#panels'), 'clic sur une erreur : serveur choisi')
+
+    # Instance officielle avec une solution qui remplit les rangees dans l'ordre, pour l'affichage.
+    page.select_option('#instance', 'donnees/hashcode_2015_qualification_round.txt')
+    page.wait_for_function("document.querySelector('#remove').hidden")
+    page.set_input_files('#file-solution', files=[{'name': 'plein.out', 'mimeType': 'text/plain',
+                                                   'buffer': first_fit(ROOT / folder / 'donnees/hashcode_2015_qualification_round.txt')}])
+    page.wait_for_selector('#remove:not([hidden])')
+    check('valide' in stats(), 'instance officielle : solution de remplissage valide')
+    page.locator('.carte canvas').scroll_into_view_if_needed()
+    box = page.locator('.carte canvas').bounding_box()
+    page.mouse.click(box['x'] + box['width'] * 0.505, box['y'] + box['height'] / 2)
+    page.mouse.move(box['x'] + box['width'] * 0.3, box['y'] + box['height'] * 0.3)
+    page.wait_for_timeout(100)
+    check('rang\u00e9e' in page.inner_text('.bulle'), 'infobulle au survol')
+    shot(page, 'data-center-plein')
+    page.click('.carte-zoom button >> nth=0')
+    page.click('.carte-zoom button >> nth=0')
+    page.wait_for_timeout(100)
+    shot(page, 'data-center-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def first_fit(path):
+    """Charge d'essai : chaque serveur au premier endroit libre, groupes a tour de role."""
+    lines = path.read_text().split('\n')
+    R, S, U, P, M = map(int, lines[0].split())
+    used = {tuple(map(int, line.split())) for line in lines[1:U + 1]}
+    out = []
+    for i in range(M):
+        size = int(lines[U + 1 + i].split()[0])
+        spot = next(((r, s) for r in range(R) for s in range(S - size + 1)
+                     if all((r, s + k) not in used for k in range(size))), None)
+        if spot:
+            used.update((spot[0], spot[1] + k) for k in range(size))
+        out.append(f'{spot[0]} {spot[1]} {i % P}' if spot else 'x')
+    return ('\n'.join(out) + '\n').encode()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -114,6 +179,7 @@ with sync_playwright() as p:
             for width in (1200, 390):
                 visit(browser, path, lang, width)
     delivery(browser)
+    data_center(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')

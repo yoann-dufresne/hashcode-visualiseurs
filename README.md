@@ -8,6 +8,7 @@ Un visualiseur de solutions par sujet du concours Google Hash Code (2014 à 2022
 
 | Sujet | Année | Dossier |
 |---|---|---|
+| Optimize a Data Center (qualification) | 2015 | [2015-qualif-data-center](2015-qualif-data-center) |
 | Delivery (qualification) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
 | Loon (finale) | 2015 | [dépôt séparé](https://github.com/yoann-dufresne/hashcode-loon) |
 
@@ -34,6 +35,7 @@ commun/                 code partagé par tous les visualiseurs
   base.js               lecture stricte des fichiers, liste des problèmes (sans DOM)
   i18n.js, textes.js    choix de la langue, textes communs
   page.js               cadre d'un visualiseur : chargement, lecture animée, chiffres, problèmes
+  ui.js                 tableaux et légende
   carte.js              carte avec zoom et déplacement
 <année>-<manche>-<sujet>/
   index.html            page et guide, dans les deux langues

@@ -8,6 +8,7 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 
 | Problem | Year | Folder |
 |---|---|---|
+| Optimize a Data Center (qualification round) | 2015 | [2015-qualif-data-center](2015-qualif-data-center) |
 | Delivery (qualification round) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
 | Loon (final round) | 2015 | [separate repository](https://github.com/yoann-dufresne/hashcode-loon) (in French) |
 
@@ -34,6 +35,7 @@ commun/                 code shared by all visualizers
   base.js               strict file reading, list of issues (no DOM)
   i18n.js, textes.js    language choice, shared texts
   page.js               visualizer frame: loading, playback, figures, issues
+  ui.js                 tables and legend
   carte.js              map with zoom and pan
 <year>-<round>-<problem>/
   index.html            page and guide, in both languages

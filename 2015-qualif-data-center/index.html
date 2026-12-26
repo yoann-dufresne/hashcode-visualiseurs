@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Optimize a Data Center - Hash Code 2015</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Un centre de donn&#233;es est fait de rang&#233;es d'emplacements, dont certains sont indisponibles. Il faut y installer des serveurs et r&#233;partir chacun dans un groupe logique. Si une rang&#233;e tombe en panne, tous ses serveurs sont perdus : chaque groupe doit donc s'&#233;taler sur plusieurs rang&#233;es.</p>
+  <ul>
+    <li>Un serveur a une taille (le nombre d'emplacements cons&#233;cutifs qu'il occupe) et une capacit&#233;.</li>
+    <li>La <b>capacit&#233; garantie</b> d'un groupe est ce qui lui reste quand tombe la rang&#233;e qui lui fait le plus de mal.</li>
+    <li>Le score est la plus petite capacit&#233; garantie de tous les groupes : seul le groupe le plus faible compte.</li>
+  </ul>
+  <p>L'instance officielle : 16 rang&#233;es de 100 emplacements, 80 indisponibles, 625 serveurs &#224; r&#233;partir en 45 groupes.</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte d'une ligne par serveur, dans l'ordre du fichier d'entr&#233;e :</p>
+  <ul>
+    <li><code>0 3 5</code> : le serveur est install&#233; rang&#233;e 0, &#224; partir de l'emplacement 3 (le plus &#224; gauche), dans le groupe 5 ;</li>
+    <li><code>x</code> : le serveur n'est pas install&#233;.</li>
+  </ul>
+  <ol>
+    <li>T&#233;l&#233;charger le fichier de l'instance. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>D&#233;poser la solution sur cette page : les serveurs apparaissent, une couleur par groupe, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un serveur pour voir son d&#233;tail, recliquer pour voir son groupe et sa pire rang&#233;e. Le tableau des groupes commence par les plus faibles : ce sont eux qu'il faut renforcer. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 5 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>Une <b>erreur</b> fait refuser la solution. Pour que la suite reste visible, un serveur mal plac&#233; (hors limites, sur un emplacement indisponible ou d&#233;j&#224; pris) n'est pas install&#233; ; les lignes sont trait&#233;es dans l'ordre. Le score est alors indicatif.</li>
+    <li>Il faut exactement une ligne par serveur. S'il en manque, les derniers serveurs ne sont pas install&#233;s ; les lignes en trop sont ignor&#233;es.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict. L'&#233;nonc&#233; ne dit pas comment le correcteur de Google traitait les espaces en trop ou les lignes vides : cette page les tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A data center is made of rows of slots, some of which are unavailable. Servers have to be installed in them, and each one assigned to a logical pool. When a row fails, all its servers are lost, so every pool should be spread over several rows.</p>
+  <ul>
+    <li>A server has a size (the number of consecutive slots it occupies) and a capacity.</li>
+    <li>The <b>guaranteed capacity</b> of a pool is what remains when the row that hurts it most fails.</li>
+    <li>The score is the lowest guaranteed capacity of all pools: only the weakest pool counts.</li>
+  </ul>
+  <p>The official data set: 16 rows of 100 slots, 80 unavailable, 625 servers to split into 45 pools.</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file with one line per server, in the order of the input file:</p>
+  <ul>
+    <li><code>0 3 5</code>: the server is installed in row 0, starting at slot 3 (its leftmost one), in pool 5;</li>
+    <li><code>x</code>: the server is not installed.</li>
+  </ul>
+  <ol>
+    <li>Download the data set. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Drop the solution on this page: the servers appear, one colour per pool, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a server to see its details, click it again to see its pool and worst row. The pool table starts with the weakest ones: those are the ones to strengthen. <b>Demo</b> loads the example from the problem statement, worth 5 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>An <b>error</b> gets the solution rejected. To keep the rest visible, a badly placed server (out of range, on a slot that is unavailable or already taken) is not installed; lines are handled in order. The score is then only indicative.</li>
+    <li>There must be exactly one line per server. If lines are missing, the last servers are not installed; extra lines are ignored.</li>
+    <li>A <b>warning</b> does not change the verdict. The statement does not say how Google's judge handled extra spaces or blank lines: this page accepts them.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>

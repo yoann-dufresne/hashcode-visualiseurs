@@ -293,7 +293,7 @@
 
       var has = state.solution !== null;
       var stats = view.stats(whole).filter(function (s) { return has || !s.solution; });
-      stats.push({ label: 'stat.final', value: i18n.n(state.result.score) });
+      stats.push({ label: 'stat.final', value: has ? i18n.n(state.result.score) : '-' });
       var verdict = !has ? 'none' : state.result.errorCount ? 'invalid' : 'valid';
       stats.push({ label: 'stat.verdict', value: t('verdict.' + verdict), cls: verdict });
       var dl = $('stats');

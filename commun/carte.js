@@ -1,7 +1,11 @@
 /*
  * Carte sur canevas, avec zoom et deplacement. Unite du monde : la case ; [0, 0] en haut a gauche.
  * HC.carte({ draw(ctx, view), pick(x, y, view), hover(x, y, view) -> lignes de texte ou null })
- * view : { s (pixels par case), x(colonne), y(rangee), width, height }.
+ * view : { s (pixels par case), x(colonne), y(rangee), width, height, visible() }.
+ *
+ * Grandes grilles : HC.carte.image(rangees, colonnes) cree une image d'un pixel par case
+ * ({ set(indice, couleur), commit() }), affichee par blit(ctx, view) sans dessiner case par case.
+ * La couleur est un nombre rendu par HC.carte.rgb('#rrggbb') ; 0 est transparent.
  */
 (function () {
   'use strict';
@@ -25,7 +29,14 @@
     var view = {
       s: 1, ox: 0, oy: 0, width: 0, height: 0,
       x: function (c) { return c * view.s + view.ox; },
-      y: function (r) { return r * view.s + view.oy; }
+      y: function (r) { return r * view.s + view.oy; },
+      /* Cases au moins en partie affichees : rangees [r0, r1[, colonnes [c0, c1[. */
+      visible: function () {
+        return {
+          r0: Math.max(0, Math.floor(-view.oy / view.s)), r1: Math.min(world.h, Math.ceil((view.height - view.oy) / view.s)),
+          c0: Math.max(0, Math.floor(-view.ox / view.s)), c1: Math.min(world.w, Math.ceil((view.width - view.ox) / view.s))
+        };
+      }
     };
     var pointer = null; // dernier survol, en pixels
     var drag = null;
@@ -166,6 +177,31 @@
         if (y < m || y > view.height - m) view.oy += view.height / 2 - y;
         clamp();
         redraw();
+      }
+    };
+  };
+
+  var LITTLE = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+
+  HC.carte.rgb = function (hex) {
+    var v = parseInt(hex.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255;
+    return (LITTLE ? (255 << 24 | b << 16 | g << 8 | r) : (r << 24 | g << 16 | b << 8 | 255)) >>> 0;
+  };
+
+  HC.carte.image = function (rows, columns) {
+    var canvas = document.createElement('canvas');
+    canvas.width = columns;
+    canvas.height = rows;
+    var ctx = canvas.getContext('2d');
+    var data = ctx.createImageData(columns, rows);
+    var pixels = new Uint32Array(data.data.buffer);
+    return {
+      set: function (index, color) { pixels[index] = color; },
+      commit: function () { ctx.putImageData(data, 0, 0); },
+      blit: function (target, view) {
+        // Net quand on agrandit ; lisse quand on reduit, pour ne pas perdre les traits d'une case.
+        target.imageSmoothingEnabled = view.s < 1;
+        target.drawImage(canvas, view.x(0), view.y(0), columns * view.s, rows * view.s);
       }
     };
   };
