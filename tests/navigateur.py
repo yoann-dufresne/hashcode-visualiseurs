@@ -50,7 +50,7 @@ def visit(browser, path, lang, width):
     page.wait_for_timeout(200)
     text = page.inner_text('body')
     # Une cle de texte oubliee s'affiche telle quelle, un champ oublie garde ses accolades.
-    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type)\.[a-z]\w*|\{\w+\}', text)
+    raw = re.findall(r'(?<![\w./])(?:app|time|stat|issues|map|sim|out|panel|col|legend|state|detail|cell|hover|what|rows|project|pool|type|ride|vehicle|car|street|junction|sat|photo|collection|place)\.[a-z]\w*|\{\w+\}', text)
     wide = page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     check(not errors and not raw and wide <= 0 and page.evaluate('document.documentElement.lang') == lang,
           f'{path} {lang} {width}px {errors} {raw} debordement={wide}')
@@ -312,6 +312,63 @@ def shelves(path):
         r += tall
 
 
+def upload(page, name, buffer):
+    """Depose une charge d'essai comme solution ; rend le temps de chargement en secondes."""
+    start = time.time()
+    page.set_input_files('#file-solution', files=[{'name': name, 'mimeType': 'text/plain', 'buffer': buffer}])
+    page.wait_for_selector('#remove:not([hidden])', timeout=60000)
+    return time.time() - start
+
+
+def map_point(page, fx=0.5, fy=0.5):
+    """Point de la carte, en fractions de sa largeur et de sa hauteur."""
+    page.locator('.carte canvas').scroll_into_view_if_needed()
+    box = page.locator('.carte canvas').bounding_box()
+    return box['x'] + box['width'] * fx, box['y'] + box['height'] * fy
+
+
+def rides(browser):
+    folder = '2018-qualif-trajets'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '25\u202f000 pas' in page.inner_text('#panels'), 'instance seule : description')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('10')")
+    page.keyboard.press('End')
+    check('valide' in stats() and '3 / 3' in stats(), 'demonstration : 10 points, 3 courses')
+    page.locator('#panels tbody tr').nth(1).click()
+    check('2 course(s) attribu' in page.inner_text('#panels'), 'clic sur un vehicule : ses courses')
+    shot(page, 'trajets-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 4, 'solution invalide : 4 erreurs')
+    page.locator('#issues button', has_text='inconnue').click()
+    check('V\u00e9hicule 0' in page.inner_text('#panels'), 'clic sur une erreur : vehicule choisi')
+
+    # Plus grosses instances : les courses distribuees a tour de role.
+    for name, vehicles in (('d_metropolis', 400), ('c_no_hurry', 81)):
+        page.select_option('#instance', f'donnees/{name}.in')
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#stats').innerText.includes('10\\u202f000')")
+        buffer = ''.join(f'{len(range(v, 10000, vehicles))} ' + ' '.join(map(str, range(v, 10000, vehicles))) + '\n'
+                         for v in range(vehicles)).encode()
+        elapsed = upload(page, 'tour.out', buffer)
+        check('valide' in stats() and elapsed < 5, f'{name}, 10000 courses chargees en {elapsed:.1f} s')
+        page.click('#play')
+        page.wait_for_timeout(1500)
+        page.click('#play')
+        check(int(page.input_value('#slider')) > 0, 'lecture animee')
+        shot(page, f'trajets-{name[0]}')
+        page.locator('#panels tbody tr').nth(2).click()
+        for _ in range(4):
+            page.click('.carte-zoom button >> nth=0')
+        page.mouse.move(*map_point(page))
+        page.wait_for_timeout(200)
+        check('case [' in page.inner_text('.bulle'), 'infobulle au survol')
+        shot(page, f'trajets-{name[0]}-zoom')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for path in ['index.html'] + [f'{t}/index.html' for t in TOPICS]:
@@ -322,6 +379,7 @@ with sync_playwright() as p:
     data_center(browser)
     routers(browser)
     city_plan(browser)
+    rides(browser)
     browser.close()
 
 print(f'{len(failures)} echec(s)')

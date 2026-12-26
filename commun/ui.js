@@ -27,6 +27,12 @@
       return tr;
     },
 
+    /* Au plus `max` elements, autour de celui d'indice `center`. */
+    around: function (list, center, max) {
+      var from = Math.max(0, Math.min(center - Math.floor(max / 2), list.length - max));
+      return list.slice(from, from + max);
+    },
+
     /* Element qui se clique, a la souris ou au clavier. */
     clickable: function (el, action) {
       el.tabIndex = 0;

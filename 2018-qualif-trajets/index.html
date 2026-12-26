@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-driving rides - Hash Code 2018</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Une flotte de voitures autonomes doit assurer des courses r&#233;serv&#233;es &#224; l'avance dans une ville en damier. Il faut r&#233;partir les courses entre les voitures, et donner &#224; chacune l'ordre des siennes.</p>
+  <ul>
+    <li>Toutes les voitures partent du coin <code>[0, 0]</code>. Aller d'un carrefour &#224; un autre prend autant de pas que leur distance en blocs : <code>|a - x| + |b - y|</code>.</li>
+    <li>Chaque course a un d&#233;part, une arriv&#233;e, une heure de d&#233;part au plus t&#244;t et une &#233;ch&#233;ance. Une voiture arriv&#233;e en avance attend.</li>
+    <li>Une course termin&#233;e &#224; l'&#233;ch&#233;ance au plus tard rapporte sa longueur en points, plus un <b>bonus</b> si elle a commenc&#233; exactement &#224; l'heure de d&#233;part au plus t&#244;t. Une course en retard ne rapporte rien.</li>
+  </ul>
+  <p>Les cinq instances officielles : <code>a_example</code> (l'exemple : 3 courses), <code>b_should_be_easy</code> (300 courses, 100 voitures), <code>c_no_hurry</code> (10 000 courses, 81 voitures), <code>d_metropolis</code> (10 000 courses, 400 voitures) et <code>e_high_bonus</code> (10 000 courses, 350 voitures).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte d'une ligne par voiture : le nombre de ses courses, puis leurs num&#233;ros dans l'ordre. <code>2 2 1</code> : deux courses, la 2 puis la 1. Une voiture sans course a la ligne <code>0</code>.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les voitures apparaissent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur une voiture ou un d&#233;part de course pour voir son d&#233;tail ; recliquer au m&#234;me endroit passe &#224; l'objet suivant. Dans le tableau d'une voiture, cliquer sur une course va au moment o&#249; elle se termine. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 10 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>La position d'une voiture entre deux points n'est pas fix&#233;e par l'&#233;nonc&#233; : la page la fait rouler le long des rang&#233;es, puis le long des colonnes. Le score n'en d&#233;pend pas.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : course inconnue, course donn&#233;e deux fois, nombre de courses faux, nombre de lignes diff&#233;rent du nombre de voitures. Pour que la suite reste visible, la course fautive est retir&#233;e (la premi&#232;re voiture qui la cite la garde) ; les scores sont alors indicatifs.</li>
+    <li>Une course en retard n'est pas une erreur : elle est faite, mais ne rapporte rien.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A fleet of self-driving cars must serve pre-booked rides in a grid city. The goal is to share the rides among the cars, and to give each car the order of its own.</p>
+  <ul>
+    <li>All cars start at corner <code>[0, 0]</code>. Driving from one intersection to another takes as many steps as their distance in blocks: <code>|a - x| + |b - y|</code>.</li>
+    <li>Each ride has a start, a finish, an earliest start step and a latest finish step. A car arriving early waits.</li>
+    <li>A ride finished by its latest finish step earns its length in points, plus a <b>bonus</b> if it started exactly at its earliest start. A late ride earns nothing.</li>
+  </ul>
+  <p>The five official data sets: <code>a_example</code> (the example: 3 rides), <code>b_should_be_easy</code> (300 rides, 100 cars), <code>c_no_hurry</code> (10,000 rides, 81 cars), <code>d_metropolis</code> (10,000 rides, 400 cars) and <code>e_high_bonus</code> (10,000 rides, 350 cars).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file with one line per car: the number of its rides, then their numbers in order. <code>2 2 1</code>: two rides, ride 2 then ride 1. A car with no ride has the line <code>0</code>.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the cars appear, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click a car or a ride start to see its details; clicking again in the same place moves on to the next object. In a car's table, clicking a ride jumps to the moment it ends. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 10 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>The problem statement does not say which way a car drives between two points: this page moves it along the rows first, then along the columns. The score does not depend on it.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown ride, ride assigned twice, wrong ride count, number of lines different from the number of cars. To keep the rest visible, the faulty ride is removed (the first car listing it keeps it); scores are then only indicative.</li>
+    <li>A late ride is not an error: it is driven, but earns nothing.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/carte.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
