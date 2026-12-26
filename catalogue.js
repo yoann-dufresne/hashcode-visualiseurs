@@ -97,7 +97,8 @@
       { page: '2020-entrainement-pizza/index.html', langues: ['fr', 'en'] }),
     topic(2021, 'entrainement', 'pizza', 'Even more pizza',
       "Distribuer des pizzas \u00e0 des \u00e9quipes de 2, 3 ou 4 pour varier le plus possible les ingr\u00e9dients.",
-      'Hand out pizzas to teams of 2, 3 or 4 with as many different ingredients as possible.'),
+      'Hand out pizzas to teams of 2, 3 or 4 with as many different ingredients as possible.',
+      { page: '2021-entrainement-pizza/index.html', langues: ['fr', 'en'] }),
     topic(2022, 'entrainement', 'pizza', 'One pizza',
       "Composer la pizza unique qui plaira au plus grand nombre de clients.",
       'Choose the ingredients of a single pizza to please as many clients as possible.')

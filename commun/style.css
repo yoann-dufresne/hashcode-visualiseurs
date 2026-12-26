@@ -112,3 +112,4 @@ tr.failed td { color: var(--error); }
 .pizza-box > div { display: flex; align-items: center; gap: 1rem; }
 .pizza-box p { margin: .2rem 0; }
 .pizza-disc { width: 9rem; height: 9rem; flex: none; }
+.slide .chips { display: block; max-height: 12rem; overflow: auto; }

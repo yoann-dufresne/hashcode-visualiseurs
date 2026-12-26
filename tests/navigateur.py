@@ -1423,7 +1423,60 @@ def more_pizza(browser):
     page.close()
 
 
+def even_pizza(browser):
+    folder = '2021-entrainement-pizza'
+    page, errors, stats = topic(browser, folder)
+    check('sans solution' in stats() and '500' in stats(), 'instance seule : les pizzas')
+    shot(page, 'even-instance')
+    page.click('#demo')
+    page.wait_for_function("!document.querySelector('#remove').hidden")
+    page.keyboard.press('End')
+    check(valid(stats()) and '65' in stats() and '2 / 2' in stats(), 'demonstration : 65 points, 2 livraisons')
+    check('7 x 7 = 49' in page.inner_text('#scene'), 'livraison affichee : 49 points')
+    page.locator('#scene .chip:visible', has_text='mushroom').first.click()
+    check('mushroom figure sur 3' in page.inner_text('#panels'), 'clic sur un ingredient : detail')
+    shot(page, 'even-demo')
+    page.click('#remove')
+    page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
+    page.wait_for_selector('#issues button')
+    check('invalide' in stats() and page.locator('#issues button').count() == 7, 'solution invalide : 7 erreurs')
+    page.locator('#issues button').last.click()
+    for name in ('c_many_ingredients', 'e_many_teams'):
+        page.select_option('#instance', f'donnees/{name}.in')
+        start = time.time()
+        page.wait_for_function("document.querySelector('#remove').hidden && document.querySelector('#message').hidden"
+                               f" && document.querySelector('#name-problem').innerText !== ''")
+        page.wait_for_function("document.querySelector('#stats').innerText.includes('10\\u202f000')"
+                               " || document.querySelector('#stats').innerText.includes('100\\u202f000')", timeout=60000)
+        opened = time.time() - start
+        buffer = in_order(ROOT / folder / f'donnees/{name}.in')
+        elapsed = upload(page, 'ordre.out', buffer)
+        page.keyboard.press('End')
+        check(valid(stats()) and opened < 10 and elapsed < 8, f'{name} ouverte en {opened:.1f} s, solution en {elapsed:.1f} s')
+        shot(page, f'even-{name[0]}')
+    page.click('#first')
+    page.click('#play')
+    page.wait_for_timeout(1500)
+    page.click('#play')
+    check(int(page.input_value('#slider')) > 0, 'lecture animee')
+    check(not errors, f'aucune erreur {errors}')
+    page.close()
+
+
+def in_order(path):
+    """Charge d'essai, sans recherche : les pizzas dans l'ordre, les equipes de 4 d'abord."""
+    M, *teams = map(int, path.read_text().split('\n')[0].split())
+    out, used = [], 0
+    for size, count in ((4, teams[2]), (3, teams[1]), (2, teams[0])):
+        for _ in range(count):
+            if used + size <= M:
+                out.append(' '.join(map(str, [size, *range(used, used + size)])))
+                used += size
+    return '\n'.join([str(len(out)), *out, '']).encode()
+
+
 TRIALS = {
+    '2021-entrainement-pizza': even_pizza,
     '2020-entrainement-pizza': more_pizza,
     '2017-entrainement-pizza': pizza_cut,
     '2021-finale-ingenierie': engineering,

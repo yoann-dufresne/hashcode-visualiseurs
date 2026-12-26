@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Even more pizza - Hash Code 2021</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../commun/style.css">
+  <script src="../commun/i18n.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<article id="guide">
+<div data-lang="fr" lang="fr">
+  <h2>Comprendre le probl&#232;me</h2>
+  <p>Une pizzeria a d&#233;j&#224; pr&#233;par&#233; des pizzas, chacune avec ses ingr&#233;dients. Des &#233;quipes de 2, 3 ou 4 personnes attendent une pizza par personne. Il faut choisir qui re&#231;oit quoi, avec le plus d'ingr&#233;dients diff&#233;rents possible.</p>
+  <ul>
+    <li>Une pizza ne sert qu'une fois.</li>
+    <li>Une &#233;quipe re&#231;oit autant de pizzas qu'elle compte de personnes, ou rien.</li>
+    <li>Une livraison vaut le <b>carr&#233; du nombre d'ingr&#233;dients diff&#233;rents</b> de ses pizzas. Le score est la somme de toutes les livraisons.</li>
+  </ul>
+  <p>Les cinq instances : <code>a_example</code> (5 pizzas), <code>b_little_bit_of_everything</code> (500), <code>c_many_ingredients</code> (10 000 pizzas tr&#232;s garnies), <code>d_many_pizzas</code> et <code>e_many_teams</code> (100 000 pizzas).</p>
+
+  <h2>Essayer sa solution</h2>
+  <p>Une solution est un fichier texte : le nombre de livraisons, puis une ligne par livraison, la taille de l'&#233;quipe suivie des num&#233;ros de ses pizzas, compt&#233;s &#224; partir de 0.</p>
+  <ol>
+    <li>Choisir une instance et t&#233;l&#233;charger son fichier. L'&#233;nonc&#233; d&#233;crit les deux formats en d&#233;tail.</li>
+    <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
+    <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : les livraisons partent une &#224; une, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
+  </ol>
+  <p>Cliquer sur un ingr&#233;dient pour le rep&#233;rer. Au clavier : espace, fl&#232;ches gauche et droite, Origine, Fin. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 65 points.</p>
+
+  <h2>R&#232;gles appliqu&#233;es</h2>
+  <ul>
+    <li>L'instant <code>t</code> montre la tourn&#233;e apr&#232;s les <code>t</code> premi&#232;res livraisons retenues, dans l'ordre de la solution.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : &#233;quipe de mauvaise taille, num&#233;ros en nombre faux, pizza inconnue ou d&#233;j&#224; livr&#233;e, plus de livraisons que d'&#233;quipes. La livraison fautive ne part pas ; le score est alors indicatif.</li>
+    <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
+  </ul>
+  <p><small>Exercice et donn&#233;es : Google. L'&#233;nonc&#233; n'est pas reproduit ici : le lien ci-dessus m&#232;ne &#224; l'<a href="https://github.com/pierreavn/google-hashcode-archive">archive tierce de pierreavn</a>. Les instances viennent de cette archive, qui <b>n'indique aucune licence</b> (<a href="donnees/SOURCE.md">provenance</a>). Cette page n'est pas un produit de Google.</small></p>
+</div>
+
+<div data-lang="en" lang="en">
+  <h2>Understand the problem</h2>
+  <p>A pizzeria has already prepared pizzas, each with its ingredients. Teams of 2, 3 or 4 people expect one pizza per person. You decide who gets what, with as many different ingredients as possible.</p>
+  <ul>
+    <li>A pizza is used only once.</li>
+    <li>A team gets as many pizzas as it has people, or nothing.</li>
+    <li>A delivery is worth the <b>square of the number of distinct ingredients</b> of its pizzas. The score is the sum over all deliveries.</li>
+  </ul>
+  <p>The five data sets: <code>a_example</code> (5 pizzas), <code>b_little_bit_of_everything</code> (500), <code>c_many_ingredients</code> (10,000 heavily topped pizzas), <code>d_many_pizzas</code> and <code>e_many_teams</code> (100,000 pizzas).</p>
+
+  <h2>Try your solution</h2>
+  <p>A solution is a text file: the number of deliveries, then one line per delivery, the size of the team followed by the ids of its pizzas, counted from 0.</p>
+  <ol>
+    <li>Choose a data set and download its file. The problem statement describes both formats in detail.</li>
+    <li>Write a program that reads this file and produces a solution.</li>
+    <li>Choose the same data set on this page, then drop the solution: the deliveries leave one by one, with the score and any errors. Nothing is sent over the Internet.</li>
+  </ol>
+  <p>Click an ingredient to spot it. Keyboard: space, left and right arrows, Home, End. <b>Demo</b> loads the example from the problem statement, worth 65 points.</p>
+
+  <h2>Rules applied</h2>
+  <ul>
+    <li>Time <code>t</code> shows the round after the first <code>t</code> accepted deliveries, in solution order.</li>
+    <li>An <b>error</b> gets the solution rejected: team of the wrong size, wrong number of ids, unknown or already delivered pizza, more deliveries than teams. The faulty delivery does not leave; the score is then only indicative.</li>
+    <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
+  </ul>
+  <p><small>Practice problem and data: Google. The problem statement is not reproduced here: the link above leads to <a href="https://github.com/pierreavn/google-hashcode-archive">pierreavn's third-party archive</a>. The data sets come from that archive, which <b>states no license</b> (<a href="donnees/SOURCE.md">source</a>). This page is not a Google product.</small></p>
+</div>
+</article>
+
+<script src="../commun/textes.js"></script>
+<script src="../commun/base.js"></script>
+<script src="../commun/ui.js"></script>
+<script src="../commun/barres.js"></script>
+<script src="../commun/page.js"></script>
+<script src="../catalogue.js"></script>
+<script src="textes.js"></script>
+<script src="sim.js"></script>
+<script src="vue.js"></script>
+</body>
+</html>
