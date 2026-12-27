@@ -4,6 +4,7 @@
   else root.HC.i18n.add(texts);
 })(typeof self !== 'undefined' ? self : this, {
   fr: {
+    'percent': '{p} %',
     'what.header': 'rang\u00e9es, colonnes, distance, nombre de projets', 'what.rows': 'nombre de rang\u00e9es',
     'what.columns': 'nombre de colonnes', 'what.distance': 'distance de marche', 'what.projects': 'nombre de projets',
     'what.project': 'un projet', 'what.height': 'hauteur du plan', 'what.width': 'largeur du plan',
@@ -46,6 +47,7 @@
     'legend.high': 'habitation, le plus de services', 'legend.near': '\u00e0 port\u00e9e du b\u00e2timent choisi'
   },
   en: {
+    'percent': '{p}%',
     'what.header': 'rows, columns, distance, number of projects', 'what.rows': 'number of rows',
     'what.columns': 'number of columns', 'what.distance': 'walking distance', 'what.projects': 'number of projects',
     'what.project': 'a project', 'what.height': 'plan height', 'what.width': 'plan width',
@@ -74,9 +76,9 @@
     'detail.project.home': 'Built {n} time(s), for {points} points.',
     'detail.project.utility': 'Built {n} time(s).',
     'detail.show': 'Show project {id}',
-    'detail.refused': 'Refused building: project {project} at [{r}, {c}], dashed in red in the city.',
+    'detail.refused': 'Rejected building: project {project} at [{r}, {c}], dashed in red in the city.',
     'detail.building': 'Building {id}, corner [{r}, {c}]',
-    'detail.home': 'Residential building of {capacity}: {served} service(s) within reach out of {total}, for {points} points.',
+    'detail.home': 'Residential building for {capacity} residents: {served} service(s) within reach out of {total}, for {points} points.',
     'detail.types': 'Services within reach: {list}.',
     'detail.utility': 'Utility {type}. Within reach of {homes} residential building(s), {residents} residents.',
     'cell': 'cell [{r}, {c}]',

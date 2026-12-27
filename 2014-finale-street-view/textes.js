@@ -59,7 +59,7 @@
     'out.header': 'The first line must be the number of cars.',
     'out.fleet': '{expected} car(s) expected, the solution announces {found}.',
     'out.int': '"{value}" is not a number. Reading stops here.',
-    'out.visits': 'Car {car}: {value} junctions announced, it must be 1 to {max}. Reading stops here.',
+    'out.visits': 'Car {car}: {value} junctions announced, there must be 1 to {max}. Reading stops here.',
     'out.end': 'End of file: lines are missing for car {car}.',
     'out.extra': 'Extra lines after the last car.',
     'sim.unknown': 'Car {car}: unknown junction {value} (0 to {max}). Line ignored.',

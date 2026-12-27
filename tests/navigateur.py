@@ -681,14 +681,14 @@ def santa(browser):
     check('LoadGift Olivia' in page.inner_text('#panels') and 'Liam' in page.inner_text('.panels section:nth-child(3)'),
           'depart : actions et cadeaux a bord')
     page.locator('.panels section:nth-child(2) tbody tr', has_text='DeliverGift Liam').click()
-    check('Cadeau de Liam' in page.inner_text('#panels') and page.input_value('#slider') == '2', 'clic sur une action : sa seconde')
+    check('Cadeau pour Liam' in page.inner_text('#panels') and page.input_value('#slider') == '2', 'clic sur une action : sa seconde')
     shot(page, 'noel-demo')
     page.click('#remove')
     page.set_input_files('#file-solution', str(ROOT / folder / 'exemples/invalide.out'))
     page.wait_for_selector('#issues button')
     check('invalide' in stats() and page.locator('#issues button').count() == 5, 'solution invalide : 5 erreurs')
     page.locator('#issues button', has_text='DeliverGift Emma').click()
-    check('Cadeau de Emma' in page.inner_text('#panels'), 'clic sur une erreur : cadeau choisi')
+    check('Cadeau pour Emma' in page.inner_text('#panels'), 'clic sur une erreur : cadeau choisi')
 
     for name, gifts in (('c_carousel', '10\u202f000'), ('d_decorated_houses', '5\u202f000'), ('e_excellent_weather', '10\u202f000')):
         page.select_option('#instance', f'donnees/{name}.in.txt')
@@ -712,7 +712,7 @@ def santa(browser):
         shot(page, f'noel-{name[0]}')
         page.click('#first')
         page.locator('.panels section:nth-child(3) tbody tr').first.click()
-        check('Cadeau de ' in page.inner_text('#panels'), 'clic sur un cadeau a bord : detail')
+        check('Cadeau pour ' in page.inner_text('#panels'), 'clic sur un cadeau a bord : detail')
         for _ in range(6):
             page.click('.carte-zoom button >> nth=0')
         page.mouse.move(*map_point(page))

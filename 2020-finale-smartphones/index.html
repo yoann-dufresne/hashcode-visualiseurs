@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Assembling smartphones - Hash Code 2020</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -16,12 +16,12 @@
   <h2>Comprendre le probl&#232;me</h2>
   <p>Des bras robotis&#233;s assemblent des t&#233;l&#233;phones sur un plan de travail quadrill&#233;. Il faut choisir o&#249; les fixer, quelles t&#226;ches donner &#224; chacun, et le mouvement de chaque bras, pas apr&#232;s pas.</p>
   <ul>
-    <li>Un bras est fix&#233; sur un <b>point de fixation</b>. Il occupe toutes les cases de cette fixation jusqu'&#224; sa <b>pince</b>.</li>
-    <li>A chaque pas, un bras s'&#233;tend d'une case (en haut, en bas, &#224; droite, &#224; gauche), se r&#233;tracte d'une case, ou attend. Aller dans la case d'o&#249; vient la pince, c'est se r&#233;tracter.</li>
+    <li>Un bras est fix&#233; sur un <b>point de fixation</b>. Il occupe toutes les cases depuis ce point jusqu'&#224; sa <b>pince</b>.</li>
+    <li>&#192; chaque pas, un bras s'&#233;tend d'une case (vers le haut, le bas, la droite ou la gauche), se r&#233;tracte d'une case, ou attend. Aller dans la case d'o&#249; vient la pince, c'est se r&#233;tracter.</li>
     <li>Un bras ne peut pas entrer dans une case occup&#233;e par un bras (lui compris), ni dans un point de fixation. Il peut entrer dans la case qu'une autre pince quitte au m&#234;me pas.</li>
     <li>Une <b>t&#226;che</b> est une suite de points d'assemblage, que la pince d'un m&#234;me bras visite dans l'ordre. Elle rapporte son score une fois termin&#233;e. Un bras fait ses t&#226;ches l'une apr&#232;s l'autre.</li>
   </ul>
-  <p>Les six instances officielles vont de <code>a_example</code> (5 x 4, 2 bras, 3 t&#226;ches) &#224; <code>f_decentralized</code> (300 x 300, 50 bras, 1000 t&#226;ches) ; <code>c_few_arms</code> a le plus grand plan (500 x 500), <code>d_tight_schedule</code> seulement 200 pas pour 100 bras.</p>
+  <p>Les six instances officielles vont de <code>a_example</code> (5 x 4, 2 bras, 3 t&#226;ches) &#224; <code>f_decentralized</code> (300 x 300, 50 bras, 1 000 t&#226;ches) ; <code>c_few_arms</code> a le plus grand plan (500 x 500), <code>d_tight_schedule</code> seulement 200 pas pour 100 bras.</p>
 
   <h2>Essayer sa solution</h2>
   <p>Une solution est un fichier texte : le nombre de bras, puis trois lignes par bras. <code>x y Z K</code> (la fixation, le nombre de t&#226;ches, le nombre d'instructions), les num&#233;ros des <code>Z</code> t&#226;ches, puis les <code>K</code> instructions <code>R L U D W</code> s&#233;par&#233;es par des espaces. <code>U</code> fait monter : y augmente vers le haut, comme dans les figures de l'&#233;nonc&#233;.</p>
@@ -34,7 +34,7 @@
 
   <h2>R&#232;gles appliqu&#233;es</h2>
   <ul>
-    <li>A chaque pas, les r&#233;tractions sont faites d'abord, puis les extensions, dans l'ordre des bras : si deux bras visent la m&#234;me case libre, le premier y entre et le second est fautif.</li>
+    <li>&#192; chaque pas, les r&#233;tractions sont faites d'abord, puis les extensions, dans l'ordre des bras : si deux bras visent la m&#234;me case libre, le premier y entre et le second est fautif.</li>
     <li>Une <b>erreur</b> fait refuser la solution. Un mouvement interdit arr&#234;te le bras o&#249; il est : ses instructions suivantes sont ignor&#233;es, mais il occupe toujours ses cases. Un bras mal fix&#233; est ignor&#233; ; une t&#226;che inconnue ou donn&#233;e deux fois est retir&#233;e ; une t&#226;che attribu&#233;e et non termin&#233;e est une erreur. Les scores sont alors indicatifs.</li>
     <li>Une t&#226;che termin&#233;e en un point rapporte d&#232;s ce pas. Si la suivante commence au m&#234;me point, ce point compte pour les deux au m&#234;me pas.</li>
     <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
@@ -46,12 +46,12 @@
   <h2>Understand the problem</h2>
   <p>Robotic arms assemble phones on a gridded workspace. The goal is to choose where to mount them, which tasks each one gets, and how each arm moves, step by step.</p>
   <ul>
-    <li>An arm is installed on a <b>mount point</b>. It occupies all the cells from that mount point to its <b>gripper</b>.</li>
+    <li>An arm is mounted on a <b>mount point</b>. It occupies all the cells from that mount point to its <b>gripper</b>.</li>
     <li>At each step an arm expands by one cell (up, down, right, left), retracts by one cell, or waits. Moving into the cell the gripper came from is retracting.</li>
     <li>An arm cannot enter a cell occupied by an arm (itself included), nor a mount point. It can enter the cell that another gripper leaves in the same step.</li>
     <li>A <b>task</b> is a sequence of assembly points that the gripper of one arm visits in order. It earns its score once completed. An arm does its tasks one after the other.</li>
   </ul>
-  <p>The six official data sets range from <code>a_example</code> (5 x 4, 2 arms, 3 tasks) to <code>f_decentralized</code> (300 x 300, 50 arms, 1000 tasks); <code>c_few_arms</code> has the largest workspace (500 x 500), <code>d_tight_schedule</code> only 200 steps for 100 arms.</p>
+  <p>The six official data sets range from <code>a_example</code> (5 x 4, 2 arms, 3 tasks) to <code>f_decentralized</code> (300 x 300, 50 arms, 1,000 tasks); <code>c_few_arms</code> has the largest workspace (500 x 500), <code>d_tight_schedule</code> only 200 steps for 100 arms.</p>
 
   <h2>Try your solution</h2>
   <p>A solution is a text file: the number of arms, then three lines per arm. <code>x y Z K</code> (the mount point, the number of tasks, the number of instructions), the numbers of the <code>Z</code> tasks, then the <code>K</code> instructions <code>R L U D W</code> separated by spaces. <code>U</code> goes up: y increases upwards, as in the figures of the statement.</p>

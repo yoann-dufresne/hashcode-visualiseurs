@@ -373,7 +373,7 @@
         return [
           { label: 'stat.homes', value: n(result.homes), solution: true },
           { label: 'stat.utilities', value: n(result.utilities), solution: true },
-          { label: 'stat.occupied', value: n(Math.round(1000 * result.occupied / total) / 10) + ' %', solution: true },
+          { label: 'stat.occupied', value: t('percent', { p: Math.round(1000 * result.occupied / total) / 10 }), solution: true },
           { label: 'stat.residents', value: n(result.residents), solution: true },
           { label: 'stat.services', value: n(result.present) + ' / ' + n(problem.services), solution: true }
         ];

@@ -10,7 +10,7 @@ One solution visualizer per problem of the Google Hash Code contest (2014 to 202
 |---|---|---|
 | Street View Routing (final round) | 2014 | [2014-finale-street-view](2014-finale-street-view) |
 | Optimize a Data Center (qualification round) | 2015 | [2015-qualif-data-center](2015-qualif-data-center) |
-| Loon (final round) | 2015 | [separate repository](https://github.com/yoann-dufresne/hashcode-loon) (in French) |
+| Loon (final round) | 2015 | [separate repository](https://github.com/yoann-dufresne/hashcode-loon) |
 | Delivery (qualification round) | 2016 | [2016-qualif-delivery](2016-qualif-delivery) |
 | Satellites (final round) | 2016 | [2016-finale-satellites](2016-finale-satellites) |
 | Pizza (practice round) | 2017 | [2017-entrainement-pizza](2017-entrainement-pizza) |

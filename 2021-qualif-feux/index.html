@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Traffic signaling - Hash Code 2021</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -14,12 +14,12 @@
 <article id="guide">
 <div data-lang="fr" lang="fr">
   <h2>Comprendre le probl&#232;me</h2>
-  <p>Des voitures traversent une ville par des trajets fix&#233;s d'avance. &#192; chaque carrefour, il faut r&#233;gler les feux pour qu'elles arrivent le plus t&#244;t possible, avant la fin de la simulation.</p>
+  <p>Des voitures traversent une ville suivant des trajets fix&#233;s d'avance. &#192; chaque carrefour, il faut r&#233;gler les feux pour qu'elles arrivent le plus t&#244;t possible, avant la fin de la simulation.</p>
   <ul>
     <li>Les rues sont &#224; sens unique, avec un feu au bout. Parcourir une rue prend un nombre fixe de secondes, quel que soit le nombre de voitures.</li>
     <li>Le <b>programme</b> d'un carrefour est une liste de rues avec leur dur&#233;e de feu vert. Il tourne en boucle : une seule rue a le vert &#224; la fois. Un feu absent du programme reste toujours rouge.</li>
     <li>Les voitures arr&#234;t&#233;es font la file. Un feu vert laisse passer <b>une voiture par seconde</b>, et la travers&#233;e du carrefour est imm&#233;diate.</li>
-    <li>Au d&#233;part, chaque voiture est au bout de la premi&#232;re rue de son trajet ; si elles sont plusieurs, l'ordre du fichier les range. Une voiture arriv&#233;e au bout de sa derni&#232;re rue dispara&#238;t, sans passer de feu.</li>
+    <li>Au d&#233;part, chaque voiture est au bout de la premi&#232;re rue de son trajet ; si plusieurs voitures partent de la m&#234;me rue, elles font la file dans l'ordre du fichier. Une voiture arriv&#233;e au bout de sa derni&#232;re rue dispara&#238;t, sans passer de feu.</li>
     <li>Une voiture arriv&#233;e &#224; l'instant <code>T</code>, au plus tard &#224; la fin <code>D</code>, rapporte le bonus <code>F</code> plus <code>D - T</code> points. Les autres ne rapportent rien.</li>
   </ul>
   <p>Les six instances officielles : <code>a_an_example</code> (l'exemple : 4 carrefours, 2 voitures), <code>b_by_the_ocean</code> (7 073 carrefours), <code>c_checkmate</code> (10 000 carrefours en damier), <code>d_daily_commute</code> (8 000 carrefours, 95 928 rues), <code>e_etoile</code> (500 carrefours autour d'un seul) et <code>f_forever_jammed</code> (1 662 carrefours, 10 000 rues). &#192; part l'exemple, toutes ont 1 000 voitures.</p>
@@ -52,7 +52,7 @@
     <li>Streets are one-way, with a traffic light at the end. Driving through a street takes a fixed number of seconds, however many cars are on it.</li>
     <li>The <b>schedule</b> of an intersection is a list of streets with their green light durations. It repeats forever: only one street has a green light at a time. A light missing from the schedule always stays red.</li>
     <li>Stopped cars queue up. A green light lets <b>one car per second</b> through, and crossing the intersection takes no time.</li>
-    <li>At first, each car is at the end of the first street of its path; if there are several, they queue in file order. A car reaching the end of its last street disappears, without going through a light.</li>
+    <li>At first, each car is at the end of the first street of its path; if several cars start on the same street, they queue in file order. A car reaching the end of its last street disappears, without going through a light.</li>
     <li>A car arriving at time <code>T</code>, no later than the end <code>D</code>, earns the bonus <code>F</code> plus <code>D - T</code> points. The others earn nothing.</li>
   </ul>
   <p>The six official data sets: <code>a_an_example</code> (the example: 4 intersections, 2 cars), <code>b_by_the_ocean</code> (7,073 intersections), <code>c_checkmate</code> (10,000 intersections in a checkerboard), <code>d_daily_commute</code> (8,000 intersections, 95,928 streets), <code>e_etoile</code> (500 intersections around a single one) and <code>f_forever_jammed</code> (1,662 intersections, 10,000 streets). All but the example have 1,000 cars.</p>

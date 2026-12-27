@@ -41,7 +41,7 @@
     'arm.refused': 'Bras refus\u00e9 : voir les probl\u00e8mes.',
     'arm.place': 'Fix\u00e9 en {mount}, pince en {grip}, longueur {length}.',
     'arm.next': 'Instruction {n} : {move}.',
-    'arm.idle': 'Plus d\'instruction apr\u00e8s la {n}e : le bras ne bouge plus.',
+    'arm.idle': 'Plus d\'instruction apr\u00e8s la num\u00e9ro {n} : le bras ne bouge plus.',
     'arm.halted': 'Bras arr\u00eat\u00e9 par une erreur apr\u00e8s {n} instruction(s).',
     'move.R': '\u00e0 droite', 'move.L': '\u00e0 gauche', 'move.U': 'en haut', 'move.D': 'en bas', 'move.W': 'attendre',
     'arm.current': 'T\u00e2che {task} en cours : point {point} sur {count}, {cell}.',
@@ -56,7 +56,7 @@
     'detail.solution': 'La solution installe {arms} bras et leur donne {assigned} t\u00e2che(s) ; {done} sont termin\u00e9es \u00e0 la fin.',
     'detail.none': 'Cliquer sur un bras, un point d\'assemblage ou une ligne des tableaux pour le d\u00e9tail.',
     'legend.mount': 'point de fixation', 'legend.todo': 'point d\'assemblage \u00e0 faire', 'legend.arm': 'bras (carr\u00e9 : fixation, rond : pince)',
-    'legend.done': 'point fait', 'legend.unused': 'point d\'aucune t\u00e2che attribu\u00e9e'
+    'legend.done': 'point fait', 'legend.unused': 'point hors des t\u00e2ches attribu\u00e9es'
   },
   en: {
     'what.header': 'width, height, arms, mount points, tasks, steps', 'what.width': 'width', 'what.height': 'height',
@@ -96,7 +96,7 @@
     'arm.refused': 'Arm rejected: see the issues.',
     'arm.place': 'Mounted at {mount}, gripper at {grip}, length {length}.',
     'arm.next': 'Instruction {n}: {move}.',
-    'arm.idle': 'No instruction after number {n}: the arm stays still.',
+    'arm.idle': 'No instructions after number {n}: the arm stays still.',
     'arm.halted': 'Arm stopped by an error after {n} instruction(s).',
     'move.R': 'right', 'move.L': 'left', 'move.U': 'up', 'move.D': 'down', 'move.W': 'wait',
     'arm.current': 'Working on task {task}: point {point} of {count}, {cell}.',
@@ -111,6 +111,6 @@
     'detail.solution': 'The solution mounts {arms} arm(s) and gives them {assigned} task(s); {done} are completed at the end.',
     'detail.none': 'Click an arm, an assembly point or a table row for details.',
     'legend.mount': 'mount point', 'legend.todo': 'assembly point to do', 'legend.arm': 'arm (square: mount, circle: gripper)',
-    'legend.done': 'point done', 'legend.unused': 'point of no assigned task'
+    'legend.done': 'point done', 'legend.unused': 'point in no assigned task'
   }
 });

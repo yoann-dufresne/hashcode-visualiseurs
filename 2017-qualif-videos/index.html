@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Streaming videos - Hash Code 2017</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -30,12 +30,12 @@
     <li>&#201;crire un programme qui lit ce fichier et produit une solution.</li>
     <li>Choisir la m&#234;me instance sur cette page, puis d&#233;poser la solution : le contenu des caches et les liaisons utiles s'affichent, avec le score et les erreurs. Rien n'est envoy&#233; sur Internet.</li>
   </ol>
-  <p>Dans le remplissage, chaque ligne est un cache ; une copie orange n'est jamais la plus proche d'aucune demande : sa place est perdue. La grille montre les liaisons entre caches (lignes) et points d'acc&#232;s (colonnes). Cliquer sur une vid&#233;o, une case ou une ligne de tableau donne le d&#233;tail. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 462 500 points.</p>
+  <p>Dans la vue du remplissage des caches, chaque ligne est un cache ; une copie orange n'est jamais la plus proche d'aucune demande : sa place est perdue. La grille montre les liaisons entre caches (lignes) et points d'acc&#232;s (colonnes). Cliquer sur une vid&#233;o, une case ou une ligne de tableau donne le d&#233;tail. <b>D&#233;monstration</b> charge l'exemple de l'&#233;nonc&#233;, qui vaut 462 500 points.</p>
 
   <h2>R&#232;gles appliqu&#233;es</h2>
   <ul>
     <li>&#192; latence &#233;gale, une demande est compt&#233;e pour le cache de plus petit num&#233;ro.</li>
-    <li>Une <b>erreur</b> fait refuser la solution : num&#233;ro de cache ou de vid&#233;o inconnu, cache d&#233;crit deux fois, vid&#233;o cit&#233;e deux fois sur une ligne, capacit&#233; d&#233;pass&#233;e, nombre de lignes faux. Pour que la suite reste visible, la vid&#233;o ou la ligne fautive est ignor&#233;e ; les vid&#233;os d'une ligne sont rang&#233;es dans l'ordre tant qu'elles tiennent. Le score est alors indicatif.</li>
+    <li>Une <b>erreur</b> fait refuser la solution : num&#233;ro de cache ou de vid&#233;o inconnu, cache d&#233;crit deux fois, vid&#233;o cit&#233;e deux fois sur une ligne, capacit&#233; d&#233;pass&#233;e, nombre de lignes faux. Pour que la suite reste visible, la vid&#233;o ou la ligne fautive est ignor&#233;e ; les vid&#233;os d'une ligne sont rang&#233;es dans l'ordre, et celles qui ne tiennent plus sont &#233;cart&#233;es. Le score est alors indicatif.</li>
     <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
   </ul>
   <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
@@ -43,7 +43,7 @@
 
 <div data-lang="en" lang="en">
   <h2>Understand the problem</h2>
-  <p>Videos are stored in a remote data center. Cache servers, closer to the viewers, can keep copies of some of them. The videos to copy into each cache must be chosen to cut waiting time.</p>
+  <p>Videos are stored in a remote data center. Cache servers, closer to the viewers, can keep copies of some of them. The goal is to choose which videos to copy into each cache so as to cut waiting time.</p>
   <ul>
     <li>Each video has a size in MB; all caches have the same <b>capacity</b>.</li>
     <li>An <b>endpoint</b> is a group of viewers. It is connected to the data center, and to some caches with a lower latency.</li>
@@ -64,7 +64,7 @@
   <h2>Rules applied</h2>
   <ul>
     <li>With equal latencies, a request is counted for the cache with the smallest id.</li>
-    <li>An <b>error</b> gets the solution rejected: unknown cache or video id, cache described twice, video listed twice on a line, capacity exceeded, wrong number of lines. To keep the rest visible, the faulty video or line is ignored; the videos of a line are stored in order as long as they fit. The score is then only indicative.</li>
+    <li>An <b>error</b> gets the solution rejected: unknown cache or video id, cache described twice, video listed twice on a line, capacity exceeded, wrong number of lines. To keep the rest visible, the faulty video or line is ignored; the videos of a line are stored in order, and those that no longer fit are left out. The score is then only indicative.</li>
     <li>A <b>warning</b> does not change the verdict: extra spaces or blank lines, which this page accepts.</li>
   </ul>
   <p><small>Problem statement, data and example: Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">Apache 2.0 license</a>. This page is not a Google product.</small></p>

@@ -47,7 +47,7 @@
     'detail.close': 'Fermer le d\u00e9tail',
     'legend.pending': 'lieu \u00e0 photographier', 'legend.outside': 'photographi\u00e9 hors des tours permis',
     'legend.partial': 'photographi\u00e9, collection incompl\u00e8te', 'legend.done': 'collection compl\u00e8te',
-    'legend.satellite': 'satellite (pointe vers son sens) et port\u00e9e de sa cam\u00e9ra'
+    'legend.satellite': 'satellite (la pointe indique son sens de marche) et port\u00e9e de sa cam\u00e9ra'
   },
   en: {
     'what.duration': 'duration', 'what.satellites': 'number of satellites', 'what.satellite': 'a satellite',
@@ -64,8 +64,8 @@
     'out.total': '{expected} photo(s) announced, {found} found.',
     'out.toomany': '{found} photos, more than the {max} locations asked for by the collections.',
     'sim.same': 'Satellite {sat}, turn {turn}: two photos in the same turn.',
-    'sim.reach': 'Satellite {sat}, turn {turn}: location out of range, {off}" away for at most {max}".',
-    'sim.slew': 'Satellite {sat}, turn {turn}: the camera would have to rotate {move}" since turn {since}, for at most {max}".',
+    'sim.reach': 'Satellite {sat}, turn {turn}: location out of range, {off}" away, at most {max}" allowed.',
+    'sim.slew': 'Satellite {sat}, turn {turn}: the camera would have to rotate {move}" since turn {since}, at most {max}" allowed.',
     'sim.nowhere': 'Satellite {sat}, turn {turn}: no collection asks for this location.',
     'issues.refused': 'Solution rejected: faulty photos are not taken, the score is only indicative.',
     'time.now': 'Turn: {t} / {total}', 'time.rate': '{n} turns/s',
@@ -93,6 +93,6 @@
     'detail.close': 'Close the details',
     'legend.pending': 'location to photograph', 'legend.outside': 'photographed outside the allowed turns',
     'legend.partial': 'photographed, incomplete collection', 'legend.done': 'completed collection',
-    'legend.satellite': 'satellite (pointing its way) and reach of its camera'
+    'legend.satellite': 'satellite (the tip shows its direction of travel) and reach of its camera'
   }
 });

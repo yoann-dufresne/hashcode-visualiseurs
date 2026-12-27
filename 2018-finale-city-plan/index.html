@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>City Plan - Hash Code 2018</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -20,7 +20,7 @@
     <li>La distance entre deux b&#226;timents est la plus courte distance de Manhattan entre leurs cases occup&#233;es.</li>
     <li>Chaque habitation rapporte sa capacit&#233;, multipli&#233;e par le nombre de services <b>diff&#233;rents</b> &#224; une distance d'au plus <code>D</code>. Deux &#233;coles ne comptent qu'une fois.</li>
   </ul>
-  <p>Les six instances officielles : <code>a_example</code> (4 x 7, l'exemple de l'&#233;nonc&#233;) puis cinq villes de 1000 x 1000 cases, avec une distance de marche de 1 &#224; 20.</p>
+  <p>Les six instances officielles : <code>a_example</code> (4 x 7, l'exemple de l'&#233;nonc&#233;) puis cinq villes de 1 000 x 1 000 cases, avec une distance de marche de 1 &#224; 20.</p>
 
   <h2>Essayer sa solution</h2>
   <p>Une solution est un fichier texte : la premi&#232;re ligne donne le nombre de b&#226;timents, puis chaque ligne en place un :</p>
@@ -44,13 +44,13 @@
 
 <div data-lang="en" lang="en">
   <h2>Understand the problem</h2>
-  <p>A city has to be built on a grid, choosing among building projects: residential buildings and utility buildings (school, park...). Each project has a fixed plan, which cannot be rotated or mirrored, and can be built any number of times.</p>
+  <p>The task is to build a city on a grid, choosing among building projects: residential buildings and utility buildings (school, park...). Each project has a fixed plan, which cannot be rotated or mirrored, and can be built any number of times.</p>
   <ul>
     <li>Two buildings share no occupied cell, but the free cells of a plan may receive others: plans can interlock.</li>
     <li>The distance between two buildings is the shortest Manhattan distance between their occupied cells.</li>
     <li>Each residential building earns its capacity times the number of <b>different</b> services within a distance of at most <code>D</code>. Two schools only count once.</li>
   </ul>
-  <p>The six official data sets: <code>a_example</code> (4 x 7, the statement's example), then five cities of 1000 x 1000 cells, with a walking distance from 1 to 20.</p>
+  <p>The six official data sets: <code>a_example</code> (4 x 7, the statement's example), then five cities of 1,000 x 1,000 cells, with a walking distance from 1 to 20.</p>
 
   <h2>Try your solution</h2>
   <p>A solution is a text file: the first line gives the number of buildings, then each line places one:</p>
@@ -62,7 +62,7 @@
     <li>Write a program that reads this file and produces a solution.</li>
     <li>Choose the same data set on this page, then drop the solution: the city appears, with the score and any errors. Nothing is sent over the Internet.</li>
   </ol>
-  <p>Click a building to see its walking area and the buildings that matter to it. Click a project, below the city, to find everywhere it was built. The darker blue a residential building is, the more services it has. <b>Demo</b> loads the example from the problem statement, worth 75 points.</p>
+  <p>Click a building to see its walking area and the buildings that matter to it. Click a project, below the city, to find everywhere it was built. The darker the blue of a residential building, the more services it has. <b>Demo</b> loads the example from the problem statement, worth 75 points.</p>
 
   <h2>Rules applied</h2>
   <ul>

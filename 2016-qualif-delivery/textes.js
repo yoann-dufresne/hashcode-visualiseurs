@@ -72,7 +72,7 @@
     'sim.late': 'Drone {drone}: the command ends after {end} turns, {max} allowed. It is ignored with the rest of this drone\'s commands ({ignored} in all).',
     'sim.stock': 'Drone {drone}, turn {turn}: {count} item(s) of product {type} to load, {have} in stock at warehouse {target}.',
     'sim.heavy': 'Drone {drone}, turn {turn}: load of {weight}, {max} allowed.',
-    'sim.cargo': 'Drone {drone}, turn {turn}: {count} item(s) of product {type} to drop, {have} on board.',
+    'sim.cargo': 'Drone {drone}, turn {turn}: {count} item(s) of product {type} to unload, {have} on board.',
     'sim.toomany': 'Drone {drone}, turn {turn}: {count} item(s) of product {type} delivered, order {target} only needs {have} more.',
     'stat.orders': 'Orders delivered', 'stat.score': 'Score so far', 'stat.flying': 'Drones flying',
     'panel.detail': 'Details', 'panel.drones': 'Drones',
@@ -94,7 +94,7 @@
     'col.turns': 'Turns', 'col.product': 'Product', 'col.weight': 'Weight', 'col.stock': 'Stock', 'col.asked': 'Ordered', 'col.got': 'Delivered',
     'cmd.L': 'load {n} x product {type}, warehouse {id}', 'cmd.U': 'unload {n} x product {type}, warehouse {id}',
     'cmd.D': 'deliver {n} x product {type}, order {id}', 'cmd.W': 'wait',
-    'cmd.failed': '{text} (refused)',
+    'cmd.failed': '{text} (rejected)',
     'rows.cut': 'Table limited to the {n} rows around this moment.',
     'legend.warehouse': 'warehouse', 'legend.pending': 'pending order', 'legend.partial': 'partly delivered order',
     'legend.done': 'delivered order', 'legend.drone': 'drone'

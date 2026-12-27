@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Software engineering at scale - Hash Code 2021</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -17,10 +17,10 @@
   <p>Des ing&#233;nieurs doivent ajouter des fonctions &#224; un grand logiciel, d&#233;coup&#233; en services regroup&#233;s dans des binaires. Il faut organiser leur travail pour lancer le plus t&#244;t possible les fonctions les plus utiles.</p>
   <ul>
     <li>Chaque <b>fonction</b> touche une liste de services. Elle est lanc&#233;e d&#232;s qu'elle est cod&#233;e dans tous.</li>
-    <li>Chaque <b>service</b> est dans un binaire. Un ing&#233;nieur code une fonction dans tous les services d'un binaire d'un coup.</li>
+    <li>Chaque <b>service</b> est dans un binaire. Un ing&#233;nieur code une fonction d'un seul coup dans tous les services de celle-ci qui sont dans un m&#234;me binaire.</li>
     <li>Cela prend <code>difficult&#233; + nombre de services du binaire + nombre d'ing&#233;nieurs qui y codent d&#233;j&#224;</code> jours.</li>
     <li>Un ing&#233;nieur peut aussi d&#233;placer un service d'un binaire &#224; un autre, cr&#233;er un binaire vide ou attendre. Un d&#233;placement bloque les deux binaires.</li>
-    <li>Une fonction lanc&#233;e au jour <code>I</code> rapporte ses usagers multipli&#233;s par <code>L - I</code>, o&#249; <code>L</code> est le terme.</li>
+    <li>Une fonction lanc&#233;e au jour <code>I</code> rapporte son nombre d'usagers multipli&#233; par <code>L - I</code>, o&#249; <code>L</code> est le terme.</li>
   </ul>
   <p>Les six instances officielles : <code>a_example</code> (l'exemple : 2 ing&#233;nieurs, 5 services, 2 fonctions), <code>b_breadth_of_choice</code> (10 ing&#233;nieurs, 504 services dans 100 binaires, 1 000 fonctions), <code>c_constrained_optimisation</code> (1 000 ing&#233;nieurs, 100 services), <code>d_distinction</code> et <code>f_five_thousand</code> (10 ing&#233;nieurs, 100 services, 10 000 et 5 000 fonctions) et <code>e_expectation_maximisation</code> (1 000 ing&#233;nieurs, 200 services dans 2 binaires).</p>
 
@@ -35,11 +35,11 @@
 
   <h2>R&#232;gles appliqu&#233;es</h2>
   <ul>
-    <li>Une t&#226;che commenc&#233;e au jour <code>s</code> et longue de <code>d</code> jours occupe les jours <code>s</code> &#224; <code>s + d - 1</code> ; son effet vaut &#224; l'instant <code>s + d</code>. L'instant <code>t</code> montre ce qui est fait apr&#232;s <code>t</code> jours.</li>
-    <li>&#192; chaque jour, les t&#226;ches finies prennent effet, puis les ing&#233;nieurs libres commencent la suivante, dans l'ordre du fichier.</li>
+    <li>Une t&#226;che commenc&#233;e au jour <code>s</code> et longue de <code>d</code> jours occupe les jours <code>s</code> &#224; <code>s + d - 1</code> ; son effet prend place &#224; l'instant <code>s + d</code>. L'instant <code>t</code> montre ce qui est fait apr&#232;s <code>t</code> jours.</li>
+    <li>Chaque jour, les t&#226;ches finies prennent effet, puis les ing&#233;nieurs libres commencent la suivante, dans l'ordre du fichier.</li>
     <li>Une t&#226;che qui commencerait au terme ou apr&#232;s est ignor&#233;e, sans v&#233;rification ; une t&#226;che qui finit apr&#232;s le terme ne rapporte rien.</li>
     <li>Un nouveau binaire prend le plus petit num&#233;ro libre ; il est utilisable une fois cr&#233;&#233;.</li>
-    <li>Une <b>erreur</b> fait refuser la solution, qui vaudrait z&#233;ro au concours : t&#226;che incomprise, nom ou binaire inconnu, d&#233;placement d'un binaire occup&#233; ou vers lui-m&#234;me, codage dans un binaire en d&#233;placement, m&#234;me fonction en double dans un binaire, nombres de t&#226;ches faux. Pour que la suite reste visible, la t&#226;che impossible est saut&#233;e ; le score affich&#233; est alors indicatif.</li>
+    <li>Une <b>erreur</b> fait refuser la solution, qui vaudrait z&#233;ro au concours : t&#226;che incomprise, nom ou binaire inconnu, d&#233;placement depuis ou vers un binaire occup&#233;, ou vers le binaire o&#249; le service est d&#233;j&#224;, codage dans un binaire concern&#233; par un d&#233;placement, m&#234;me fonction cod&#233;e deux fois en m&#234;me temps dans un binaire, nombres de t&#226;ches faux. Pour que la suite reste visible, la t&#226;che impossible est saut&#233;e ; le score affich&#233; est alors indicatif.</li>
     <li>Un <b>avertissement</b> ne change pas le verdict : codage qui n'apporte rien, espaces en trop ou lignes vides.</li>
   </ul>
   <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>
@@ -50,10 +50,10 @@
   <p>Engineers must add features to a large piece of software, split into services grouped in binaries. Their work must be organised to launch the most useful features as early as possible.</p>
   <ul>
     <li>Each <b>feature</b> touches a list of services. It is launched as soon as it is implemented in all of them.</li>
-    <li>Each <b>service</b> is in a binary. An engineer implements a feature in all the services of a binary at once.</li>
+    <li>Each <b>service</b> is in a binary. An engineer implements a feature at once in all of its services that are in the same binary.</li>
     <li>This takes <code>difficulty + number of services in the binary + number of engineers already working there</code> days.</li>
     <li>An engineer can also move a service from a binary to another, create an empty binary or wait. A move blocks both binaries.</li>
-    <li>A feature launched on day <code>I</code> earns its users times <code>L - I</code>, where <code>L</code> is the time limit.</li>
+    <li>A feature launched on day <code>I</code> earns its number of users times <code>L - I</code>, where <code>L</code> is the time limit.</li>
   </ul>
   <p>The six official data sets: <code>a_example</code> (the example: 2 engineers, 5 services, 2 features), <code>b_breadth_of_choice</code> (10 engineers, 504 services in 100 binaries, 1,000 features), <code>c_constrained_optimisation</code> (1,000 engineers, 100 services), <code>d_distinction</code> and <code>f_five_thousand</code> (10 engineers, 100 services, 10,000 and 5,000 features) and <code>e_expectation_maximisation</code> (1,000 engineers, 200 services in 2 binaries).</p>
 

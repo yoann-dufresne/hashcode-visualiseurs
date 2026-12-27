@@ -20,7 +20,7 @@
     return out;
   }
 
-  function percent(part, whole) { return n(whole ? Math.round(1000 * part / whole) / 10 : 0) + ' %'; }
+  function percent(part, whole) { return t('percent', { p: whole ? Math.round(1000 * part / whole) / 10 : 0 }); }
 
   function view(api) {
     var problem, result, active = false;

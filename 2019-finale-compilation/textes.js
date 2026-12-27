@@ -12,7 +12,7 @@
     'in.twice': "Fichier d'entr\u00e9e, ligne {line} : {name} est d\u00e9j\u00e0 d\u00e9crit.",
     'in.unknown': "Fichier d'entr\u00e9e, ligne {line} : fichier \"{name}\" pas encore d\u00e9crit.",
     'out.empty': 'La solution est vide.',
-    'out.header': 'La premi\u00e8re ligne doit donner le nombre d\'\u00e9tapes, "{value}" trouv\u00e9.',
+    'out.header': 'La premi\u00e8re ligne doit donner le nombre d\'\u00e9tapes ; "{value}" trouv\u00e9.',
     'out.range': '{found} \u00e9tapes annonc\u00e9es : il en faut de 1 \u00e0 {max}.',
     'out.short': '{expected} \u00e9tapes annonc\u00e9es, {found} trouv\u00e9es.',
     'out.more': 'Contenu en trop apr\u00e8s les {expected} \u00e9tapes annonc\u00e9es. Il est ignor\u00e9.',
@@ -28,7 +28,7 @@
     'stat.working': 'Serveurs qui compilent', 'stat.score': 'Score',
     'panel.detail': 'D\u00e9tail', 'panel.targets': 'Cibles', 'panel.servers': 'Serveurs',
     'col.file': 'Fichier', 'col.deadline': '\u00c9ch\u00e9ance', 'col.goal': 'Points de cible', 'col.done': 'Compil\u00e9 \u00e0', 'col.points': 'Points',
-    'col.server': 'Serveur', 'col.steps': '\u00c9tapes', 'col.busy': 'Compile (s)', 'col.waited': 'Attend (s)', 'col.end': 'Fin',
+    'col.server': 'Serveur', 'col.steps': '\u00c9tapes', 'col.busy': 'Compilation (s)', 'col.waited': 'Attente (s)', 'col.end': 'Fin',
     'col.start': 'D\u00e9but', 'col.waitfor': 'A attendu',
     'frise.title': 'Planning des serveurs', 'graph.title': 'Graphe des d\u00e9pendances',
     'graph.help': 'Un point par fichier, sous les fichiers dont il d\u00e9pend. Cliquer sur un fichier pour voir ses liens.',
@@ -69,7 +69,7 @@
     'in.twice': 'Input file, line {line}: {name} is already described.',
     'in.unknown': 'Input file, line {line}: file "{name}" not described yet.',
     'out.empty': 'The solution is empty.',
-    'out.header': 'The first line must give the number of steps, found "{value}".',
+    'out.header': 'The first line must give the number of steps; found "{value}".',
     'out.range': '{found} steps announced: there must be 1 to {max}.',
     'out.short': '{expected} steps announced, {found} found.',
     'out.more': 'Extra content after the {expected} announced steps. It is ignored.',
@@ -100,7 +100,7 @@
     'wait.short': 'from {from} to {to} s: waits for {name} before compiling {next}',
     'detail.file': '{cost} s to compile it, {rep} s to replicate it to the other servers.',
     'detail.earliest': 'With unlimited servers and instant replication, it would be ready at second {time} at the earliest.',
-    'detail.target': 'Target: deadline at second {deadline}, {goal} points, plus one point per second ahead.',
+    'detail.target': 'Target: deadline at second {deadline}, {goal} points, plus one point per second early.',
     'detail.ontime': 'Compiled at second {time}, on time: {points} points.',
     'detail.toolate': 'Compiled at second {time}, {late} s after the deadline: no points.',
     'detail.deps': 'Depends directly on {n} file(s).', 'detail.dependents': '{n} file(s) depend directly on it.',
@@ -115,6 +115,6 @@
     'detail.ceiling': 'Ceiling: {points} points if servers were unlimited and replication instant ({reachable} reachable targets out of {targets}).',
     'detail.result': '{ok} target(s) on time, {late} compiled too late, {never} never compiled.',
     'detail.share': 'All servers together: {busy} s compiling, {wait} s waiting for dependencies.',
-    'detail.none': 'Click a file of the graph, a bar or a row of the timeline for details.'
+    'detail.none': 'Click a file in the graph, a bar or a row of the timeline for details.'
   }
 });

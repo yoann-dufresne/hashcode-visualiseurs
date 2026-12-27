@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Santa Tracker - Hash Code 2022</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -16,9 +16,9 @@
   <h2>Comprendre le probl&#232;me</h2>
   <p>Le P&#232;re No&#235;l livre des cadeaux sur un plan sans frottement, avec un tra&#238;neau qui acc&#233;l&#232;re aux carottes. Il faut &#233;crire la suite de ses actions pour livrer les cadeaux les mieux not&#233;s avant la fin du temps.</p>
   <ul>
-    <li>Le tra&#238;neau part &#224; l'arr&#234;t de la Laponie <code>(0, 0)</code>, o&#249; sont tous les cadeaux et les carottes. Il faut &#234;tre &#224; la <b>port&#233;e</b> <code>D</code> (distance euclidienne) de la Laponie pour charger, et d'un enfant pour le livrer.</li>
+    <li>Le tra&#238;neau part, &#224; l'arr&#234;t, de la Laponie <code>(0, 0)</code>, o&#249; sont tous les cadeaux et les carottes. Il faut &#234;tre &#224; <b>port&#233;e</b> (distance euclidienne d'au plus <code>D</code>) de la Laponie pour charger, et d'un enfant pour le livrer.</li>
     <li>Une acc&#233;l&#233;ration, vers le haut, le bas, la gauche ou la droite, change la vitesse et co&#251;te une carotte d'1 kg. Sa valeur est limit&#233;e par le poids du tra&#238;neau (cadeaux et carottes), par tranches ; au-del&#224; de la derni&#232;re tranche, on ne peut plus acc&#233;l&#233;rer.</li>
-    <li>Seule l'action <code>Float t</code> fait passer le temps : le tra&#238;neau avance de <code>t</code> fois sa vitesse. Il n'y a qu'une acc&#233;l&#233;ration par seconde.</li>
+    <li>Seule l'action <code>Float t</code> fait passer le temps : le tra&#238;neau avance de <code>t</code> fois sa vitesse. Il y a au plus une acc&#233;l&#233;ration par seconde.</li>
     <li>Les cadeaux ne se livrent qu'au d&#233;but d'une seconde, pas en cours de route.</li>
   </ul>
   <p>Les six instances officielles : <code>a_an_example</code> (4 cadeaux), <code>b_better_hurry</code> (1 000 cadeaux tr&#232;s dispers&#233;s, 450 s), <code>c_carousel</code>, <code>e_excellent_weather</code> et <code>f_festive_flyover</code> (10 000 cadeaux) et <code>d_decorated_houses</code> (5 000 cadeaux, port&#233;e 0).</p>
@@ -37,7 +37,7 @@
     <li>Le poids qui limite une acc&#233;l&#233;ration comprend la carotte sur le point d'&#234;tre mang&#233;e. Toute acc&#233;l&#233;ration, m&#234;me de 0, co&#251;te une carotte et compte comme celle de la seconde.</li>
     <li>Une <b>erreur</b> fait refuser la solution : action mal &#233;crite, chargement ou livraison hors de port&#233;e, cadeau charg&#233; deux fois, non charg&#233; ou d&#233;j&#224; livr&#233;, acc&#233;l&#233;ration trop forte, sans carotte ou r&#233;p&#233;t&#233;e, temps d&#233;pass&#233;, nombre d'actions faux. L'action fautive est sans effet (un <code>Float</code> trop long est arr&#234;t&#233; &#224; la fin du temps) ; les scores sont alors indicatifs.</li>
     <li>Les chargements et livraisons restent possibles &#224; la derni&#232;re seconde.</li>
-    <li>Apr&#232;s la derni&#232;re action, le temps ne fait plus rien au score : la page laisse le tra&#238;neau l&#224; o&#249; il est.</li>
+    <li>Apr&#232;s la derni&#232;re action, le temps ne change plus rien au score : la page laisse le tra&#238;neau l&#224; o&#249; il est.</li>
     <li>Un <b>avertissement</b> ne change pas le verdict : espaces en trop ou lignes vides, que cette page tol&#232;re.</li>
   </ul>
   <p><small>&#201;nonc&#233;, donn&#233;es et exemple : Google, <a href="https://github.com/google/coding-competitions-archive">coding-competitions-archive</a>, <a href="donnees/LICENSE">licence Apache 2.0</a>. Cette page n'est pas un produit de Google.</small></p>

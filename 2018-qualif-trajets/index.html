@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Self-driving rides - Hash Code 2018</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231f5fc4'/><path d='M6.5 3l-1 10M10.5 3l-1 10M3 6h10M3 10h10' stroke='white' stroke-width='1.4'/></svg>">
   <link rel="stylesheet" href="../commun/style.css">
   <script src="../commun/i18n.js"></script>
 </head>
@@ -14,7 +14,7 @@
 <article id="guide">
 <div data-lang="fr" lang="fr">
   <h2>Comprendre le probl&#232;me</h2>
-  <p>Une flotte de voitures autonomes doit assurer des courses r&#233;serv&#233;es &#224; l'avance dans une ville en damier. Il faut r&#233;partir les courses entre les voitures, et donner &#224; chacune l'ordre des siennes.</p>
+  <p>Une flotte de voitures autonomes doit assurer des courses r&#233;serv&#233;es &#224; l'avance dans une ville en damier. Il faut r&#233;partir les courses entre les voitures, et fixer pour chacune l'ordre des siennes.</p>
   <ul>
     <li>Toutes les voitures partent du coin <code>[0, 0]</code>. Aller d'un carrefour &#224; un autre prend autant de pas que leur distance en blocs : <code>|a - x| + |b - y|</code>.</li>
     <li>Chaque course a un d&#233;part, une arriv&#233;e, une heure de d&#233;part au plus t&#244;t et une &#233;ch&#233;ance. Une voiture arriv&#233;e en avance attend.</li>
@@ -43,7 +43,7 @@
 
 <div data-lang="en" lang="en">
   <h2>Understand the problem</h2>
-  <p>A fleet of self-driving cars must serve pre-booked rides in a grid city. The goal is to share the rides among the cars, and to give each car the order of its own.</p>
+  <p>A fleet of self-driving cars must serve pre-booked rides in a grid city. The goal is to split the rides among the cars and to decide in which order each car serves its own.</p>
   <ul>
     <li>All cars start at corner <code>[0, 0]</code>. Driving from one intersection to another takes as many steps as their distance in blocks: <code>|a - x| + |b - y|</code>.</li>
     <li>Each ride has a start, a finish, an earliest start step and a latest finish step. A car arriving early waits.</li>
